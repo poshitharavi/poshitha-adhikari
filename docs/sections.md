@@ -38,7 +38,7 @@ The landing page is one scrolling page. This doc lists every section, in order, 
 
 ### 1b. Scroll story (Hero → About)
 - **Job:** show the working life in a few seconds: he opens the laptop, then works from a café, the tea hills, a night office and the beach, and lands back at the wall.
-- **How:** scroll scrubs frames (forward and back); the laptop opening is slow, each place takes about one wheel tick. Data in `website/src/data/story.ts`; how the media was made: `design-references/scroll-video/`.
+- **How:** the first scroll from the hero plays it by itself (about 2.6 s: laptop opens 1.2 s, each place 0.18 s, then About slides up). Scrolling up from the top of About rewinds it to the hero (2.2× faster). Extra scrolling is ignored while it plays; nav links skip it. Timing per part (`ms`) in `website/src/data/story.ts`; how the media was made: `design-references/scroll-video/`.
 - **Status:** built. **Needs from owner:** click and ambient sound files (then a sound toggle, off by default).
 
 ### 2. About

@@ -2,25 +2,30 @@
 
 import { useEffect, useRef } from "react";
 import { story } from "@/data/story";
-import { frameAt, frameUrl, loadOrder, storyLength } from "@/lib/story";
+import { distanceAt, frameAt, frameUrl, loadOrder, storyLength, timeAt, timeline } from "@/lib/story";
 
 type Orientation = "landscape" | "portrait";
 
 const LENGTH = storyLength(story.parts); // viewport heights of scrubbing
 const HERO_FADE = 0.15; // the hero text is gone after this much scroll
+const KEYS = timeline(story.parts, story.landingMs); // the story playing by itself
+const END = LENGTH + 1; // About fills the screen
+const SCROLL_KEYS = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"]);
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
 /**
- * Scroll story: the hero photo pins, scrolling scrubs the frames (opening the laptop, then a
- * new place per wheel tick), and it ends on a typing loop that stays as About's background.
+ * Scroll story: the hero photo pins and the first scroll plays the story by itself (opening the
+ * laptop, then the places flash past) and lands on About over a pinned typing loop. Scrolling up
+ * from the top of About plays it backwards to the hero. While it plays, extra scrolling is
+ * ignored so it stays smooth; in-page links (the nav) skip the auto play.
  *
  * - `start`: the hero background still (first frame, art directed by orientation).
  * - `children`: the hero text; it fades out as the story begins.
  * - `after`: content that scrolls over the pinned typing loop (About).
  *
- * One passive scroll listener, throttled with requestAnimationFrame. Reduced motion: no scrub,
- * the hero fades and the final frame appears.
+ * The page position still drives the frame, so it also works if the auto play is skipped.
+ * Reduced motion: no auto play and no scrub; the hero fades and the final frame appears.
  */
 export function Story({
   start,
@@ -57,6 +62,9 @@ export function Story({
     let orientation: Orientation = landscapeQuery.matches ? "landscape" : "portrait";
     let drawn = -1;
     let raf = 0;
+    let last = 0; // distance at the previous update, to know the scroll direction
+    let quietUntil = 0; // auto play stays off until this time (in-page link jumps)
+    let play: { from: number; to: number; start: number; dir: 1 | -1; top: number } | null = null;
 
     const load = (o: Orientation) => {
       if (loading[o] || reduce) return;
@@ -103,10 +111,47 @@ export function Story({
       return true;
     };
 
+    /** Plays the timeline from `distance` towards About (dir 1) or back to the hero (dir -1). */
+    const startPlay = (distance: number, dir: 1 | -1) => {
+      play = {
+        from: timeAt(KEYS, distance),
+        to: dir === 1 ? KEYS[KEYS.length - 1].t : 0,
+        start: performance.now(),
+        dir,
+        top: rootEl.getBoundingClientRect().top + window.scrollY,
+      };
+      requestAnimationFrame(step);
+    };
+
+    const step = (now: number) => {
+      if (!play) return;
+      const elapsed = (now - play.start) * (play.dir === 1 ? 1 : story.rewindSpeed);
+      const t = play.dir === 1 ? Math.min(play.from + elapsed, play.to) : Math.max(play.from - elapsed, 0);
+      const vh = stageEl.clientHeight || window.innerHeight;
+      const distance = distanceAt(KEYS, t);
+      window.scrollTo({ top: play.top + distance * vh, behavior: "instant" });
+      last = distance;
+      if (t === play.to) play = null;
+      else requestAnimationFrame(step);
+    };
+
     const update = () => {
       raf = 0;
       const vh = stageEl.clientHeight || window.innerHeight;
       const distance = -rootEl.getBoundingClientRect().top / vh; // viewport heights scrolled
+
+      // The first move inside the story starts the auto play in that direction.
+      if (!reduce && !play) {
+        const now = performance.now();
+        if (now < quietUntil) {
+          quietUntil = Math.max(quietUntil, now + 200); // until the link's smooth scroll settles
+        } else {
+          const moved = distance - last;
+          if (moved > 0 && distance > 0.005 && distance < END - 0.02) startPlay(distance, 1);
+          else if (moved < 0 && distance > 0.005 && distance < END - 0.15) startPlay(distance, -1);
+        }
+      }
+      if (!play) last = distance;
 
       const fade = clamp(distance / HERO_FADE);
       heroEl.style.opacity = String(1 - fade);
@@ -154,7 +199,23 @@ export function Story({
     if (document.readyState === "complete") begin();
     else window.addEventListener("load", begin, { once: true });
 
+    // While the story plays, swallow wheel, touch and key scrolling so nothing fights it.
+    const block = (e: Event) => {
+      if (play) e.preventDefault();
+    };
+    const blockKeys = (e: KeyboardEvent) => {
+      if (play && SCROLL_KEYS.has(e.key)) e.preventDefault();
+    };
+    // In-page links (the nav) go straight to their section instead of auto playing.
+    const onClick = (e: MouseEvent) => {
+      if ((e.target as Element | null)?.closest?.('a[href^="#"]')) quietUntil = performance.now() + 1500;
+    };
+
     window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("wheel", block, { passive: false });
+    window.addEventListener("touchmove", block, { passive: false });
+    window.addEventListener("keydown", blockKeys);
+    document.addEventListener("click", onClick);
     window.addEventListener("resize", onOrientation);
     landscapeQuery.addEventListener("change", onOrientation);
     schedule();
@@ -162,7 +223,12 @@ export function Story({
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("load", begin);
+      play = null;
       window.removeEventListener("scroll", schedule);
+      window.removeEventListener("wheel", block);
+      window.removeEventListener("touchmove", block);
+      window.removeEventListener("keydown", blockKeys);
+      document.removeEventListener("click", onClick);
       window.removeEventListener("resize", onOrientation);
       landscapeQuery.removeEventListener("change", onOrientation);
     };

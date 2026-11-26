@@ -109,7 +109,7 @@ Short version: Hero → About → Work → Experience → Skills → Beyond the 
 - [x] Design system: tokens, text styles, `ui/` components (Display, Script, Eyebrow, Text, Quote, Button, PillButton), `DESIGN_SYSTEM.md`, `/style-guide`.
 - [ ] Contact email set to the CV address; owner to confirm it is the one to publish.
 - [x] Section plan documented in `docs/sections.md`.
-- [x] Scroll story between Hero and About (`components/story.tsx`, data `data/story.ts`, media `website/public/story/`): the hero photo (closed laptop) pins, scroll opens the laptop, then one location per wheel tick (café, tea hills, night city, beach), back to the wall, then a typing loop stays behind a frosted About panel. Sounds (click per location, ambience) still to add once the owner sends the files.
+- [x] Scroll story between Hero and About (`components/story.tsx`, data `data/story.ts`, media `website/public/story/`): the hero photo (closed laptop) pins and the first scroll plays it by itself in about 2.6 s: the laptop opens, the places flash past (café, tea hills, night city, beach), back to the wall, then a typing loop stays behind a frosted About panel. Sounds (click per location, ambience) still to add once the owner sends the files.
 - [ ] Remaining sections (About content, Work, Experience, Skills, Beyond the code, Principles, Contact, Footer).
 - [ ] Polish, responsive QA, SEO metadata, deploy (likely Vercel).
 
@@ -140,3 +140,4 @@ Short version: Hero → About → Work → Experience → Skills → Beyond the 
 | 2026-11-26 | Top section navigation (Jemini style pill, mobile full height menu) and a scroll prompt pill linking to About. References: jemini.co (nav, big type), zaylamonroe.framer.website (text animations, planned for sections). Section placeholders added so nav links are never dead. |
 | 2026-11-26 | Owner removed the scroll prompt and asked for the nav to look printed on the wall: transparent text links, not a floating pill, not sticky. |
 | 2026-11-26 | Hero → About transition is a scroll scrubbed image sequence made from the owner's Veo clips (image sequence chosen over a scrubbed video for smooth reverse scrolling on every device). Hero photo switched to the story's first frame (closed laptop). About sits in a frosted panel over a typing loop, no fill colour. |
+| 2026-11-26 | Owner found scrubbing slow: the story now auto plays from the first scroll (about 4 s) and rewinds when scrolling up from About; scroll input is ignored while it plays. |

@@ -47,3 +47,53 @@ export function loadOrder(count: number): number[] {
   if (!seen.has(count - 1)) order.push(count - 1);
   return order;
 }
+
+/** A point on the play timeline: at `t` ms the story is `distance` viewport heights in. */
+export type Keyframe = { readonly t: number; readonly distance: number };
+
+/**
+ * Timeline for playing the story by itself: each part takes its own `ms`, then About slides
+ * up over `landingMs` until it fills the screen (one more viewport height).
+ */
+export function timeline(parts: readonly StoryPart[], landingMs: number): Keyframe[] {
+  const keys: Keyframe[] = [{ t: 0, distance: 0 }];
+  let t = 0;
+  let distance = 0;
+  for (const p of parts) {
+    t += p.ms;
+    distance += p.scroll;
+    keys.push({ t, distance });
+  }
+  keys.push({ t: t + landingMs, distance: distance + 1 });
+  return keys;
+}
+
+const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
+
+/** Distance at time `t` on the timeline. The final landing eases out; parts play linearly. */
+export function distanceAt(keys: readonly Keyframe[], t: number): number {
+  if (t <= 0) return 0;
+  for (let i = 1; i < keys.length; i++) {
+    const a = keys[i - 1];
+    const b = keys[i];
+    if (t <= b.t) {
+      const x = (t - a.t) / (b.t - a.t);
+      const k = i === keys.length - 1 ? easeOut(x) : x;
+      return a.distance + (b.distance - a.distance) * k;
+    }
+  }
+  return keys[keys.length - 1].distance;
+}
+
+/** Time on the timeline for a distance (inverse of distanceAt, linear within each step). */
+export function timeAt(keys: readonly Keyframe[], distance: number): number {
+  if (distance <= 0) return 0;
+  for (let i = 1; i < keys.length; i++) {
+    const a = keys[i - 1];
+    const b = keys[i];
+    if (distance <= b.distance) {
+      return a.t + ((distance - a.distance) / (b.distance - a.distance)) * (b.t - a.t);
+    }
+  }
+  return keys[keys.length - 1].t;
+}
