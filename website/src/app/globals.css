@@ -262,3 +262,11 @@ body {
     animation-name: reveal-fade;
   }
 }
+
+/* Film grain over the scroll story (see story.tsx). Static tile, no animation, so it costs nothing. */
+.story-grain {
+  background-image: url("/story/grain.png");
+  background-size: 128px 128px;
+  mix-blend-mode: overlay;
+  opacity: 0.09;
+}

@@ -2,7 +2,16 @@
 
 import { useEffect, useRef } from "react";
 import { story } from "@/data/story";
-import { distanceAt, frameAt, frameUrl, loadOrder, storyLength, timeAt, timeline } from "@/lib/story";
+import {
+  canDecode,
+  distanceAt,
+  frameAt,
+  frameUrl,
+  loadOrder,
+  storyLength,
+  timeAt,
+  timeline,
+} from "@/lib/story";
 
 type Orientation = "landscape" | "portrait";
 
@@ -66,9 +75,13 @@ export function Story({
     let quietUntil = 0; // auto play stays off until this time (in-page link jumps)
     let play: { from: number; to: number; start: number; dir: 1 | -1; top: number } | null = null;
 
-    const load = (o: Orientation) => {
+    let avif: boolean | null = null; // frames are AVIF; without it the story shows the start photo, then the loop
+
+    const load = async (o: Orientation) => {
       if (loading[o] || reduce) return;
       loading[o] = true;
+      avif ??= await canDecode(frameUrl(story.frames[o], 0));
+      if (!avif) return;
       for (const i of loadOrder(story.frameCount)) {
         const img = new Image();
         img.decoding = "async";
@@ -106,6 +119,8 @@ export function Story({
       const scale = Math.max(canvasEl.width / img.naturalWidth, canvasEl.height / img.naturalHeight);
       const w = img.naturalWidth * scale;
       const h = img.naturalHeight * scale;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
       ctx.drawImage(img, (canvasEl.width - w) / 2, (canvasEl.height - h) / 2, w, h);
       drawn = key;
       return true;
@@ -248,6 +263,8 @@ export function Story({
           preload="none"
           className="absolute inset-0 size-full object-cover opacity-0"
         />
+        {/* Fine film grain over the pictures: hides softness and banding, adds a cinematic finish. */}
+        <div aria-hidden className="story-grain pointer-events-none absolute inset-0" />
         <div ref={hero} className="relative z-10 h-full">
           {children}
         </div>

@@ -24,9 +24,19 @@ export function frameAt(parts: readonly StoryPart[], distance: number): number {
   return first - 1;
 }
 
-/** File name of frame `i` inside a frames folder. */
+/** File name of frame `i` inside a frames folder (AVIF, 1600 px wide on landscape). */
 export function frameUrl(dir: string, i: number): string {
-  return `${dir}/${String(i).padStart(4, "0")}.webp`;
+  return `${dir}/${String(i).padStart(4, "0")}.avif`;
+}
+
+/** Resolves true if the browser can decode this AVIF frame (all current browsers can). */
+export function canDecode(url: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img.naturalWidth > 0);
+    img.onerror = () => resolve(false);
+    img.src = url;
+  });
 }
 
 /**

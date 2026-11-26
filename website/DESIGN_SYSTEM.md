@@ -105,7 +105,7 @@ Keep the script inside the same heading so screen readers read one sentence.
 ## Imagery
 
 - The hero photo is the scroll story's first frame: `public/images/story-start-desktop.jpg` (landscape screens) and `story-start-mobile.jpg` (portrait), cropped to match the frames exactly, served with art direction via `getImageProps`.
-- Scroll story media lives in `public/story/`: `desktop/0000–0214.webp` (1280×720), `mobile/` (406×720 centre crop), `loop-desktop.mp4` / `loop-mobile.mp4` (typing loop behind About). Sources are in `design-references/scroll-video/` (raw clips and stills are git ignored). Landscape screens get desktop media, portrait screens get mobile media.
+- Scroll story media lives in `public/story/`: `desktop/0000–0214.avif` (1600×900, upscaled from the 720p clips with light sharpening, about 7 MB), `mobile/` (508×900 centre crop, about 2.9 MB), `loop-desktop.mp4` / `loop-mobile.mp4` (typing loop behind About, same treatment), `grain.png` (128 px noise tile; `.story-grain` lays it over the story at 9% with overlay blending). Frames are drawn with high quality smoothing. Browsers without AVIF skip the frames and show the start photo, then the loop. Sources are in `design-references/scroll-video/` (raw clips and stills are git ignored). Landscape screens get desktop media, portrait screens get mobile media.
 - Text over photos goes in the empty wall above the figure, never over the figure's head.
 - The originals show a sports-team logo on the cap. Prefer a logo-free edit before launch.
 
