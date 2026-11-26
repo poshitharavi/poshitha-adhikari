@@ -47,7 +47,8 @@ Portfolio/
 ├── CLAUDE.md              ← imports AGENTS.md for Claude Code
 ├── design-references/     ← visual mood references (NOT part of the app, never shipped)
 │   ├── images-with-text/  ← poster versions: "Building My Own Legacy"
-│   └── without-text/      ← clean photos (candidates for hero imagery)
+│   ├── without-text/      ← clean photos (candidates for hero imagery)
+│   └── scroll-video/      ← scroll story sources: clips/ and stills/ (git ignored), previews
 └── website/               ← the Next.js project (run all npm commands here)
     ├── AGENTS.md          ← Next.js version notes (auto-maintained by `next dev`)
     ├── package.json
@@ -104,11 +105,12 @@ Short version: Hero → About → Work → Experience → Skills → Beyond the 
 - [x] This onboarding doc created.
 - [ ] Confirm content (bio, experience, projects, links) with the owner.
 - [x] Template code removed; design tokens, text styles (`heading-1`, `body-3`, …) and motion in `website/src/app/globals.css`.
-- [x] Hero: full screen art-directed background (wide photo ≥1024px, tall photo below). Copy: a copper cursor types "Hello," then "I'm a senior full stack engineer based in Sri Lanka!", then cycles the greeting (Ayubowan in Sinhala, Vanakkam in Tamil, Hola, Bonjour, Ciao, Hallo) with a language label above (`components/greeter.tsx`, data in `site.hero`). Section links printed on the wall at the top, transparent, scrolling away with the hero (`components/site-nav.tsx`, sections in `site.sections`); no scroll prompt (owner removed it); sections are placeholders (`components/section-stub.tsx`) until built. Name is in the hidden h1 and the page title, not shown. No header or CV button on the hero (owner removed it); the CV file stays at `website/public/cv/poshitha-adhikari-cv.pdf` (old CV) for a later section, with `PillButton` ready to use. No contact button or side quotes (owner removed them). Copy lives in `website/src/data/site.ts`.
+- [x] Hero: full screen photo = first frame of the scroll story (closed laptop; wide crop on landscape screens, tall crop on portrait). Copy: a copper cursor types "Hello," then "I'm a senior full stack engineer based in Sri Lanka!", then cycles the greeting (Ayubowan in Sinhala, Vanakkam in Tamil, Hola, Bonjour, Ciao, Hallo) with a language label above (`components/greeter.tsx`, data in `site.hero`). Section links printed on the wall at the top, transparent, scrolling away with the hero (`components/site-nav.tsx`, sections in `site.sections`); no scroll prompt (owner removed it); sections are placeholders (`components/section-stub.tsx`) until built. Name is in the hidden h1 and the page title, not shown. No header or CV button on the hero (owner removed it); the CV file stays at `website/public/cv/poshitha-adhikari-cv.pdf` (old CV) for a later section, with `PillButton` ready to use. No contact button or side quotes (owner removed them). Copy lives in `website/src/data/site.ts`.
 - [x] Design system: tokens, text styles, `ui/` components (Display, Script, Eyebrow, Text, Quote, Button, PillButton), `DESIGN_SYSTEM.md`, `/style-guide`.
 - [ ] Contact email set to the CV address; owner to confirm it is the one to publish.
 - [x] Section plan documented in `docs/sections.md`.
-- [ ] Remaining sections (About, Work, Experience, Skills, Beyond the code, Principles, Contact, Footer).
+- [x] Scroll story between Hero and About (`components/story.tsx`, data `data/story.ts`, media `website/public/story/`): the hero photo (closed laptop) pins, scroll opens the laptop, then one location per wheel tick (café, tea hills, night city, beach), back to the wall, then a typing loop stays behind a frosted About panel. Sounds (click per location, ambience) still to add once the owner sends the files.
+- [ ] Remaining sections (About content, Work, Experience, Skills, Beyond the code, Principles, Contact, Footer).
 - [ ] Polish, responsive QA, SEO metadata, deploy (likely Vercel).
 
 ## 8. Open questions (for the owner)
@@ -137,3 +139,4 @@ Short version: Hero → About → Work → Experience → Skills → Beyond the 
 | 2026-11-26 | Hero became a multilingual welcome (owner's idea): typed greeting cycling through languages + "based in Sri Lanka" intro. Name and role line removed from view. Noto Sans Sinhala / Tamil added for those greetings. |
 | 2026-11-26 | Top section navigation (Jemini style pill, mobile full height menu) and a scroll prompt pill linking to About. References: jemini.co (nav, big type), zaylamonroe.framer.website (text animations, planned for sections). Section placeholders added so nav links are never dead. |
 | 2026-11-26 | Owner removed the scroll prompt and asked for the nav to look printed on the wall: transparent text links, not a floating pill, not sticky. |
+| 2026-11-26 | Hero → About transition is a scroll scrubbed image sequence made from the owner's Veo clips (image sequence chosen over a scrubbed video for smooth reverse scrolling on every device). Hero photo switched to the story's first frame (closed laptop). About sits in a frosted panel over a typing loop, no fill colour. |

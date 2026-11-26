@@ -96,14 +96,16 @@ Keep the script inside the same heading so screen readers read one sentence.
 | `Quote` | children (use `<br />` for line breaks) | Poster quote with `“ ”` ornament rules |
 | `Greeter` (`components/greeter.tsx`, client) | `greetings`, `intro` | Hero: a copper cursor types the greeting and intro, then cycles the greeting through languages (data in `site.hero`). Timing in `lib/greeter.ts`. Decorative; the h1 carries the text |
 | `SiteNav` (`components/site-nav.tsx`, client) | `sections` | Section links printed on the wall: tracked caps in bark, no surface or border, underline draws in on hover. Top of the hero, scrolls away with it. Below 1024px: "Menu" text toggle and full height panel with staggered links |
-| `SectionStub` | `id`, `index`, `label` | Placeholder target for a nav link until the real section is built |
+| `SectionStub` | `id`, `index`, `label`, `glass` | Placeholder target for a nav link until the real section is built. `glass`: frosted panel with no fill, for About over the story |
+| `Story` (`components/story.tsx`, client) | `start`, `children`, `after` | Pins the hero, scrubs the frames with scroll (parts and scroll lengths in `data/story.ts`, mapping in `lib/story.ts`), then pins a typing loop under `after` (About). One rAF throttled scroll listener; frames load coarse to fine after page load |
 | `PillButton` | `href`, `download`, children | Outlined hairline pill, `caps` label, `Plus` icon. Hover: label rolls up, "+" turns 90° |
 | `Plus` | `className` | Drawn "+" mark (pill button icon) |
 | `Button` | `href`, `variant` primary / secondary, `size` md / sm | No `href` renders disabled, so there are no dead links. Full hover, active and focus states |
 
 ## Imagery
 
-- Hero photos live in `public/images/` (`hero-pale-desktop.jpg` from 1024px, `hero-pale-mobile.jpg` below), served with art direction via `getImageProps`.
+- The hero photo is the scroll story's first frame: `public/images/story-start-desktop.jpg` (landscape screens) and `story-start-mobile.jpg` (portrait), cropped to match the frames exactly, served with art direction via `getImageProps`.
+- Scroll story media lives in `public/story/`: `desktop/0000–0214.webp` (1280×720), `mobile/` (406×720 centre crop), `loop-desktop.mp4` / `loop-mobile.mp4` (typing loop behind About). Sources are in `design-references/scroll-video/` (raw clips and stills are git ignored). Landscape screens get desktop media, portrait screens get mobile media.
 - Text over photos goes in the empty wall above the figure, never over the figure's head.
 - The originals show a sports-team logo on the cap. Prefer a logo-free edit before launch.
 

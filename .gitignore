@@ -1,1 +1,6 @@
 .DS_Store
+
+# Raw scroll story sources (web versions live in website/public/story)
+design-references/scroll-video/clips/
+design-references/scroll-video/stills/
+design-references/scroll-video/preview-*.mp4

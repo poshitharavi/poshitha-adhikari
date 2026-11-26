@@ -4,63 +4,53 @@ import { introText } from "@/lib/greeter";
 import { Greeter } from "./greeter";
 
 const alt =
-  "A figure in a cap and hoodie sits with head bowed on a chair against a pale wall";
+  "A figure in a cap and hoodie sits on a chair against a pale wall, head bowed, a closed laptop on his lap";
 
 /**
- * Art directed background: the wide photo from 1024px up, the tall photo below.
- * Only the matching source is downloaded by the browser.
+ * The story's first frame as a sharp photo: a wide crop in landscape, a tall crop in portrait,
+ * matching the scroll frames exactly so the hand over is seamless. Only the matching file downloads.
  */
-function HeroBackground() {
-  const common = { alt, sizes: "100vw", fetchPriority: "high" as const };
+export function StoryStart() {
+  const common = { alt, sizes: "100vw", fetchPriority: "high" as const, loading: "eager" as const };
 
   const {
-    props: { srcSet: desktop },
+    props: { srcSet: landscape },
   } = getImageProps({
     ...common,
-    src: "/images/hero-pale-desktop.jpg",
-    width: 2752,
+    src: "/images/story-start-desktop.jpg",
+    width: 2731,
     height: 1536,
     quality: 80,
   });
 
   const {
-    props: { srcSet: mobile, ...rest },
+    props: { srcSet: portrait, ...rest },
   } = getImageProps({
     ...common,
-    src: "/images/hero-pale-mobile.jpg",
-    width: 1696,
-    height: 2528,
-    quality: 75,
+    src: "/images/story-start-mobile.jpg",
+    width: 866,
+    height: 1536,
+    quality: 80,
   });
 
   return (
     <picture>
-      <source media="(min-width: 1024px)" srcSet={desktop} />
-      <source srcSet={mobile} />
-      <img
-        {...rest}
-        alt={alt}
-        className="absolute inset-0 -z-10 size-full object-cover object-center lg:object-[center_70%]"
-      />
+      <source media="(orientation: landscape)" srcSet={landscape} />
+      <source srcSet={portrait} />
+      <img {...rest} alt={alt} className="absolute inset-0 size-full object-cover object-center" />
     </picture>
   );
 }
 
 /**
- * Welcome hero in the empty wall above the figure: a cursor types a greeting and a short intro,
- * then keeps greeting the visitor in other languages. The section links sit on the wall above it. Min heights keep the text clear of the figure's head on short screens.
+ * Welcome text on the wall above the figure: a cursor types a greeting and a short intro, then
+ * keeps greeting the visitor in other languages. Lives inside the Story stage (see story.tsx).
  */
 export function Hero() {
   const { greetings, intro } = site.hero;
 
   return (
-    <section
-      id="top"
-      aria-labelledby="hero-heading"
-      className="relative isolate min-h-[max(100svh,44rem)] overflow-hidden bg-sand lg:min-h-[max(100svh,50rem)]"
-    >
-      <HeroBackground />
-
+    <section id="top" aria-labelledby="hero-heading" className="h-full">
       <div className="flex flex-col items-center px-4 pt-24 text-center lg:pt-20">
         {/* Full text for screen readers and search; the typed version below is decorative. */}
         <h1 id="hero-heading" className="sr-only">
@@ -72,7 +62,6 @@ export function Hero() {
           <p className="intro mt-4 text-espresso">{introText(intro)}</p>
         </noscript>
       </div>
-
     </section>
   );
 }
