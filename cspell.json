@@ -1,5 +1,32 @@
 {
   "version": "0.2",
   "language": "en",
-  "words": ["Poshitha", "Poshitha's", "Adhikari", "Turbopack", "Anton", "Montserrat", "Delafield", "Muellerhoff", "Doulaise", "Ayubowan", "Vanakkam", "Noto", "noindex", "svh"]
+  "words": [
+    "Poshitha",
+    "Poshitha's",
+    "Adhikari",
+    "Turbopack",
+    "Anton",
+    "Montserrat",
+    "Delafield",
+    "Muellerhoff",
+    "Doulaise",
+    "Ayubowan",
+    "Vanakkam",
+    "Noto",
+    "noindex",
+    "svh",
+    "Saranga",
+    "Saranga's",
+    "Nanayakkara",
+    "Panchikawaththa",
+    "Panchikawaththa's",
+    "pnchikawatta",
+    "sarangananayakkara",
+    "Sinhala",
+    "FlexPOS",
+    "GSAP",
+    "Zerobeta",
+    "mozjpeg"
+  ]
 }

@@ -110,7 +110,8 @@ Short version: Hero → About → Work → Experience → Skills → Beyond the 
 - [ ] Contact email set to the CV address; owner to confirm it is the one to publish.
 - [x] Section plan documented in `docs/sections.md`.
 - [x] Scroll story between Hero and About (`components/story.tsx`, data `data/story.ts`, media `website/public/story/`): the hero photo (closed laptop) pins and the first scroll plays it by itself in about 1.2 s (rewinds at the same pace): the laptop opens, the places flash past (café, tea hills, night city, beach), back to the wall, then a typing loop stays behind About, printed on the wall. Sounds (click per location, ambience) still to add once the owner sends the files.
-- [ ] Remaining sections (About content, Work, Experience, Skills, Beyond the code, Principles, Contact, Footer).
+- [x] Work: poster stack with four sample projects (FlexPOS, Saranga Nanayakkara Photography, Panchikawaththa, Event Invitation Portal); `components/sections/work.tsx`, `components/project-poster.tsx`, data `data/work.ts`, screens `public/work/` (captured from the owner's mockups and live sites, other people's names blurred). Opens as a cream sheet over the end of the film; posters stick and the covered one shrinks and dims (CSS scroll driven). "All work" pill disabled until the separate page exists. Design `docs/superpowers/specs/2026-12-07-work-section-design.md`.
+- [ ] Remaining sections (About content, Experience, Skills, Beyond the code, Principles, Contact, Footer) and the separate all work page.
 - [ ] Polish, responsive QA, SEO metadata, deploy (likely Vercel).
 
 ## 8. Open questions (for the owner)
@@ -143,3 +144,4 @@ Short version: Hero → About → Work → Experience → Skills → Beyond the 
 | 2026-11-26 | Owner found scrubbing slow: the story now auto plays from the first scroll (about 4 s) and rewinds when scrolling up from About; scroll input is ignored while it plays. |
 | 2026-11-26 | Story quality: frames re-encoded as AVIF at 1600×900 with light sharpening (+1.2 MB desktop, +0.6 MB phone vs WebP 1280), sharper typing loop, high quality canvas smoothing, fine film grain overlay. Compared WebP/AVIF at 1280/1600/1920 before choosing. |
 | 2026-11-26 | About printed on the wall (owner removed the frosted panel), middle kept clear for the person; phones put facts and story on a cream sheet. Story plays forward at the rewind pace (`speed` 2.2, about 1.2 s each way). |
+| 2026-12-07 | Work moves away from video (owner): a poster stack picked over a hover index and a sticky split; no scroll takeover. Four sample projects from the owner's documented side projects for now; the full list goes on a separate page later. Recede effect is CSS scroll driven only (progressive enhancement), no JS scroll listener. |

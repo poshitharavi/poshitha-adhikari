@@ -1,27 +1,30 @@
 import { Hero, StoryStart } from "@/components/hero";
 import { About } from "@/components/sections/about";
+import { Work } from "@/components/sections/work";
 import { SectionStub } from "@/components/section-stub";
 import { SiteNav } from "@/components/site-nav";
 import { Story } from "@/components/story";
 import { site } from "@/data/site";
 
+/** Section number shown in its eyebrow: its place in the nav, from 01. */
+const numberOf = (id: string) => site.sections.findIndex((s) => s.id === id) + 1;
+
 export default function Home() {
-  const [, ...rest] = site.sections;
+  const stubs = site.sections.filter((s) => s.id !== "about" && s.id !== "work");
 
   return (
     <>
       <SiteNav sections={site.sections} />
       <main id="main">
         {/* Hero, the scroll story, and About over the pinned typing loop. */}
-        <Story
-          start={<StoryStart />}
-          after={<About index={1} />}
-        >
+        <Story start={<StoryStart />} after={<About index={numberOf("about")} />}>
           <Hero />
         </Story>
+        {/* The film ends here: Work slides up over it as a paper sheet. */}
+        <Work index={numberOf("work")} />
         {/* Placeholders until each section is built (docs/sections.md). */}
-        {rest.map((s, i) => (
-          <SectionStub key={s.id} id={s.id} index={i + 2} label={s.label} />
+        {stubs.map((s) => (
+          <SectionStub key={s.id} id={s.id} index={numberOf(s.id)} label={s.label} />
         ))}
       </main>
     </>

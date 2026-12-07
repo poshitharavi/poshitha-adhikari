@@ -4,9 +4,12 @@ import {
   Herr_Von_Muellerhoff,
   Monsieur_La_Doulaise,
 } from "next/font/google";
+import { ProjectPoster } from "@/components/project-poster";
 import { Button } from "@/components/ui/button";
+import { PillButton } from "@/components/ui/pill-button";
 import { Quote } from "@/components/ui/quote";
 import { Display, Eyebrow, Script, Text } from "@/components/ui/typography";
+import { work } from "@/data/work";
 
 /*
  * Living reference for the design system (see website/DESIGN_SYSTEM.md).
@@ -34,6 +37,7 @@ const colors = [
 ];
 
 const typeScale = [
+  { name: "display-poster", spec: "Anton · 48 → 60 → 96 → 128px", sample: "Poster", cls: "display-poster text-espresso" },
   { name: "display-1", spec: "Anton · 48 → 60 → 96px", sample: "Display one", cls: "display-1 text-espresso" },
   { name: "display-2", spec: "Anton · 48 → 72px", sample: "Display two", cls: "display-2 text-espresso" },
   { name: "display-3", spec: "Anton · 36 → 48px", sample: "Display three", cls: "display-3 text-espresso" },
@@ -94,6 +98,15 @@ export default function StyleGuide() {
           </Button>
           <Button>Disabled</Button>
         </div>
+        <div className="flex flex-wrap justify-center gap-3">
+          <PillButton href="#colors">Pill button</PillButton>
+          <PillButton>Pill disabled</PillButton>
+          <span className="rounded-full bg-ink p-2">
+            <PillButton href="#colors" tone="light">
+              Pill on dark
+            </PillButton>
+          </span>
+        </div>
       </section>
 
       <Section id="type" title="Type scale">
@@ -127,6 +140,16 @@ export default function StyleGuide() {
               <p className={`${o.cls} text-6xl leading-none text-copper`}>Building</p>
             </div>
           ))}
+        </div>
+      </Section>
+
+      <Section id="poster" title="Work poster">
+        <Text className="max-w-xl">
+          One project per poster. On the home page each sits in a sticky slot and shrinks a little
+          while the next one covers it. Tones: ink, espresso, cream, sand.
+        </Text>
+        <div className="h-[44rem]">
+          <ProjectPoster project={work.projects[1]} index={1} count={work.projects.length} />
         </div>
       </Section>
 

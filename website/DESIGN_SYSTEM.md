@@ -52,6 +52,7 @@ Mobile size → desktop size (from `lg`, 1024px). Always use these classes, or t
 
 | Class | Spec | Component |
 |---|---|---|
+| `display-poster` | Anton, 48 → 60 (640px) → 96 (1024px) → 128px (1280px), lh 0.85, uppercase | Work poster titles only (`ProjectPoster`); a word over 13 letters steps down to 36px below 640px |
 | `display-1` | Anton, 48 → 60 (640px) → 96px, lh 0.9, uppercase | `<Display level={1}>` (hero only) |
 | `display-2` | Anton, 48 → 72px, lh 0.9, uppercase | `<Display level={2}>` (section titles) |
 | `display-3` | Anton, 36 → 48px, lh 1, uppercase | `<Display level={3}>` |
@@ -98,7 +99,9 @@ Keep the script inside the same heading so screen readers read one sentence.
 | `SiteNav` (`components/site-nav.tsx`, client) | `sections` | Section links printed on the wall: tracked caps in bark, no surface or border, underline draws in on hover. Top of the hero, scrolls away with it. Below 1024px: "Menu" text toggle and full height panel with staggered links |
 | `SectionStub` | `id`, `index`, `label`, `glass` | Placeholder target for a nav link until the real section is built. `glass`: frosted panel with no fill, for About over the story |
 | `Story` (`components/story.tsx`, client) | `start`, `children`, `after` | Pins the hero; the first scroll plays the frames by itself (about 1.2 s both ways, per part `ms` in `data/story.ts`, timeline in `lib/story.ts`) and lands on `after` (About) over a pinned typing loop; scrolling up from About rewinds. Input is blocked while it plays; in-page links skip it. One rAF throttled scroll listener; frames load coarse to fine after page load |
-| `PillButton` | `href`, `download`, children | Outlined hairline pill, `caps` label, `Plus` icon. Hover: label rolls up, "+" turns 90° |
+| `PillButton` | `href`, `download`, `external`, `tone` dark / light, children | Outlined hairline pill, `caps` label, `Plus` icon. Hover: label rolls up, "+" turns 90°. No `href` renders it disabled (half opacity, `aria-disabled`). `tone="light"` on dark surfaces; `external` opens a new tab |
+| `ProjectPoster` (`components/project-poster.tsx`) | `project`, `index`, `count` | One Work project as a poster: number, year and status; script genre word over a `display-poster` title; the screen overlapping the title's last line; summary, Role, Stack and a link pill. Tones: ink and espresso (cream title, sand script), cream and sand (espresso title, copper script). Landscape shots are contained on landscape screens and fill the space with a top left crop on portrait screens; phone shots stay whole with a ring frame. Data in `data/work.ts` |
+| `Work` (`components/sections/work.tsx`) | `index` | Cream sheet with rounded top corners overlapping the last 96px of the story (About's bottom padding), header, the poster stack (`ol.poster-stack` > `li.poster-slot` with `--i`), disabled "All work" pill until that page exists |
 | `Plus` | `className` | Drawn "+" mark (pill button icon) |
 | `Button` | `href`, `variant` primary / secondary, `size` md / sm | No `href` renders disabled, so there are no dead links. Full hover, active and focus states |
 
@@ -106,6 +109,7 @@ Keep the script inside the same heading so screen readers read one sentence.
 
 - The hero photo is the scroll story's first frame: `public/images/story-start-desktop.jpg` (landscape screens) and `story-start-mobile.jpg` (portrait), cropped to match the frames exactly, served with art direction via `getImageProps`.
 - Scroll story media lives in `public/story/`: `desktop/0000–0214.avif` (1600×900, upscaled from the 720p clips with light sharpening, about 7 MB), `mobile/` (508×900 centre crop, about 2.9 MB), `loop-desktop.mp4` / `loop-mobile.mp4` (typing loop behind About, same treatment), `grain.png` (128 px noise tile; `.story-grain` lays it over the story at 9% with overlay blending). Frames are drawn with high quality smoothing. Browsers without AVIF skip the frames and show the start photo, then the loop. Sources are in `design-references/scroll-video/` (raw clips and stills are git ignored). Landscape screens get desktop media, portrait screens get mobile media.
+- Work screens live in `public/work/` (JPEG, 2400px wide at 2× for desktop shots, 780px for phone shots, under 200 KB each), captured with headless Chrome from the owner's own mockups and live sites. Blur other people's names and faces before using a screen.
 - Text over photos goes in the empty wall above the figure, never over the figure's head.
 - The originals show a sports-team logo on the cap. Prefer a logo-free edit before launch.
 
@@ -118,6 +122,7 @@ Taken from the Lusion and GSAP style references (refero.design) the owner likes.
 - `Greeter` + `.typer-caret`: typed greeting with a copper cursor (solid while typing, blinking while waiting).
 - Pill hover: label roll + "+" quarter turn. Links: underline draws in.
 - `menu-link`: mobile menu links arrive 60ms apart. Smooth scrolling on anchor links (off under reduced motion).
+- **Poster stack** (Work): each `.poster-slot` sticks 24px from the top and is one screen tall, so the next poster slides up over it. While covered, `.poster` shrinks to 0.92 (from the top) and `.poster-shade` darkens it to 45%, as a CSS scroll driven animation on the list's `view-timeline` (no JavaScript). Browsers without scroll timelines, reduced motion and screens under 544px tall skip the recede; short screens also drop the sticking. A focused poster comes to the front.
 - Next, with the real sections: Zayla style scroll lit paragraphs (words light up as you scroll, B11) and headings rising letter by letter.
 - All of it falls back to a plain fade (or nothing) under reduced motion.
 - Kept from our brand, not taken from the references: colours, Anton / script / Montserrat fonts.

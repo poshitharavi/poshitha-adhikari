@@ -50,7 +50,8 @@ The landing page is one scrolling page. This doc lists every section, in order, 
 ### 3. Work (selected projects)
 - **Job:** the strongest proof of senior level ability.
 - **Content:** 3–6 projects. Each: name, the problem, Poshitha's role, stack, the outcome (measurable where possible), links (live, repo, case study).
-- **Status:** not started. **Needs from owner:** project list and details.
+- **Layout:** poster stack (owner's pick, 2026-12-07; design `docs/superpowers/specs/2026-12-07-work-section-design.md`). No video: Work opens as a cream sheet sliding up over the end of the story's typing loop. Each project is a one screen poster (script genre word over a giant Anton title, the screen overlapping it, then summary, role, stack, link); posters stick and the next slides over, the covered one shrinking and dimming (CSS scroll driven, off under reduced motion). A disabled "All work" pill waits for the separate all work page (not built yet).
+- **Status:** built with four sample projects (`website/src/components/sections/work.tsx`, `project-poster.tsx`, copy in `website/src/data/work.ts`, screens in `website/public/work/`): FlexPOS (in build), Saranga Nanayakkara Photography (live), Panchikawaththa (live), Event Invitation Portal (in design), all from the owner's project docs, repos and live sites. **Needs from owner:** the final project list (professional work such as Innovo Markets needs screens the owner can share), wording, Saranga's OK to feature his site, and the all work page.
 
 ### 4. Experience
 - **Job:** show career progression and the companies behind it.

@@ -77,6 +77,24 @@ body {
   }
 }
 
+/* Poster title (Work posters): Anton, uppercase, the biggest type on the page.
+   48 → 60 (640px) → 96 (1024px) → 128px (1280px). Long words step down on phones (project-poster.tsx). */
+@utility display-poster {
+  font-family: var(--font-display);
+  font-size: var(--text-5xl);
+  line-height: 0.85;
+  text-transform: uppercase;
+  @media (width >= 40rem) {
+    font-size: var(--text-6xl);
+  }
+  @media (width >= 64rem) {
+    font-size: var(--text-8xl);
+  }
+  @media (width >= 80rem) {
+    font-size: var(--text-9xl);
+  }
+}
+
 /* Script: one or two accent words layered over a display headline. */
 @utility script-1 {
   font-family: var(--font-script);
@@ -299,6 +317,75 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .menu-link {
     animation-name: reveal-fade;
+  }
+}
+
+/* ---------- 4. Poster stack (Work) ---------- */
+/* Each slot is one screen tall and sticks 24px from the top, so the next poster slides up over it.
+   Slot i carries --i (0 based). P = slot height + gap = 100svh - 1.5rem. */
+.poster-slot {
+  position: sticky;
+  top: 1.5rem;
+  height: calc(100svh - 3rem);
+  margin-bottom: 1.5rem;
+}
+/* A keyboard user tabbing into a covered poster brings it to the front. */
+.poster-slot:focus-within {
+  z-index: 1;
+}
+/* Short landscape screens: no sticking, posters simply follow each other. */
+@media (max-height: 34rem) {
+  .poster-slot {
+    position: relative;
+    top: auto;
+    height: auto;
+  }
+  /* The poster has no fixed height here, so the screen sits in the flow at its own size. */
+  .poster-shot {
+    flex: none;
+  }
+  .poster-shot > img {
+    position: relative;
+    max-height: 80svh;
+  }
+}
+
+/* While poster i is covered by poster i + 1 it shrinks a little and dims (scroll driven, no JS).
+   Poster i + 1 enters at scroll i·P − 24px and has covered it at i·P + 100svh − 48px, measured from
+   the list's top reaching the top of the screen (the list's `contain` range). Browsers without
+   scroll timelines simply stack the posters. */
+@keyframes poster-recede {
+  to {
+    transform: scale(0.92);
+  }
+}
+@keyframes poster-shade {
+  to {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 34.0625rem) {
+  @supports (animation-timeline: view()) {
+    .poster-stack {
+      view-timeline: --poster-stack block;
+    }
+    .poster-slot:not(:last-child) .poster,
+    .poster-slot:not(:last-child) .poster-shade {
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --poster-stack;
+      animation-range:
+        contain max(0px, calc(var(--i) * (100svh - 1.5rem) - 1.5rem))
+        contain calc(var(--i) * (100svh - 1.5rem) + 100svh - 3rem);
+    }
+    .poster-slot:not(:last-child) .poster {
+      transform-origin: 50% 0;
+      animation-name: poster-recede;
+    }
+    .poster-slot:not(:last-child) .poster-shade {
+      animation-name: poster-shade;
+    }
   }
 }
 
