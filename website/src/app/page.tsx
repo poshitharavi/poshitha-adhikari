@@ -3,6 +3,7 @@ import { About } from "@/components/sections/about";
 import { Work } from "@/components/sections/work";
 import { SectionStub } from "@/components/section-stub";
 import { SiteNav } from "@/components/site-nav";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { Story } from "@/components/story";
 import { site } from "@/data/site";
 
@@ -14,6 +15,7 @@ export default function Home() {
 
   return (
     <>
+      <SmoothScroll />
       <SiteNav sections={site.sections} />
       <main id="main">
         {/* Hero, the scroll story, and About over the pinned typing loop. */}

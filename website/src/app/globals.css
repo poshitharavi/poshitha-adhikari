@@ -22,6 +22,7 @@
   --color-espresso: #491a01; /* headlines */
   --color-ink: #131209; /* buttons, darkest text */
   --color-ink-soft: #272727; /* button hover */
+  --color-ink-raised: #1f1f1f; /* raised surfaces on ink (Work posters) */
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
@@ -34,6 +35,23 @@ html {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Lenis smooth scrolling (components/smooth-scroll.tsx). Lenis moves the page itself, so the
+   browser's own smooth scrolling must be off while it runs. Its stock "stopped" rule (overflow
+   clip) is left out on purpose: hiding the scrollbar while the story plays would shift the page. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }
 
 body {
@@ -350,13 +368,20 @@ body {
   }
 }
 
-/* While poster i is covered by poster i + 1 it shrinks a little and dims (scroll driven, no JS).
-   Poster i + 1 enters at scroll i·P − 24px and has covered it at i·P + 100svh − 48px, measured from
-   the list's top reaching the top of the screen (the list's `contain` range). Browsers without
-   scroll timelines simply stack the posters. */
+/* Scroll driven, no JS. Poster i + 1 enters at scroll i·P − 24px and has covered poster i at
+   i·P + 100svh − 48px, measured from the list's top reaching the top of the screen (the list's
+   `contain` range). Over that stretch the incoming poster tilts in and straightens as it lands
+   (like a card being dealt), while the covered one shrinks a little and dims. The tilt sits on
+   the slot (`rotate`) and the recede on the poster (`scale`), so the two never fight.
+   Browsers without scroll timelines simply stack the posters. */
+@keyframes poster-arrive {
+  from {
+    rotate: -3deg;
+  }
+}
 @keyframes poster-recede {
   to {
-    transform: scale(0.92);
+    scale: 0.92;
   }
 }
 @keyframes poster-shade {
@@ -382,6 +407,18 @@ body {
     .poster-slot:not(:last-child) .poster {
       transform-origin: 50% 0;
       animation-name: poster-recede;
+    }
+    .poster-slot:not(:first-child) {
+      transform-origin: 50% 0;
+      animation-name: poster-arrive;
+      animation-duration: auto;
+      /* Stays tilted while low on the screen, straightens over the middle, settles flat as it lands. */
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+      animation-fill-mode: both;
+      animation-timeline: --poster-stack;
+      animation-range:
+        contain max(0px, calc((var(--i) - 1) * (100svh - 1.5rem) - 1.5rem))
+        contain calc((var(--i) - 1) * (100svh - 1.5rem) + 100svh - 3rem);
     }
     .poster-slot:not(:last-child) .poster-shade {
       animation-name: poster-shade;

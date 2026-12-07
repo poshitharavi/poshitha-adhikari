@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { story } from "@/data/story";
+import { smoothScroll } from "@/lib/smooth-scroll";
 import {
   canDecode,
   distanceAt,
@@ -128,6 +129,7 @@ export function Story({
 
     /** Plays the timeline from `distance` towards About (dir 1) or back to the hero (dir -1). */
     const startPlay = (distance: number, dir: 1 | -1) => {
+      smoothScroll.pause(); // the story moves the page itself; no glide may fight it
       play = {
         from: timeAt(KEYS, distance),
         to: dir === 1 ? KEYS[KEYS.length - 1].t : 0,
@@ -146,8 +148,10 @@ export function Story({
       const distance = distanceAt(KEYS, t);
       window.scrollTo({ top: play.top + distance * vh, behavior: "instant" });
       last = distance;
-      if (t === play.to) play = null;
-      else requestAnimationFrame(step);
+      if (t === play.to) {
+        play = null;
+        smoothScroll.resume();
+      } else requestAnimationFrame(step);
     };
 
     const update = () => {
@@ -239,6 +243,7 @@ export function Story({
       cancelAnimationFrame(raf);
       window.removeEventListener("load", begin);
       play = null;
+      smoothScroll.resume();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("wheel", block);
       window.removeEventListener("touchmove", block);

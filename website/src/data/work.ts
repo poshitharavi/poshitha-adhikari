@@ -4,9 +4,6 @@
 
 export type ProjectStatus = "Live" | "In build" | "In design";
 
-/** Poster colour. Dark tones carry light screenshots, light tones dark ones. */
-export type PosterTone = "ink" | "espresso" | "cream" | "sand";
-
 export type Project = {
   readonly slug: string;
   /** Full name: the poster's heading for screen readers and the image alt context. */
@@ -24,7 +21,6 @@ export type Project = {
   readonly link?: { readonly href: string; readonly label: string };
   /** Captured at 2×. Taller than wide means a phone screen. */
   readonly image: { readonly src: string; readonly width: number; readonly height: number; readonly alt: string };
-  readonly tone: PosterTone;
 };
 
 export const work = {
@@ -50,7 +46,6 @@ export const work = {
         height: 1500,
         alt: "FlexPOS back office dashboard: today's sales across three stores, the terminals selling and the latest bills.",
       },
-      tone: "ink",
     },
     {
       slug: "saranga",
@@ -70,7 +65,6 @@ export const work = {
         height: 1500,
         alt: "The albums page of Saranga Nanayakkara's site: “The keepers.” beside a sunset portrait and magazine covers.",
       },
-      tone: "cream",
     },
     {
       slug: "panchikawaththa",
@@ -89,7 +83,6 @@ export const work = {
         height: 1688,
         alt: "Panchikawaththa's feed on a phone, with posts of a computer part and an off road truck. Names are blurred.",
       },
-      tone: "espresso",
     },
     {
       slug: "invitation-portal",
@@ -108,7 +101,6 @@ export const work = {
         height: 1500,
         alt: "The Invitation Portal sign in screen beside a sample card reserved for one guest.",
       },
-      tone: "sand",
     },
   ] satisfies readonly Project[],
 

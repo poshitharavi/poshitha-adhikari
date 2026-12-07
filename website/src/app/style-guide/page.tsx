@@ -33,7 +33,8 @@ const colors = [
   { name: "copper", hex: "#A14B06", use: "Script accent, large text only", cls: "bg-copper" },
   { name: "bark", hex: "#553720", use: "Body text, eyebrows", cls: "bg-bark" },
   { name: "espresso", hex: "#491A01", use: "Headlines", cls: "bg-espresso" },
-  { name: "ink", hex: "#131209", use: "Buttons, darkest text", cls: "bg-ink" },
+  { name: "ink", hex: "#131209", use: "Buttons, darkest text, dark sections (Work on)", cls: "bg-ink" },
+  { name: "ink-raised", hex: "#1F1F1F", use: "Raised surfaces on ink (Work posters)", cls: "bg-ink-raised" },
 ];
 
 const typeScale = [
@@ -145,8 +146,8 @@ export default function StyleGuide() {
 
       <Section id="poster" title="Work poster">
         <Text className="max-w-xl">
-          One project per poster. On the home page each sits in a sticky slot and shrinks a little
-          while the next one covers it. Tones: ink, espresso, cream, sand.
+          One project per poster, all on the same raised dark surface. On the home page each sits in
+          a sticky slot; the next one tilts in over it while it shrinks a little and dims.
         </Text>
         <div className="h-[44rem]">
           <ProjectPoster project={work.projects[1]} index={1} count={work.projects.length} />
