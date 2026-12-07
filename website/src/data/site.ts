@@ -28,8 +28,31 @@ export const site = {
       { text: "Ciao", lang: "it", label: "Italian" },
       { text: "Hallo", lang: "de", label: "German" },
     ],
-    // Typed once after the first greeting. One entry per line on desktop.
-    intro: ["I'm a senior full stack engineer", "based in Sri Lanka!"],
+    // Typed once after the first greeting: "I'm a senior full stack engineer / turning ideas into products."
+    // Then only the last word rolls (one per new greeting). Keep words short so the line never wraps.
+    intro: "I'm a senior full stack engineer",
+    lead: "turning ideas into",
+    words: ["products.", "web apps.", "mobile apps.", "clean APIs.", "live systems."],
+    // Typed at the bottom of the screen a moment after the intro, as an instruction.
+    scrollHint: "Scroll down",
+  },
+
+  // DRAFT from the owner's career story (2026-11-25). Owner to confirm wording and the Zerobeta title.
+  about: {
+    script: "Building",
+    heading: "products end to end",
+    // One paragraph, third person. Plain strings are text; { text, href } is a highlighted link.
+    story: [
+      "Poshitha is a senior full stack engineer based in Sri Lanka, building software since 2018 with a knack for owning a product end to end: from the first requirements call and the data model to the interface and the pipeline that puts it live on AWS. That path runs through taxi booking apps, warehouse scanners and an edtech platform built with a team in London. Today, at Zerobeta, it means fintech and blockchain: trading platforms, digital wallets and Innovo Markets, where renewable energy certificates are minted as NFTs and sold by bidding. Away from the day job, Poshitha built ",
+      { text: "Panchikawaththa", href: "https://pnchikawatta.com" },
+      ", a Sri Lankan social platform that is live today.",
+    ],
+    facts: [
+      { label: "Now", value: "Senior full stack engineer, Zerobeta" },
+      { label: "Industries", value: "Fintech, edtech, mobility, logistics" },
+      { label: "Based in", value: "Sri Lanka" },
+      { label: "Shipping since", value: "2018" },
+    ],
   },
 
   // Page sections, in order. Drives the top navigation and the section anchors.

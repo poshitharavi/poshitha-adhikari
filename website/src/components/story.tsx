@@ -140,7 +140,7 @@ export function Story({
 
     const step = (now: number) => {
       if (!play) return;
-      const elapsed = (now - play.start) * (play.dir === 1 ? 1 : story.rewindSpeed);
+      const elapsed = (now - play.start) * story.speed;
       const t = play.dir === 1 ? Math.min(play.from + elapsed, play.to) : Math.max(play.from - elapsed, 0);
       const vh = stageEl.clientHeight || window.innerHeight;
       const distance = distanceAt(KEYS, t);

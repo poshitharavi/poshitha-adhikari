@@ -25,6 +25,6 @@ export const story = {
   ] satisfies readonly StoryPart[],
   /** After the last frame, About slides up over the typing loop for this long. */
   landingMs: 450,
-  /** Playing backwards (scrolling up from About) runs this much faster. */
-  rewindSpeed: 2.2,
+  /** Playback speed over the timings above, both ways (owner liked the rewind pace, so forward matches it). */
+  speed: 2.2,
 } as const;

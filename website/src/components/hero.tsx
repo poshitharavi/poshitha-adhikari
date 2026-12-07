@@ -1,6 +1,5 @@
 import { getImageProps } from "next/image";
 import { site } from "@/data/site";
-import { introText } from "@/lib/greeter";
 import { Greeter } from "./greeter";
 
 const alt =
@@ -44,22 +43,25 @@ export function StoryStart() {
 
 /**
  * Welcome text on the wall above the figure: a cursor types a greeting and a short intro, then
- * keeps greeting the visitor in other languages. Lives inside the Story stage (see story.tsx).
+ * keeps greeting the visitor in other languages while the last word rolls; a "Scroll down" hint
+ * types itself at the bottom. Lives inside the Story stage (see story.tsx).
  */
 export function Hero() {
-  const { greetings, intro } = site.hero;
+  const { greetings, intro, lead, words, scrollHint } = site.hero;
 
   return (
     <section id="top" aria-labelledby="hero-heading" className="h-full">
       <div className="flex flex-col items-center px-4 pt-24 text-center lg:pt-20">
         {/* Full text for screen readers and search; the typed version below is decorative. */}
         <h1 id="hero-heading" className="sr-only">
-          {greetings[0].text}, I&apos;m {site.name}, a {site.role.toLowerCase()} based in Sri Lanka.
+          {greetings[0].text}, I&apos;m {site.name}, a {site.role.toLowerCase()} {lead} {words[0]}
         </h1>
-        <Greeter greetings={greetings} intro={intro} />
+        <Greeter greetings={greetings} intro={intro} lead={lead} words={words} hint={scrollHint} />
         <noscript>
           <p className="display-1 text-espresso">{greetings[0].text},</p>
-          <p className="intro mt-4 text-espresso">{introText(intro)}</p>
+          <p className="intro mt-4 text-espresso">
+            {intro} {lead} {words[0]}
+          </p>
         </noscript>
       </div>
     </section>

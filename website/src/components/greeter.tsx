@@ -3,14 +3,26 @@
 import { useEffect, useState } from "react";
 import {
   DELETE_MS,
+  HINT_DELAY_MS,
+  HINT_MS,
   HOLD_MS,
   INTRO_MS,
   LINE_PAUSE_MS,
   START_MS,
   TYPE_MS,
   graphemes,
-  introText,
 } from "@/lib/greeter";
+
+/** The rolling word's cell: every word stacked in one grid cell, clipped at the edges. */
+const ROLL: React.CSSProperties = {
+  display: "inline-grid",
+  justifyItems: "start",
+  verticalAlign: "bottom",
+  overflow: "clip",
+  paddingBottom: "0.15em",
+  marginBottom: "-0.15em",
+};
+const CELL: React.CSSProperties = { gridArea: "1 / 1", whiteSpace: "nowrap" };
 
 type Greeting = { readonly text: string; readonly lang: string; readonly label: string };
 
@@ -20,24 +32,36 @@ function Caret({ idle }: { idle: boolean }) {
 }
 
 /**
- * Hero greeter: a cursor types the first greeting, then the intro sentence, then returns to
- * the greeting and cycles it through other languages forever.
+ * Hero greeter: a cursor types the first greeting, then two lines ("I'm a senior full stack
+ * engineer" / "turning ideas into products."), then a "Scroll down" hint at the bottom of the
+ * screen. After that it cycles the greeting through other languages forever, and with each new
+ * greeting the last word rolls up to the next one (web apps, mobile apps, ...).
  * Decorative (aria-hidden): the hero's h1 carries the full text for screen readers and search.
- * Reduced motion: shows the English greeting and the full intro, no typing.
+ * Reduced motion: shows the English greeting, both lines and the hint, no typing or rolling.
  */
 export function Greeter({
   greetings,
   intro,
+  lead,
+  words,
+  hint,
 }: {
   greetings: readonly Greeting[];
-  intro: readonly string[];
+  intro: string;
+  lead: string;
+  words: readonly string[];
+  hint: string;
 }) {
-  const full = introText(intro);
+  const first = `${lead} ${words[0]}`;
+  const total = intro.length + 1 + first.length; // both lines, typed as one run
   const [index, setIndex] = useState(0);
   const [greet, setGreet] = useState("");
   const [typed, setTyped] = useState(0);
   const [line, setLine] = useState<1 | 2>(1);
   const [idle, setIdle] = useState(true);
+  const [turn, setTurn] = useState(0); // how many times the last word has rolled
+  const [hinted, setHinted] = useState(0); // characters of the hint typed
+  const [hintTyping, setHintTyping] = useState(false);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -66,8 +90,9 @@ export function Greeter({
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         await wait(0);
         setGreet(`${greetings[0].text},`);
-        setTyped(full.length);
+        setTyped(total);
         setLine(2);
+        setHinted(hint.length);
         return;
       }
 
@@ -77,10 +102,20 @@ export function Greeter({
 
       await wait(LINE_PAUSE_MS);
       setLine(2);
-      for (let i = 1; i <= full.length && alive; i++) {
+      for (let i = 1; i <= total && alive; i++) {
         setTyped(i);
         await wait(INTRO_MS);
       }
+
+      // The instruction types itself at the bottom while the intro rests.
+      setIdle(true);
+      await wait(HINT_DELAY_MS);
+      setHintTyping(true);
+      for (let i = 1; i <= hint.length && alive; i++) {
+        setHinted(i);
+        await wait(HINT_MS);
+      }
+      setHintTyping(false);
 
       let current = 0;
       while (alive) {
@@ -92,6 +127,7 @@ export function Greeter({
         await deleteGreeting(greetings[current]);
         current = (current + 1) % greetings.length;
         setIndex(current);
+        setTurn((t) => t + 1);
         await typeGreeting(greetings[current]);
       }
     };
@@ -101,15 +137,15 @@ export function Greeter({
       alive = false;
       clearTimeout(timer);
     };
-  }, [greetings, full]);
+  }, [greetings, total, hint]);
 
   const g = greetings[index];
-
-  // Each intro line keeps its own range of the typed string; lines are separated by one space.
-  const lines = intro.map((text, i) => {
-    const start = intro.slice(0, i).reduce((sum, t) => sum + t.length + 1, 0);
-    return { text, start, shown: text.slice(0, Math.max(0, typed - start)) };
-  });
+  const done = typed === total;
+  const introShown = intro.slice(0, typed);
+  const skillStart = intro.length + 1;
+  const skillShown = first.slice(0, Math.max(0, typed - skillStart));
+  const typingIntro = line === 2 && typed <= intro.length;
+  const typingSkill = line === 2 && typed > intro.length;
 
   return (
     <div aria-hidden className="flex flex-col items-center text-center">
@@ -122,26 +158,54 @@ export function Greeter({
         {line === 1 && <Caret idle={idle} />}
       </p>
 
-      <p className="intro mt-4 grid max-w-[680px] text-espresso lg:mt-6">
-        {/* Invisible copy of the full intro reserves the space, so nothing shifts while typing. */}
-        <span className="invisible col-start-1 row-start-1">
-          {intro.map((text) => (
-            <span key={text} className="lg:block">
-              {text}{" "}
+      {/* Each line stacks an invisible copy of its longest text under the visible one, so nothing
+          shifts while typing or rolling. */}
+      <div className="intro mt-4 flex max-w-[680px] flex-col text-balance text-espresso lg:mt-6">
+        <p className="grid">
+          <span className="invisible col-start-1 row-start-1">{intro}</span>
+          <span className="col-start-1 row-start-1">
+            {introShown}
+            {typingIntro && <Caret idle={false} />}
+          </span>
+        </p>
+        <p className="grid">
+          <span className="invisible col-start-1 row-start-1">
+            {lead} {words.reduce((a, b) => (b.length > a.length ? b : a))}
+          </span>
+          {done ? (
+            <span className="col-start-1 row-start-1">
+              {lead}{" "}
+              {/* Every word stacked invisibly sets the width; the current one slides up into view. */}
+              {/* Layout is inline so the stack can never come apart, even with a stale stylesheet. */}
+              <span className="role-roll" style={ROLL}>
+                {words.map((w) => (
+                  <span key={w} className="invisible" style={CELL}>
+                    {w}
+                  </span>
+                ))}
+                <span
+                  key={turn}
+                  className={turn > 0 ? "role-in text-copper" : "text-copper"}
+                  style={CELL}
+                >
+                  {words[turn % words.length]}
+                  {turn === 0 && <Caret idle />}
+                </span>
+              </span>
             </span>
-          ))}
-        </span>
-        <span className="col-start-1 row-start-1">
-          {lines.map((l, i) => (
-            <span key={l.text} className="lg:block">
-              {l.shown}
-              {line === 2 && typed >= l.start && typed <= l.start + l.text.length && (
-                <Caret idle={idle || typed === full.length} />
-              )}
-              {i < lines.length - 1 && typed > l.start + l.text.length && " "}
+          ) : (
+            <span className="col-start-1 row-start-1">
+              {skillShown}
+              {typingSkill && <Caret idle={false} />}
             </span>
-          ))}
-        </span>
+          )}
+        </p>
+      </div>
+
+      {/* The instruction, typed at the bottom of the screen. */}
+      <p className="eyebrow absolute inset-x-0 bottom-6 text-bark lg:bottom-8">
+        {hint.slice(0, hinted) || "​"}
+        {hintTyping && <Caret idle={false} />}
       </p>
     </div>
   );

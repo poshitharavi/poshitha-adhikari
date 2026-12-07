@@ -34,18 +34,18 @@ The landing page is one scrolling page. This doc lists every section, in order, 
 ### 1. Hero
 - **Job:** who Poshitha is and the mood of the site, in five seconds.
 - **Content:** full screen photo (art directed desktop / mobile), headline in the signature composition (script word over display headline).
-- **Status:** built. Multilingual welcome: a cursor types "Hello," and "I'm a senior full stack engineer based in Sri Lanka!", then the greeting cycles through Sinhala, Tamil and other languages. Section links sit on the wall at the top (transparent, scroll away with the hero); no scroll prompt; every section below is a placeholder until built. No header or CV button (owner removed it); CV download to come back in Contact. No contact button or side quotes (owner removed them). Facts come from the owner's career history. Don't change it without the owner.
+- **Status:** built. Multilingual welcome: a cursor types "Hello," and "I'm a senior full stack engineer based in Sri Lanka!", then "Scroll down" types itself at the bottom (owner asked for it as a typed instruction), then the greeting cycles through Sinhala, Tamil and other languages while the last word rolls in copper: "I'm a senior full stack engineer / turning ideas into products." then web apps, mobile apps, clean APIs, live systems (`site.hero.lead`, `site.hero.words`). Owner wants short terms, not long skill sentences, and nothing that ties them to one industry or place. No location in the hero: the owner felt "based in Sri Lanka" read as tied to Sri Lanka (location stays in About facts). Section links sit on the wall at the top (transparent, scroll away with the hero); typed "Scroll down" hint at the bottom; every section below is a placeholder until built. No header or CV button (owner removed it); CV download to come back in Contact. No contact button or side quotes (owner removed them). Facts come from the owner's career history. Don't change it without the owner.
 
 ### 1b. Scroll story (Hero → About)
 - **Job:** show the working life in a few seconds: he opens the laptop, then works from a café, the tea hills, a night office and the beach, and lands back at the wall.
-- **How:** the first scroll from the hero plays it by itself (about 2.6 s: laptop opens 1.2 s, each place 0.18 s, then About slides up). Scrolling up from the top of About rewinds it to the hero (2.2× faster). Extra scrolling is ignored while it plays; nav links skip it. Timing per part (`ms`) in `website/src/data/story.ts`; how the media was made: `design-references/scroll-video/`.
+- **How:** the first scroll from the hero plays it by itself (about 1.2 s: the `ms` timings played at `speed` 2.2, so the laptop opens in about 0.55 s and each place flashes for about 0.08 s, then About slides up). Scrolling up from the top of About rewinds it to the hero at the same pace. Extra scrolling is ignored while it plays; nav links skip it. Timing per part (`ms`) in `website/src/data/story.ts`; how the media was made: `design-references/scroll-video/`.
 - **Status:** built. **Needs from owner:** click and ambient sound files (then a sound toggle, off by default).
 
 ### 2. About
-- **Layout:** frosted panel (no fill colour) over the pinned typing loop at the end of the scroll story.
+- **Layout:** printed on the wall over the pinned typing loop, no panel (owner removed the frosted panel). Desktop: heading and facts left, story right, the middle kept clear for the person. Phones: heading on the wall above the person, then facts and story on a cream sheet that slides up.
 - **Job:** the person behind the work: why Poshitha builds, how they think, what kind of engineer they are.
 - **Content:** short story (3–5 sentences), current role and location, optional portrait.
-- **Status:** not started. **Needs from owner:** bio, role, location.
+- **Status:** draft built (`website/src/components/sections/about.tsx`, copy in `site.about`): script "Building" over "products end to end", four quick facts (now, industries, based in, shipping since) and a one paragraph third person story (style the owner picked) drawn from the owner's career. Panel rises in on first view. **Needs from owner:** approve the wording and the Zerobeta title.
 
 ### 3. Work (selected projects)
 - **Job:** the strongest proof of senior level ability.

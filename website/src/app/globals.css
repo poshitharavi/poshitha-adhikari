@@ -188,6 +188,26 @@ body {
   }
 }
 
+/* Scroll reveal: [data-rise] elements inside an <InView> rise 32px and fade in, once.
+   Stagger with [--rise-delay:120ms]. */
+[data-rise] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 700ms var(--ease-out-expo),
+    transform 700ms var(--ease-out-expo);
+  transition-delay: var(--rise-delay, 0ms);
+}
+[data-in] [data-rise] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-rise] {
+    transform: none;
+  }
+}
+
 /* Mask reveal (Lusion style): text slides up from behind an invisible edge.
    Wrap the text in .mask-reveal; its first child moves. Stagger with --reveal-delay. */
 @keyframes mask-up {
@@ -242,6 +262,25 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .typer-caret[data-idle] {
     animation: none;
+  }
+}
+
+/* Hero rolling word: all words stack in one cell (the widest sets the width, so the line never
+   reflows); the current word slides up from behind the cell's clipped edge.
+   Padding with a matching negative margin keeps descenders visible without moving the line. */
+@keyframes role-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+/* .role-roll layout is set inline in greeter.tsx. */
+.role-in {
+  animation: role-in 700ms var(--ease-out-expo) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .role-in {
+    animation-name: reveal-fade;
   }
 }
 

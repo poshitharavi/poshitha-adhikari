@@ -1,11 +1,12 @@
 import { Hero, StoryStart } from "@/components/hero";
+import { About } from "@/components/sections/about";
 import { SectionStub } from "@/components/section-stub";
 import { SiteNav } from "@/components/site-nav";
 import { Story } from "@/components/story";
 import { site } from "@/data/site";
 
 export default function Home() {
-  const [about, ...rest] = site.sections;
+  const [, ...rest] = site.sections;
 
   return (
     <>
@@ -14,7 +15,7 @@ export default function Home() {
         {/* Hero, the scroll story, and About over the pinned typing loop. */}
         <Story
           start={<StoryStart />}
-          after={<SectionStub id={about.id} index={1} label={about.label} glass />}
+          after={<About index={1} />}
         >
           <Hero />
         </Story>
