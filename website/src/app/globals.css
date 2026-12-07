@@ -22,7 +22,7 @@
   --color-espresso: #491a01; /* headlines */
   --color-ink: #131209; /* buttons, darkest text */
   --color-ink-soft: #272727; /* button hover */
-  --color-ink-raised: #1f1f1f; /* raised surfaces on ink (Work posters) */
+  --color-ink-raised: #1f1f1f; /* raised surfaces on ink (Work cards) */
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
@@ -95,8 +95,8 @@ body {
   }
 }
 
-/* Poster title (Work posters): Anton, uppercase, the biggest type on the page.
-   48 → 60 (640px) → 96 (1024px) → 128px (1280px). Long words step down on phones (project-poster.tsx). */
+/* Poster title: Anton, uppercase, the biggest type on the page (the Work heading).
+   48 → 60 (640px) → 96 (1024px) → 128px (1280px). */
 @utility display-poster {
   font-family: var(--font-display);
   font-size: var(--text-5xl);
@@ -338,90 +338,210 @@ body {
   }
 }
 
-/* ---------- 4. Poster stack (Work) ---------- */
-/* Each slot is one screen tall and sticks 24px from the top, so the next poster slides up over it.
-   Slot i carries --i (0 based). P = slot height + gap = 100svh - 1.5rem. */
-.poster-slot {
-  position: sticky;
-  top: 1.5rem;
-  height: calc(100svh - 3rem);
-  margin-bottom: 1.5rem;
-}
-/* A keyboard user tabbing into a covered poster brings it to the front. */
-.poster-slot:focus-within {
-  z-index: 1;
-}
-/* Short landscape screens: no sticking, posters simply follow each other. */
-@media (max-height: 34rem) {
-  .poster-slot {
-    position: relative;
-    top: auto;
-    height: auto;
-  }
-  /* The poster has no fixed height here, so the screen sits in the flow at its own size. */
-  .poster-shot {
-    flex: none;
-  }
-  .poster-shot > img {
-    position: relative;
-    max-height: 80svh;
+/* ---------- 4. The cover: Work rises over About as a layer ---------- */
+/* Scroll driven, no JS, on Work's entry into the screen (its `view-timeline`, shared page wide
+   through `timeline-scope` on the home page's main). Work starts 100svh early (`-mt-[100svh]`)
+   and the story keeps its stage pinned one more screen (cover room), so over that screen:
+   - About stays put (it moves down exactly as fast as the page scrolls up) and dissolves:
+     it fades, blurs and shrinks a little, evenly, gone by four fifths of the way;
+   - the typing loop behind darkens;
+   - Work rises as a sheet 90% wide that widens to full width as it covers.
+   Reduced motion and browsers without scroll timelines: Work simply scrolls up after About. */
+@keyframes cover-pin {
+  to {
+    translate: 0 100dvh;
   }
 }
-
-/* Scroll driven, no JS. Poster i + 1 enters at scroll i·P − 24px and has covered poster i at
-   i·P + 100svh − 48px, measured from the list's top reaching the top of the screen (the list's
-   `contain` range). Over that stretch the incoming poster tilts in and straightens as it lands
-   (like a card being dealt), while the covered one shrinks a little and dims. The tilt sits on
-   the slot (`rotate`) and the recede on the poster (`scale`), so the two never fight.
-   Browsers without scroll timelines simply stack the posters. */
-@keyframes poster-arrive {
+@keyframes cover-dissolve {
+  to {
+    opacity: 0;
+    filter: blur(12px);
+    scale: 0.94;
+  }
+}
+@keyframes cover-shade {
+  to {
+    opacity: 0.7;
+  }
+}
+@keyframes cover-widen {
   from {
-    rotate: -3deg;
+    scale: 0.9;
   }
 }
-@keyframes poster-recede {
-  to {
-    scale: 0.92;
-  }
-}
-@keyframes poster-shade {
-  to {
-    opacity: 0.45;
-  }
-}
-@media (prefers-reduced-motion: no-preference) and (min-height: 34.0625rem) {
+@media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .poster-stack {
-      view-timeline: --poster-stack block;
+    .cover-scope {
+      timeline-scope: --work-cover;
     }
-    .poster-slot:not(:last-child) .poster,
-    .poster-slot:not(:last-child) .poster-shade {
+    .work-cover {
+      view-timeline: --work-cover block;
+      transform-origin: 50% 0;
+      animation-name: cover-widen;
+      animation-duration: auto;
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); /* widens over the middle, settles as it covers */
+      animation-fill-mode: both;
+      animation-timeline: --work-cover;
+      animation-range: entry 0% entry 100%;
+    }
+    .about-cover {
+      transform-origin: 50% 40%;
+      animation-name: cover-pin, cover-dissolve;
+      animation-duration: auto, auto;
+      /* The pin must track the scroll exactly (linear); the dissolve eases in and out. */
+      animation-timing-function: linear, cubic-bezier(0.45, 0, 0.55, 1);
+      animation-fill-mode: both, both;
+      animation-timeline: --work-cover, --work-cover;
+      animation-range:
+        entry 0% entry 100%,
+        entry 0% entry 80%;
+    }
+    .story-shade {
+      animation-name: cover-shade;
       animation-duration: auto;
       animation-timing-function: linear;
       animation-fill-mode: both;
-      animation-timeline: --poster-stack;
-      animation-range:
-        contain max(0px, calc(var(--i) * (100svh - 1.5rem) - 1.5rem))
-        contain calc(var(--i) * (100svh - 1.5rem) + 100svh - 3rem);
+      animation-timeline: --work-cover;
+      animation-range: entry 0% entry 100%;
     }
-    .poster-slot:not(:last-child) .poster {
-      transform-origin: 50% 0;
-      animation-name: poster-recede;
+  }
+}
+
+/* ---------- 5. Lusion details: letter roll, blur in ---------- */
+/* Letter roll (components/ui/roll-text.tsx): each letter clips to one line and carries a copy of
+   itself one line below (text shadow); hovering the card slides it up, letters 18ms apart. */
+.roll-l {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: 1;
+}
+.roll-l > span {
+  display: block;
+  text-shadow: 0 1em currentColor;
+  transition: translate 600ms var(--ease-out-expo);
+  transition-delay: calc(var(--n, 0) * 18ms);
+}
+.group:hover .roll-l > span,
+.group:focus-visible .roll-l > span {
+  translate: 0 -1em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll-l > span {
+    transition: none;
+  }
+  .group:hover .roll-l > span,
+  .group:focus-visible .roll-l > span {
+    translate: none;
+  }
+}
+
+/* Blur in (ORYZO style): add `data-blur` next to `data-rise` and the element also comes into
+   focus as it rises. Reduced motion: a plain fade. */
+[data-rise][data-blur] {
+  filter: blur(16px);
+  transition:
+    opacity 900ms var(--ease-out-expo),
+    transform 900ms var(--ease-out-expo),
+    filter 900ms var(--ease-out-expo);
+  transition-delay: var(--rise-delay, 0ms);
+}
+[data-in] [data-rise][data-blur] {
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-rise][data-blur] {
+    filter: none;
+  }
+}
+
+/* ---------- 6. Project gallery (/work/<slug>), after Lusion's project pages ---------- */
+/* Phones, portrait screens, reduced motion and browsers without scroll timelines: one column.
+   Landscape screens from 1024px: the page pins and the row (intro, screens, next project) slides
+   sideways as you scroll down. The section is as tall as the row is wide (--row-w, set inline
+   from the screens' sizes), so a scroll down moves the row the same distance. */
+@layer components {
+  .gallery-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    margin-inline: auto;
+    max-width: 80rem;
+    padding: 7rem 1rem 6rem;
+  }
+  .gallery-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .gallery-shot img {
+    width: 100%;
+    height: auto;
+  }
+  .gallery-shot[data-phone] img {
+    width: auto;
+    max-height: 80svh;
+    margin-inline: auto;
+  }
+  .gallery-next {
+    min-height: 20rem;
+  }
+  .gallery-hint {
+    display: none;
+  }
+}
+@keyframes gallery-slide {
+  to {
+    translate: calc(-100% + 100vw) 0;
+  }
+}
+@media (orientation: landscape) and (min-width: 64rem) and (min-height: 34.0625rem) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .gallery {
+      height: calc(100svh + var(--row-w) - 100vw);
+      view-timeline: --gallery block;
     }
-    .poster-slot:not(:first-child) {
-      transform-origin: 50% 0;
-      animation-name: poster-arrive;
+    .gallery-pin {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+    }
+    .gallery-row {
+      flex-direction: row;
+      align-items: center;
+      gap: 2rem;
+      height: 100%;
+      width: max-content;
+      max-width: none;
+      margin: 0;
+      padding: 0 3rem;
+      animation-name: gallery-slide;
       animation-duration: auto;
-      /* Stays tilted while low on the screen, straightens over the middle, settles flat as it lands. */
-      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+      animation-timing-function: linear;
       animation-fill-mode: both;
-      animation-timeline: --poster-stack;
-      animation-range:
-        contain max(0px, calc((var(--i) - 1) * (100svh - 1.5rem) - 1.5rem))
-        contain calc((var(--i) - 1) * (100svh - 1.5rem) + 100svh - 3rem);
+      animation-timeline: --gallery;
+      animation-range: contain 0% contain 100%;
     }
-    .poster-slot:not(:last-child) .poster-shade {
-      animation-name: poster-shade;
+    .gallery-panel {
+      width: min(34rem, 38vw);
+      flex: none;
+    }
+    .gallery-shot {
+      flex: none;
+    }
+    .gallery-shot img,
+    .gallery-shot[data-phone] img {
+      height: 68svh;
+      width: auto;
+      max-height: none;
+      margin: 0;
+    }
+    .gallery-next {
+      height: 68svh;
+    }
+    .gallery-hint {
+      display: block;
     }
   }
 }

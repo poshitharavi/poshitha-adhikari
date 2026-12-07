@@ -17,12 +17,12 @@ export default function Home() {
     <>
       <SmoothScroll />
       <SiteNav sections={site.sections} />
-      <main id="main">
+      <main id="main" className="cover-scope">
         {/* Hero, the scroll story, and About over the pinned typing loop. */}
         <Story start={<StoryStart />} after={<About index={numberOf("about")} />}>
           <Hero />
         </Story>
-        {/* The film ends here: Work slides up over it as a paper sheet. */}
+        {/* The film ends here: Work rises over About as a layer while About dissolves (the cover). */}
         <Work index={numberOf("work")} />
         {/* Placeholders until each section is built (docs/sections.md). */}
         {stubs.map((s) => (

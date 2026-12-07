@@ -4,7 +4,7 @@ import {
   Herr_Von_Muellerhoff,
   Monsieur_La_Doulaise,
 } from "next/font/google";
-import { ProjectPoster } from "@/components/project-poster";
+import { WorkCard } from "@/components/work-card";
 import { Button } from "@/components/ui/button";
 import { PillButton } from "@/components/ui/pill-button";
 import { Quote } from "@/components/ui/quote";
@@ -144,13 +144,14 @@ export default function StyleGuide() {
         </div>
       </Section>
 
-      <Section id="poster" title="Work poster">
+      <Section id="work-card" title="Work card">
         <Text className="max-w-xl">
-          One project per poster, all on the same raised dark surface. On the home page each sits in
-          a sticky slot; the next one tilts in over it while it shrinks a little and dims.
+          One project in the Work grid, after lusion.co/projects. Hover it: the picture zooms a
+          little and the name rolls letter by letter. It opens the project page.
         </Text>
-        <div className="h-[44rem]">
-          <ProjectPoster project={work.projects[1]} index={1} count={work.projects.length} />
+        <div className="grid max-w-4xl gap-8 rounded-3xl bg-ink p-8 md:grid-cols-2">
+          <WorkCard project={work.projects[1]} />
+          <WorkCard project={work.projects[2]} />
         </div>
       </Section>
 

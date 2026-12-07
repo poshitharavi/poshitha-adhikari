@@ -270,6 +270,8 @@ export function Story({
         />
         {/* Fine film grain over the pictures: hides softness and banding, adds a cinematic finish. */}
         <div aria-hidden className="story-grain pointer-events-none absolute inset-0" />
+        {/* Darkens the pinned loop while Work rises over it (the cover, globals.css). */}
+        <div aria-hidden className="story-shade pointer-events-none absolute inset-0 bg-ink opacity-0" />
         <div ref={hero} className="relative z-10 h-full">
           {children}
         </div>
@@ -277,6 +279,9 @@ export function Story({
       {/* Scroll room for the scrub; the stage stays pinned while this passes. */}
       <div aria-hidden style={{ height: `${LENGTH * 100}svh` }} />
       {after}
+      {/* Cover room: the stage stays pinned one more screen while Work rises over `after`
+          (Work starts 100svh early, see sections/work.tsx). */}
+      <div aria-hidden className="h-svh" />
     </div>
   );
 }

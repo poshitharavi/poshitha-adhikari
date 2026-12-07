@@ -1,0 +1,60 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ProjectDetail } from "@/components/project-detail";
+import { SmoothScroll } from "@/components/smooth-scroll";
+import { site } from "@/data/site";
+import { findProject, work } from "@/data/work";
+
+/** One page per project, prerendered at build time. Unknown slugs get the 404. */
+export function generateStaticParams() {
+  return work.projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+  const found = findProject((await params).slug);
+  if (!found) return {};
+  const { project } = found;
+  const title = `${project.name} | ${site.name}`;
+  return {
+    title,
+    description: project.summary,
+    // No og:image until the site has its domain (metadataBase), so the URL never points at localhost.
+    openGraph: { title, description: project.summary, type: "article" },
+  };
+}
+
+export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
+  const found = findProject((await params).slug);
+  if (!found) notFound();
+  const { project, index, next } = found;
+
+  return (
+    <>
+      <SmoothScroll />
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between px-4 py-4 lg:px-12 lg:py-6">
+        <Link
+          href="/#work"
+          className="group caps pointer-events-auto inline-flex items-center gap-3 rounded-full border border-cream/70 bg-ink/60 px-4 py-3 text-cream backdrop-blur-md transition duration-300 ease-out-expo hover:border-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream active:scale-98"
+        >
+          <svg
+            aria-hidden
+            viewBox="0 0 32 32"
+            className="size-4 transition-transform duration-500 ease-out-expo group-hover:-translate-x-1 motion-reduce:transition-none"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M27 16H5M13 8l-8 8 8 8" />
+          </svg>
+          All work
+        </Link>
+      </header>
+      <main id="main" className="min-h-svh bg-ink">
+        <ProjectDetail project={project} index={index} count={work.projects.length} next={next} />
+      </main>
+    </>
+  );
+}

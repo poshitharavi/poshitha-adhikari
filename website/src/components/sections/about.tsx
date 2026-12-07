@@ -15,7 +15,7 @@ export function About({ index }: { index: number }) {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative z-10 flex min-h-svh flex-col pt-24 lg:items-center lg:px-12 lg:py-24"
+      className="about-cover relative z-10 flex min-h-svh flex-col pt-24 lg:items-center lg:px-12 lg:py-24"
     >
       <InView className="mx-auto grid w-full max-w-7xl lg:grid-cols-[1fr_minmax(14rem,24vw)_1fr] lg:gap-x-8 lg:gap-y-8">
         <div

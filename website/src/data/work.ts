@@ -1,26 +1,76 @@
-// Work section: four sample projects shown as stacked posters (docs/sections.md, section 3).
-// DRAFT: facts from each project's docs, repo and live site (2026-12-07). The owner curates the
-// final list later; a separate page with all work comes after. Screens live in public/work/.
+// Work: four sample projects, shown as cards on the home page (docs/sections.md, section 3) and as
+// one detail page each at /work/<slug>.
+// DRAFT: facts from each project's docs, mockups, repo and live site (2026-12-07). The owner
+// curates the final list later; a separate page with all work comes after.
+// Screens live in public/work/ (cover) and public/work/<slug>/ (gallery), captured with headless
+// Chrome from the owner's own mockups and live sites; other people's names are blurred.
 
 export type ProjectStatus = "Live" | "In build" | "In design";
 
+/** One screen. Captured at 1.5 to 2×. Taller than wide means a phone screen. */
+export type Shot = {
+  readonly src: string;
+  readonly width: number;
+  readonly height: number;
+  readonly alt: string;
+  /** Short label under the screen on the detail page. */
+  readonly caption: string;
+};
+
 export type Project = {
   readonly slug: string;
-  /** Full name: the poster's heading for screen readers and the image alt context. */
+  /** Full name: page title, screen readers, image context. */
   readonly name: string;
-  /** The big display title, one entry per line. */
-  readonly title: readonly string[];
-  /** Script genre word layered over the title. */
-  readonly script: string;
+  /** Shorter display name for the card and the detail heading. */
+  readonly title: string;
+  /** One word for the kind of product, first in the card's tag line. */
+  readonly category: string;
   readonly year: string;
   readonly status: ProjectStatus;
+  /** First paragraph: what it is. Also the meta description. */
   readonly summary: string;
+  /** Second paragraph: what is in it. */
+  readonly story: string;
   readonly role: string;
   readonly stack: readonly string[];
   /** Public link, when there is one. */
   readonly link?: { readonly href: string; readonly label: string };
-  /** Captured at 2×. Taller than wide means a phone screen. */
-  readonly image: { readonly src: string; readonly width: number; readonly height: number; readonly alt: string };
+  /** The card's picture. */
+  readonly cover: Shot;
+  /** The detail page's sideways gallery, in order. */
+  readonly gallery: readonly Shot[];
+};
+
+const flexposCover: Shot = {
+  src: "/work/flexpos.jpg",
+  width: 2400,
+  height: 1500,
+  alt: "FlexPOS back office dashboard: today's sales across three stores, the terminals selling and the latest bills.",
+  caption: "Back office: today across every store",
+};
+
+const sarangaCover: Shot = {
+  src: "/work/saranga.jpg",
+  width: 2400,
+  height: 1500,
+  alt: "The albums page of Saranga Nanayakkara's site: “The keepers.” beside a sunset portrait and magazine covers.",
+  caption: "Albums",
+};
+
+const panchiCover: Shot = {
+  src: "/work/panchikawaththa.jpg",
+  width: 780,
+  height: 1688,
+  alt: "Panchikawaththa's feed on a phone, with posts of a computer part and an off road truck. Names are blurred.",
+  caption: "The feed on a phone",
+};
+
+const inviteCover: Shot = {
+  src: "/work/invitations.jpg",
+  width: 2400,
+  height: 1500,
+  alt: "The Invitation Portal sign in screen beside a sample card reserved for one guest.",
+  caption: "Sign in: Google only, no passwords",
 };
 
 export const work = {
@@ -32,78 +82,205 @@ export const work = {
     {
       slug: "flexpos",
       name: "FlexPOS",
-      title: ["FlexPOS"],
-      script: "Retail",
+      title: "FlexPOS",
+      category: "Retail",
       year: "2026",
       status: "In build",
       summary:
         "Point of sale and back office for a business with up to fifty stores. It keeps selling with no internet, in English, Sinhala and Tamil down to the printed receipt.",
+      story:
+        "The till works on a desktop, a tablet or a phone. The back office covers products, stock received from suppliers, stores, staff roles and the Z report that closes every shift.",
       role: "Sole engineer: spec, design and build",
       stack: ["React", "NestJS", "PostgreSQL", "Drizzle", "PWA"],
-      image: {
-        src: "/work/flexpos.jpg",
-        width: 2400,
-        height: 1500,
-        alt: "FlexPOS back office dashboard: today's sales across three stores, the terminals selling and the latest bills.",
-      },
+      cover: flexposCover,
+      gallery: [
+        flexposCover,
+        {
+          src: "/work/flexpos/sell.jpg",
+          width: 2048,
+          height: 1536,
+          alt: "The FlexPOS till on a tablet: five items in the bill, a total of LKR 4,418.60 and a take payment button.",
+          caption: "The till on a tablet",
+        },
+        {
+          src: "/work/flexpos/payment.jpg",
+          width: 2400,
+          height: 1500,
+          alt: "Taking a payment split between cash and card, with the change worked out.",
+          caption: "Split payments, cash and card",
+        },
+        {
+          src: "/work/flexpos/phone.jpg",
+          width: 780,
+          height: 1688,
+          alt: "The same till on a phone, with the bill and a take payment button.",
+          caption: "The till on a phone",
+        },
+        {
+          src: "/work/flexpos/zreport.jpg",
+          width: 2400,
+          height: 1500,
+          alt: "A Z report closing a shift: sales by tender, cash in the drawer and a short variance with a reason.",
+          caption: "Closing a shift: the Z report",
+        },
+        {
+          src: "/work/flexpos/products.jpg",
+          width: 2400,
+          height: 1500,
+          alt: "The products list in the back office, with filters for category, brand, supplier, type and status.",
+          caption: "Catalogue in the back office",
+        },
+      ],
     },
     {
       slug: "saranga",
       name: "Saranga Nanayakkara Photography",
-      title: ["Saranga", "Nanayakkara"],
-      script: "Photography",
+      title: "Saranga Nanayakkara",
+      category: "Photography",
       year: "2026",
       status: "Live",
       summary:
         "A commercial photographer's portfolio told as a 3D scroll story, with albums and booking. Client logins and an admin portal come next.",
+      story:
+        "Every shoot gets its own album page, from fashion and lifestyle to portraits and newborns, and the booking form asks what, when and where in one short step.",
       role: "Freelance: design and build",
       stack: ["Next.js", "React Three Fiber", "GSAP", "Vercel"],
       link: { href: "https://www.sarangananayakkara.com", label: "Visit site" },
-      image: {
-        src: "/work/saranga.jpg",
-        width: 2400,
-        height: 1500,
-        alt: "The albums page of Saranga Nanayakkara's site: “The keepers.” beside a sunset portrait and magazine covers.",
-      },
+      cover: sarangaCover,
+      gallery: [
+        sarangaCover,
+        {
+          src: "/work/saranga/album.jpg",
+          width: 2400,
+          height: 1500,
+          alt: "The Last light album: a fashion shoot on the shore at sunset, with a book a fashion shoot button.",
+          caption: "An album: Last light",
+        },
+        {
+          src: "/work/saranga/phone.jpg",
+          width: 780,
+          height: 1688,
+          alt: "The albums page on a phone: “The keepers.” over a sunset photo.",
+          caption: "Albums on a phone",
+        },
+        {
+          src: "/work/saranga/album2.jpg",
+          width: 2400,
+          height: 1500,
+          alt: "The Vespa days album: a lifestyle shoot with a grey Vespa in old Colombo.",
+          caption: "An album: Vespa days",
+        },
+        {
+          src: "/work/saranga/booking.jpg",
+          width: 2400,
+          height: 1500,
+          alt: "The booking form: name, email, phone, what the shoot is, the date and the scene.",
+          caption: "Booking a shoot",
+        },
+      ],
     },
     {
       slug: "panchikawaththa",
       name: "Panchikawaththa",
-      title: ["Panchikawaththa"],
-      script: "Community",
+      title: "Panchikawaththa",
+      category: "Community",
       year: "2026",
       status: "Live",
       summary: "Sri Lanka's social platform: post anything, join groups, message people, buy and sell.",
+      story:
+        "Posts and discussions, groups for every interest, a vehicle marketplace and trending hashtags to explore, in light and dark themes on any screen.",
       role: "Sole engineer",
       stack: ["Next.js", "NestJS", "Prisma", "PostgreSQL", "AWS S3"],
       link: { href: "https://pnchikawatta.com", label: "Visit site" },
-      image: {
-        src: "/work/panchikawaththa.jpg",
-        width: 780,
-        height: 1688,
-        alt: "Panchikawaththa's feed on a phone, with posts of a computer part and an off road truck. Names are blurred.",
-      },
+      cover: panchiCover,
+      gallery: [
+        panchiCover,
+        {
+          src: "/work/panchikawaththa/feed.jpg",
+          width: 2400,
+          height: 1500,
+          alt: "The feed on a desktop, with For you and Marketplace tabs. Names are blurred.",
+          caption: "The feed on a desktop",
+        },
+        {
+          src: "/work/panchikawaththa/groups.jpg",
+          width: 2400,
+          height: 1500,
+          alt: "The groups page, with a search and a car enthusiasts group to join.",
+          caption: "Groups",
+        },
+        {
+          src: "/work/panchikawaththa/about.jpg",
+          width: 2400,
+          height: 1500,
+          alt: "The about page: the mission and what you can do, from posts to the vehicle marketplace.",
+          caption: "What it is for",
+        },
+      ],
     },
     {
       slug: "invitation-portal",
       name: "Event Invitation Portal",
-      title: ["Invitation", "Portal"],
-      script: "Weddings",
+      title: "Invitation Portal",
+      category: "Weddings",
       year: "2026",
       status: "In design",
       summary:
         "Wedding invitations where every guest unlocks a card addressed to them with their phone number, built for 5,000 guests opening it within an hour.",
+      story:
+        "Hosts sign in with Google in English, Sinhala or Tamil, pick a theme, fill in the card, add the guest list and publish. Four steps, each shown as done or still to do.",
       role: "Architecture and product design",
       stack: ["Next.js", "NestJS", "MongoDB", "Redis"],
-      image: {
-        src: "/work/invitations.jpg",
-        width: 2400,
-        height: 1500,
-        alt: "The Invitation Portal sign in screen beside a sample card reserved for one guest.",
-      },
+      cover: inviteCover,
+      gallery: [
+        inviteCover,
+        {
+          src: "/work/invitations/themes.jpg",
+          width: 2400,
+          height: 1500,
+          alt: "The host's home: two draft invitations to pick up and a gallery of themes by occasion.",
+          caption: "Start with a theme",
+        },
+        {
+          src: "/work/invitations/checklist.jpg",
+          width: 2400,
+          height: 1500,
+          alt: "A draft wedding invitation with the four steps before publishing: theme, card, guests, publish.",
+          caption: "Four steps to publish",
+        },
+        {
+          src: "/work/invitations/phone.jpg",
+          width: 780,
+          height: 1688,
+          alt: "The sign in screen on a phone.",
+          caption: "On a phone",
+        },
+        {
+          src: "/work/invitations/editor.jpg",
+          width: 2400,
+          height: 1500,
+          alt: "The card editor: sections on the left, a live preview of the invitation card on the right.",
+          caption: "The card editor, with a live preview",
+        },
+        {
+          src: "/work/invitations/sinhala.jpg",
+          width: 2400,
+          height: 1500,
+          alt: "The sign in screen in Sinhala.",
+          caption: "In Sinhala",
+        },
+      ],
     },
   ] satisfies readonly Project[],
 
   // The separate page with all work is not built yet: no href renders the pill disabled.
   allWork: { label: "All work", href: null as string | null, note: "The full list is on its way." },
 } as const;
+
+/** The project for a slug, with the one after it (wrapping round) for the "Next project" link. */
+export function findProject(slug: string) {
+  const list = work.projects;
+  const index = list.findIndex((p) => p.slug === slug);
+  if (index === -1) return null;
+  return { project: list[index], index, next: list[(index + 1) % list.length] };
+}

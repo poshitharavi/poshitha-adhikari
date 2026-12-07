@@ -33,7 +33,7 @@ Sampled from the poster pixels. Use the Tailwind names (`bg-cream`, `text-espres
 | `espresso` | `#491A01` | Headlines | 9.9 : 1 |
 | `ink` | `#131209` | Primary buttons, darkest text | 12.7 : 1 |
 | `ink-soft` | `#272727` | Primary button hover | — |
-| `ink-raised` | `#1F1F1F` | Raised surfaces on `ink` (Work posters). From Work on, the page is dark: `ink` sections, cream text, sand labels; copper stays off dark surfaces (contrast) | — |
+| `ink-raised` | `#1F1F1F` | Raised surfaces on `ink` (Work cards). From Work on, the page is dark: `ink` sections, cream text, sand labels, dashed `cream/20` hairlines (ORYZO); copper stays off dark surfaces (contrast) | — |
 
 Rules: backgrounds are flat (no gradients). Copper is an accent, so use at most one copper element per screen.
 
@@ -53,7 +53,7 @@ Mobile size → desktop size (from `lg`, 1024px). Always use these classes, or t
 
 | Class | Spec | Component |
 |---|---|---|
-| `display-poster` | Anton, 48 → 60 (640px) → 96 (1024px) → 128px (1280px), lh 0.85, uppercase | Work poster titles only (`ProjectPoster`); a word over 13 letters steps down to 36px below 640px |
+| `display-poster` | Anton, 48 → 60 (640px) → 96 (1024px) → 128px (1280px), lh 0.85, uppercase | The Work heading only (after Lusion's giant "PROJECTS") |
 | `display-1` | Anton, 48 → 60 (640px) → 96px, lh 0.9, uppercase | `<Display level={1}>` (hero only) |
 | `display-2` | Anton, 48 → 72px, lh 0.9, uppercase | `<Display level={2}>` (section titles) |
 | `display-3` | Anton, 36 → 48px, lh 1, uppercase | `<Display level={3}>` |
@@ -102,8 +102,10 @@ Keep the script inside the same heading so screen readers read one sentence.
 | `SmoothScroll` (`components/smooth-scroll.tsx`, client) | — | Lenis smooth wheel scrolling for the home page (`lerp` 0.1; touch stays native; in-page links glide). Off under reduced motion. `lib/smooth-scroll.ts` lets the story pause it while it plays |
 | `Story` (`components/story.tsx`, client) | `start`, `children`, `after` | Pins the hero; the first scroll plays the frames by itself (about 1.2 s both ways, per part `ms` in `data/story.ts`, timeline in `lib/story.ts`) and lands on `after` (About) over a pinned typing loop; scrolling up from About rewinds. Input is blocked while it plays; in-page links skip it. One rAF throttled scroll listener; frames load coarse to fine after page load |
 | `PillButton` | `href`, `download`, `external`, `tone` dark / light, children | Outlined hairline pill, `caps` label, `Plus` icon. Hover: label rolls up, "+" turns 90°. No `href` renders it disabled (half opacity, `aria-disabled`). `tone="light"` on dark surfaces; `external` opens a new tab |
-| `ProjectPoster` (`components/project-poster.tsx`) | `project`, `index`, `count` | One Work project as a poster: number, year and status; script genre word over a `display-poster` title; the screen overlapping the title's last line; summary, Role, Stack and a link pill. Every poster shares one surface: `ink-raised` with a `cream/10` border, cream title, sand script and labels, `cream/70` summary, light pill (owner found the four colour tones childish, 2026-12-07). Landscape shots are contained on landscape screens and fill the space with a top left crop on portrait screens; phone shots stay whole with a ring frame. Data in `data/work.ts` |
-| `Work` (`components/sections/work.tsx`) | `index` | Near black (`ink`) sheet with rounded top corners overlapping the last 96px of the story (About's bottom padding), header, the poster stack (`ol.poster-stack` > `li.poster-slot` with `--i`), disabled "All work" pill until that page exists |
+| `WorkCard` (`components/work-card.tsx`) | `project`, `delay` | One project in the Work grid, after lusion.co/projects: rounded 16:10 picture on `ink-raised` (phone screens stand on a blurred copy of themselves), tag line (category and three stack items) with the status, name in `display-3`. The whole card links to `/work/<slug>`, named by its heading. Hover: picture zooms to 1.04, the name rolls letter by letter (`RollText`). Blurs in on first view (`data-rise data-blur`) |
+| `RollText` (`components/ui/roll-text.tsx`) | `text` | Lusion letter roll for the nearest `.group`: each letter slides up and a copy rolls in, 18ms apart; words never break. Decorative, pair with `sr-only` text |
+| `ProjectDetail` (`components/project-detail.tsx`) | `project`, `index`, `count`, `next` | The project page (`app/work/[slug]`), after Lusion's: one row with the intro (number, category, year, `display-2` name, summary, story, Role, Status, Stack, link pill), the gallery screens with captions, and a cream "Next project" card. Landscape screens from 1024px: the row pins and slides sideways as you scroll down (`.gallery`, height worked out from the screens so the slide is 1:1). Elsewhere: one column. Fixed "All work" pill back to `/#work` |
+| `Work` (`components/sections/work.tsx`) | `index` | Near black (`ink`) layer that covers About (the cover, below): giant `display-poster` "Work" with the count and a ↘ arrow, the intro, a dashed hairline, then a two column `WorkCard` grid (one column on phones), disabled "All work" pill until that page exists. Starts 100svh early (`-mt-[100svh]`) to overlap the story's cover room |
 | `Plus` | `className` | Drawn "+" mark (pill button icon) |
 | `Button` | `href`, `variant` primary / secondary, `size` md / sm | No `href` renders disabled, so there are no dead links. Full hover, active and focus states |
 
@@ -125,7 +127,10 @@ Taken from the Lusion and GSAP style references (refero.design) the owner likes.
 - Pill hover: label roll + "+" quarter turn. Links: underline draws in.
 - `menu-link`: mobile menu links arrive 60ms apart.
 - **Smooth scrolling** (Lenis, as on romancaseres.cloud and zaylamonroe.framer.website): the wheel glides with weight instead of stepping; anchor links glide to their section. Touch keeps the phone's own scrolling. The scroll story pauses it while it auto plays. Off under reduced motion (anchor links then jump).
-- **Poster stack** (Work): each `.poster-slot` sticks 24px from the top and is one screen tall, so the next poster slides up over it. The incoming slot tilts in at −3° and straightens as it lands (`rotate`, eased in and out, like a dealt card, after Zayla's tilted cards); while covered, `.poster` shrinks to 0.92 (from the top, `scale`) and `.poster-shade` darkens it to 45%. All CSS scroll driven animations on the list's `view-timeline` (no JavaScript); the section clips sideways overflow from the tilt. Browsers without scroll timelines, reduced motion and screens under 544px tall skip the tilt and the recede; short screens also drop the sticking. A focused poster comes to the front.
+- **The cover** (About → Work): Work rises over About as a layer instead of both scrolling up together. Over one screen of scroll About stays put and dissolves (fades, blurs to 12px, shrinks to 0.94, done by 80%), the typing loop behind darkens to 70% `ink`, and Work rises as a sheet 90% wide that widens to full width as it covers. CSS scroll driven animations on Work's `view-timeline` (`--work-cover`, shared through `timeline-scope` on the home `main`); the story keeps its stage pinned one extra screen (cover room). Off under reduced motion and without scroll timelines (Work then simply scrolls up).
+- **Blur in** (ORYZO): `data-blur` next to `data-rise` adds a 16px blur that clears as the element rises in (900ms). Used on the Work header and cards.
+- **Letter roll** (Lusion): `RollText` on card names and the next project card.
+- **Project gallery** (Lusion): on project pages the row of screens slides sideways with the scroll (`gallery-slide`, linear, on the section's `contain` range); the intro and screens arrive with `.reveal` / `.mask-reveal` on load.
 - Next, with the real sections: Zayla style scroll lit paragraphs (words light up as you scroll, B11) and headings rising letter by letter.
 - All of it falls back to a plain fade (or nothing) under reduced motion.
 - Kept from our brand, not taken from the references: colours, Anton / script / Montserrat fonts.
