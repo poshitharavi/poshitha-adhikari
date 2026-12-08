@@ -94,7 +94,7 @@ export function ProjectDetail({
                   sizes={phone ? "(min-width: 1024px) 25vw, 80vw" : "(min-width: 1024px) 70vw, 100vw"}
                 />
                 <figcaption className="eyebrow flex gap-3 pt-3 text-paper/50">
-                  {shot.bare ? <span className="text-copper">{pad(i + 1)}</span> : null}
+                  {shot.bare ? <span className="text-accent-light">{pad(i + 1)}</span> : null}
                   {shot.caption}
                 </figcaption>
               </figure>

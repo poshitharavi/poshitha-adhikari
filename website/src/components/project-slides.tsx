@@ -102,10 +102,10 @@ export function ProjectSlides({ slides }: { slides: readonly Slide[] }) {
               tabIndex={on ? 0 : -1}
               onClick={() => choose(i)}
               className={`slide-tab label relative flex shrink-0 items-center gap-3 overflow-hidden rounded-full border px-4 py-3 text-left transition-colors duration-300 ease-out-expo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper lg:rounded-none lg:border-0 lg:border-l lg:py-4 lg:pl-5 ${
-                on ? `border-copper text-paper ${auto ? "lg:border-paper/20" : ""}` : "border-paper/20 text-paper/50 hover:text-paper/80"
+                on ? `border-accent text-paper ${auto ? "lg:border-paper/20" : ""}` : "border-paper/20 text-paper/50 hover:text-paper/80"
               }`}
             >
-              <span className={on ? "text-copper" : ""}>{pad(i + 1)}</span>
+              <span className={on ? "text-accent-light" : ""}>{pad(i + 1)}</span>
               {slide.label}
               {on && auto ? (
                 <span
@@ -151,7 +151,7 @@ export function ProjectSlides({ slides }: { slides: readonly Slide[] }) {
                 ) : null}
               </div>
               <div className="slide-text flex flex-col gap-4 md:col-span-5">
-                <p className="eyebrow text-copper">
+                <p className="eyebrow text-accent-light">
                   {pad(i + 1)} / {pad(slides.length)}
                 </p>
                 <h2 className="display-3 text-balance text-paper">{slide.title}</h2>
@@ -160,7 +160,7 @@ export function ProjectSlides({ slides }: { slides: readonly Slide[] }) {
                   <ul className="flex flex-col gap-3 pt-2">
                     {slide.points.map((point) => (
                       <li key={point} className="body flex gap-3 text-pretty text-paper/75">
-                        <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-copper" />
+                        <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
                         {point}
                       </li>
                     ))}

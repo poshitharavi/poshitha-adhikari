@@ -32,7 +32,7 @@ export function ProjectFlow({
             <p className="eyebrow text-paper/60">
               {pad(index + 1)} / {pad(count)} · {project.category} · {project.year}
             </p>
-            <p className="eyebrow rounded-full border border-copper/70 px-3 py-1 text-copper">{flow.context}</p>
+            <p className="eyebrow rounded-full border border-accent/70 px-3 py-1 text-accent-light">{flow.context}</p>
           </div>
           <h1 id="project-title" className="mask-reveal display-2 text-balance text-paper lg:display-1">
             <span className="[--reveal-delay:80ms]">{project.title}</span>

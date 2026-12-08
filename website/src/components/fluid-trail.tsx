@@ -8,7 +8,7 @@ const IDLE_MS = 3000;
 
 /**
  * Smoke trail behind the Work grid, after lusion.co/projects: moving the mouse stirs a warm
- * cream smoke with copper and sand fringes that swirls and fades in about a second
+ * cream smoke with accent and sand fringes that swirls and fades in about a second
  * (simulation in lib/fluid.ts). Place it first inside a `relative` section and give the content
  * after it `relative`, so cards and text sit on top. The canvas is one screen tall and sticks
  * to the top of the screen while the section scrolls past.

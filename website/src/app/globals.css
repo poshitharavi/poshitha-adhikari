@@ -19,7 +19,8 @@
   --color-paper: #ede6da; /* text on the dark sections: a cooler cream */
   --color-sand: #d2ad7f; /* surfaces, wall in shade */
   --color-clay: #8b6643; /* muted details, large text only */
-  --color-copper: #a14b06; /* script accent, large text only */
+  --color-accent: #3d55e2; /* accent blue (after yourcreative.com.au): lines, fills, text on paper */
+  --color-accent-light: #6f82ee; /* the same blue lighter: small text on black (6.1:1; accent is 3.6:1) */
   --color-bark: #553720; /* body text, small caps */
   --color-espresso: #491a01; /* headlines */
   --color-ink: #000000; /* buttons, darkest text, the dark sections (pure black, 2026-12-08) */
@@ -303,7 +304,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
 }
 
-/* Text cursor for the hero greeter: copper bar, solid while typing, blinks while waiting. */
+/* Text cursor for the hero greeter: accent bar, solid while typing, blinks while waiting. */
 @keyframes caret-blink {
   0%,
   49% {
@@ -320,7 +321,7 @@ body {
   height: 0.85em;
   margin-left: 0.06em;
   vertical-align: -0.06em;
-  background: var(--color-copper);
+  background: var(--color-accent);
 }
 .typer-caret[data-idle] {
   animation: caret-blink 1000ms step-end infinite;
@@ -613,7 +614,7 @@ body {
 /* ---------- Dot button (`DotButton`), after Lusion's "See all projects" ----------
    The fill is a circle twice the pill's width, centred on the dot and scaled from nothing: as it
    grows, the pill's rounded outline clips it, so its front sweeps across as a flattening arc.
-   Slow, fast, slow (like a drop spreading); the colour lags behind, copper to cream. Leaving runs
+   Slow, fast, slow (like a drop spreading); the colour lags behind, accent to cream. Leaving runs
    it back a little slower, the colour turning first. Reduced motion: only the colours change. */
 .dot-button {
   --dot-ease: cubic-bezier(0.65, 0, 0.35, 1);
@@ -628,7 +629,7 @@ body {
   translate: -50% -50%;
   scale: 0;
   border-radius: 9999px;
-  background-color: var(--color-copper);
+  background-color: var(--color-accent);
   transition:
     scale 520ms var(--dot-ease),
     background-color 220ms ease-out;
@@ -674,7 +675,7 @@ body {
     translate 500ms var(--ease-out-expo) 180ms;
 }
 @media (hover: none) {
-  .dot-button:hover:not(:focus-visible) .dot-button-fill { scale: 0; background-color: var(--color-copper); }
+  .dot-button:hover:not(:focus-visible) .dot-button-fill { scale: 0; background-color: var(--color-accent); }
   .dot-button:hover:not(:focus-visible) .dot-button-label { color: var(--color-paper); translate: 0 0; }
   .dot-button:hover:not(:focus-visible) .dot-button-arrow { opacity: 0; }
 }
@@ -732,7 +733,7 @@ body {
 
 /* Project slides (ProjectSlides). All slides share one cell; the active one fades and rises in,
    its picture settles from 94% and its text follows a beat later. The method's phases step down
-   and fill copper one after another. The progress line runs along the active tab's foot (its
+   and fill accent one after another. The progress line runs along the active tab's foot (its
    left edge from 1024px). Reduced motion: no movement, only the swap. */
 .slide {
   opacity: 0;
@@ -779,8 +780,8 @@ body {
 .slide[data-active] .slide-phase {
   opacity: 1;
   translate: 0 0;
-  background-color: color-mix(in oklab, var(--color-copper) 22%, transparent);
-  border-color: var(--color-copper);
+  background-color: color-mix(in oklab, var(--color-accent) 22%, transparent);
+  border-color: var(--color-accent);
   transition-delay: var(--phase), var(--phase), calc(var(--phase) + 250ms), calc(var(--phase) + 250ms);
 }
 @keyframes slide-progress {
@@ -803,7 +804,7 @@ body {
   position: absolute;
   inset: auto 0 0 0;
   height: 2px;
-  background: var(--color-copper);
+  background: var(--color-accent);
   transform-origin: left;
   animation: slide-progress linear both;
 }

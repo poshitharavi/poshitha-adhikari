@@ -163,7 +163,7 @@ function Tile({ project: p, image }: { project: ProjectEntry; image: TileImage }
 function Badge({ strong, children }: { strong?: boolean; children: string }) {
   return (
     <li
-      className={`tech-label rounded-full border px-3 py-1 ${strong ? "border-copper bg-copper/15 text-paper" : "border-paper/25 text-paper/70"}`}
+      className={`tech-label rounded-full border px-3 py-1 ${strong ? "border-accent bg-accent/15 text-paper" : "border-paper/25 text-paper/70"}`}
     >
       {children}
     </li>
