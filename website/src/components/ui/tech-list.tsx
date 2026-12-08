@@ -1,56 +1,55 @@
-import { logoColor, techMark, type Tech } from "@/lib/tech";
+import type { Tech } from "@/lib/tech";
+import { TechLogo } from "./tech-logo";
+
+/** Fixed columns, so logos line up group under group (About). Static strings for Tailwind. */
+const COLUMNS = {
+  1: "grid grid-cols-1",
+  2: "grid grid-cols-2",
+  /** Two columns, four from 1536px. */
+  4: "grid grid-cols-2 2xl:grid-cols-4",
+} as const;
 
 /**
- * A wrapping row of technologies, each a brand logo and a mono label (after the skills list on
- * romancaseres.cloud). `surface` picks readable colours: logos keep their brand colour unless it
- * would vanish there (lib/tech.ts). Logos are decorative; the labels carry the names.
+ * Technologies, each a brand logo and a mono label (after the skills list on romancaseres.cloud).
+ * A wrapping row by default; `columns` lines them up in a grid instead. `surface` picks readable
+ * colours: logos keep their brand colour unless it would vanish there (lib/tech.ts). Logos are
+ * decorative; the labels carry the names. `sequence` (the first item's place) makes the items
+ * light up one after another inside an <InView> (globals.css, sequence).
  */
 export function TechList({
   items,
   surface,
   size = "md",
+  columns,
+  sequence,
   className = "",
 }: {
   items: readonly Tech[];
   surface: "dark" | "light";
-  /** `sm` for cards (16px logos), `md` elsewhere (20px). */
-  size?: "sm" | "md";
+  /** `sm` for cards (16px logos), `md` elsewhere (20px), `lg` for About (24px, larger labels). */
+  size?: "sm" | "md" | "lg";
+  columns?: keyof typeof COLUMNS;
+  sequence?: number;
   className?: string;
 }) {
-  const box = size === "sm" ? "size-4" : "size-5";
-  const label = surface === "dark" ? "text-cream/80" : "text-bark";
-  const tile = surface === "dark" ? "var(--color-cream)" : "var(--color-ink)";
+  const color = surface === "dark" ? "text-cream/80" : "text-bark";
+  const logo = { sm: "size-4", md: "size-5", lg: "size-6" }[size];
+  const label = size === "lg" ? "tech-label-lg" : "tech-label";
+  const layout = columns ? `${COLUMNS[columns]} gap-x-8 gap-y-4` : "flex flex-wrap gap-x-5 gap-y-3";
 
   return (
-    <ul className={`flex flex-wrap gap-x-5 gap-y-3 ${className}`}>
-      {items.map((name) => {
-        const mark = techMark(name);
-        return (
-          <li key={name} className="inline-flex items-center gap-2">
-            <svg aria-hidden viewBox="0 0 24 24" className={`${box} shrink-0`}>
-              {"icon" in mark ? (
-                <path d={mark.icon.path} fill={logoColor(mark.icon.hex, surface)} />
-              ) : (
-                <>
-                  <rect x="0.75" y="0.75" width="22.5" height="22.5" rx="5" fill="none" stroke={tile} strokeOpacity="0.6" strokeWidth="1.5" />
-                  <text
-                    x="12"
-                    y="15.5"
-                    textAnchor="middle"
-                    fontFamily="var(--font-mono)"
-                    fontSize={mark.letters.length > 2 ? 8 : 10}
-                    fontWeight="700"
-                    fill={tile}
-                  >
-                    {mark.letters}
-                  </text>
-                </>
-              )}
-            </svg>
-            <span className={`tech-label ${label}`}>{name}</span>
-          </li>
-        );
-      })}
+    <ul className={`${layout} ${className}`}>
+      {items.map((name, i) => (
+        <li
+          key={name}
+          data-seq={sequence === undefined ? undefined : ""}
+          style={sequence === undefined ? undefined : ({ "--seq": sequence + i } as React.CSSProperties)}
+          className={`inline-flex items-center ${size === "lg" ? "gap-3" : "gap-2"}`}
+        >
+          <TechLogo name={name} surface={surface} className={logo} />
+          <span className={`${label} ${color}`}>{name}</span>
+        </li>
+      ))}
     </ul>
   );
 }

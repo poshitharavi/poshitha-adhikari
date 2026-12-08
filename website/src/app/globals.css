@@ -95,6 +95,15 @@ body {
     font-size: var(--text-5xl);
   }
 }
+@utility display-4 {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 1;
+  text-transform: uppercase;
+  @media (width >= 64rem) {
+    font-size: var(--text-3xl);
+  }
+}
 
 /* Poster title: Anton, uppercase, the biggest type on the page (the Work heading).
    48 → 60 (640px) → 96 (1024px) → 128px (1280px). */
@@ -181,6 +190,15 @@ body {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   line-height: var(--text-xs--line-height);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* Tech label, large: the same caps at 14/20, for About's stack lists. */
+@utility tech-label-lg {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
   font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -463,6 +481,32 @@ body {
 @media (prefers-reduced-motion: reduce) {
   [data-rise][data-blur] {
     filter: none;
+  }
+}
+
+/* Sequence: [data-seq] items inside an <InView> start faint and light up one after another
+   (--seq is each item's place); logos inside turn from grey to their colour as they are reached.
+   About's stack (TechList `sequence`). Reduced motion: shown as is. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-seq] {
+    opacity: 0.25;
+    transition: opacity 600ms var(--ease-out-expo);
+    transition-delay: calc(500ms + var(--seq) * 45ms);
+  }
+  [data-seq] svg {
+    filter: grayscale(1);
+    scale: 0.7;
+    transition:
+      filter 600ms var(--ease-out-expo),
+      scale 600ms var(--ease-out-expo);
+    transition-delay: calc(500ms + var(--seq) * 45ms);
+  }
+  [data-in] [data-seq] {
+    opacity: 1;
+  }
+  [data-in] [data-seq] svg {
+    filter: none;
+    scale: 1;
   }
 }
 

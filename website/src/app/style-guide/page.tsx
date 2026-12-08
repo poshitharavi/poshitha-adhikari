@@ -42,6 +42,7 @@ const typeScale = [
   { name: "display-1", spec: "Anton · 48 → 60 → 96px", sample: "Display one", cls: "display-1 text-espresso" },
   { name: "display-2", spec: "Anton · 48 → 72px", sample: "Display two", cls: "display-2 text-espresso" },
   { name: "display-3", spec: "Anton · 36 → 48px", sample: "Display three", cls: "display-3 text-espresso" },
+  { name: "display-4", spec: "Anton · 24 → 30px", sample: "Display four", cls: "display-4 text-espresso" },
   { name: "script-1", spec: "Script · 72 → 128px", sample: "Building", cls: "script-1 text-copper" },
   { name: "script-2", spec: "Script · 48 → 72px", sample: "Building", cls: "script-2 text-copper" },
   { name: "eyebrow", spec: "Montserrat 500 · 12 → 14px · tracked caps", sample: "Discipline today. Freedom tomorrow.", cls: "eyebrow text-bark" },

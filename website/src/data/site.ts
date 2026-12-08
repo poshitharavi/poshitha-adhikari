@@ -39,8 +39,11 @@ export const site = {
 
   // DRAFT from the owner's career story (2026-11-25). Owner to confirm wording and the Zerobeta title.
   about: {
-    script: "Building",
-    heading: "products end to end",
+    // The name is shown nowhere else on the page (the hero only greets), so About introduces them.
+    // Other headings considered: "From idea / to live product", "Behind / the screens",
+    // "Building / products end to end" (the previous one).
+    script: "Meet",
+    heading: "Poshitha",
     // Third person. A lead paragraph, then smaller supporting ones (after romancaseres.cloud).
     // In the supporting paragraphs plain strings are text; { text, href } is a highlighted link.
     lead: "Poshitha is a senior full stack engineer based in Sri Lanka, building software since 2018 with a knack for owning a product end to end: from the first requirements call and the data model to the interface and the pipeline that puts it live on AWS.",
@@ -54,13 +57,15 @@ export const site = {
         ", a Sri Lankan social platform that is live today.",
       ],
     ],
-    // DRAFT, from the owner's career history (2026-11-25): owner to confirm. Logos in lib/tech.ts.
+    // DRAFT, from the owner's career history (2026-11-25): owner to confirm the tools. Logos in
+    // lib/tech.ts. Laid out like the system they build: the client side (Frontend, Mobile) on the
+    // left, the server side (Backend, Data) on the right, and the last group across the bottom.
     skills: [
       { group: "Frontend", items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Three.js"] },
-      { group: "Mobile", items: ["Android", "React Native"] },
       { group: "Backend", items: ["Node.js", "NestJS", "Java", "Spring Boot", "Laravel"] },
+      { group: "Mobile", items: ["Android", "React Native"] },
       { group: "Data", items: ["PostgreSQL", "MySQL", "Redis", "Prisma"] },
-      { group: "Cloud", items: ["AWS", "Docker", "Vercel", "Git"] },
+      { group: "Cloud and tools", items: ["AWS", "Docker", "Vercel", "Git"] },
     ],
   },
 
