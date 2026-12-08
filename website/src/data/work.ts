@@ -7,7 +7,7 @@
 
 import type { Tech } from "@/lib/tech";
 
-export type ProjectStatus = "Live" | "In build" | "In design";
+export type ProjectStatus = "Live" | "In build" | "In design" | "Delivered";
 
 /** One screen. Captured at 1.5 to 2×. Taller than wide means a phone screen. */
 export type Shot = {
@@ -17,6 +17,10 @@ export type Shot = {
   readonly alt: string;
   /** Short label under the screen on the detail page. */
   readonly caption: string;
+  /** A cut out scene on black (illustrations): no frame, so it floats on the page, with a step number. */
+  readonly bare?: boolean;
+  /** Labels pinned on the picture, at x and y as fractions of its size (left edge, vertical centre). */
+  readonly notes?: readonly { readonly x: number; readonly y: number; readonly text: string }[];
 };
 
 export type Project = {
@@ -75,6 +79,23 @@ const inviteCover: Shot = {
   alt: "The Invitation Portal sign in screen beside a sample card reserved for one guest.",
   caption: "Sign in: Google only, no passwords",
 };
+
+const sedShot = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/sed/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+});
+
+const sedCover = sedShot(
+  "register",
+  1460,
+  974,
+  "Illustration: a tailor in a small workshop registers the business online on a laptop, and the form is accepted.",
+  "Register the business online",
+);
 
 export const work = {
   script: "Selected",
@@ -279,11 +300,74 @@ export const work = {
 
   all: { label: "See all projects", href: "/projects" },
 
+  /**
+   * Company projects told as a story, one page each, not shown on the home page. DRAFT: from the
+   * owner's own account (2026-12-08). Pictures are illustrations still to be made.
+   */
+  archive: [
+    {
+      slug: "sed",
+      name: "SED web system",
+      title: "SED web system",
+      category: "Government",
+      year: "2018",
+      status: "Delivered",
+      summary:
+        "A web system for SED, Sri Lanka's small enterprise development body. Small entrepreneurs register online and stay in touch with SED officers, and SED runs its internal operations from the same system.",
+      story:
+        "It was my first project. Over three months I designed and built it end to end on Laravel 5.2: the screens in Bootstrap and jQuery, the PHP back end, and a MySQL database modelled with Laravel's Eloquent ORM.",
+      role: "Front end and back end, from design to build",
+      stack: ["Laravel", "PHP", "Eloquent ORM", "MySQL", "Bootstrap", "jQuery"],
+      cover: { ...sedCover, src: "/work/sed/cover.jpg", width: 1558, height: 974 },
+      gallery: [
+        sedCover,
+        sedShot(
+          "form",
+          1632,
+          822,
+          "Illustration: hands at a laptop filling in a registration form in three steps, the last one a document upload.",
+          "Step by step, documents included",
+        ),
+        sedShot(
+          "messages",
+          1080,
+          802,
+          "Illustration: the business owner reads a message on a phone in the shop while an SED officer replies from the office.",
+          "Owners and officers in one conversation",
+        ),
+        sedShot(
+          "operations",
+          1218,
+          912,
+          "Illustration: an SED officer reviews a list of applications with their status, and one is stamped approved.",
+          "Internal operations: review and approve",
+        ),
+        {
+          ...sedShot(
+            "stack",
+            1542,
+            832,
+            "Illustration: a laptop with code beside four stacked layers: Bootstrap and jQuery screens, Laravel 5.2 and PHP, the Eloquent ORM, and MySQL.",
+            "Under the hood",
+          ),
+          notes: [
+            { x: 0.64, y: 0.13, text: "Bootstrap · jQuery" },
+            { x: 0.64, y: 0.29, text: "Laravel 5.2 · PHP" },
+            { x: 0.64, y: 0.41, text: "Eloquent ORM" },
+            { x: 0.64, y: 0.53, text: "MySQL" },
+          ],
+        },
+      ],
+    },
+  ] satisfies readonly Project[],
 } as const;
+
+/** Every project with a page: the home page's selection, then the stories. */
+export const allProjects: readonly Project[] = [...work.projects, ...work.archive];
 
 /** The project for a slug, with the one after it (wrapping round) for the "Next project" link. */
 export function findProject(slug: string) {
-  const list = work.projects;
+  const list = allProjects;
   const index = list.findIndex((p) => p.slug === slug);
   if (index === -1) return null;
   return { project: list[index], index, next: list[(index + 1) % list.length] };

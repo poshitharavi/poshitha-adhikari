@@ -203,9 +203,10 @@ export const projectIndex = {
       category: "Government",
       from: 2018,
       to: 2018,
-      summary: "A Laravel system for Sri Lanka's small enterprise development body, built with the Belvantage team.",
-      stack: ["Laravel", "PHP", "Bootstrap", "MySQL"],
+      summary: "Online registration for small entrepreneurs, messages with SED officers and SED's internal operations, built end to end on Laravel in three months. My first project.",
+      stack: ["Laravel", "PHP", "MySQL", "Bootstrap", "jQuery"],
       team: "With the Belvantage team",
+      href: "/projects/sed",
     },
     {
       id: "seylan-mail",

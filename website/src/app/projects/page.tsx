@@ -6,7 +6,7 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { ProjectIndex } from "@/components/project-index";
 import { site } from "@/data/site";
 import { placeholderImage, projectIndex } from "@/data/projects";
-import { work } from "@/data/work";
+import { allProjects, work } from "@/data/work";
 
 export const metadata: Metadata = {
   title: `Projects | ${site.name}`,
@@ -23,8 +23,8 @@ export default function ProjectsPage() {
   // Real covers for the projects with pages, placeholders for the rest.
   const images = Object.fromEntries(
     projectIndex.entries.map((p) => {
-      const cover = work.projects.find((w) => p.href === `/projects/${w.slug}`)?.cover;
-      const image = cover ? { src: cover.src, width: cover.width, height: cover.height, placeholder: false } : placeholderImage(p.id);
+      const cover = allProjects.find((w) => p.href === `/projects/${w.slug}`)?.cover;
+      const image = cover ? { src: cover.src, width: cover.width, height: cover.height, placeholder: cover.src.startsWith("http") } : placeholderImage(p.id);
       return [p.id, image];
     }),
   );

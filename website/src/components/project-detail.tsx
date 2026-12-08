@@ -86,19 +86,36 @@ export function ProjectDetail({
 
           {project.gallery.map((shot, i) => {
             const phone = shot.height > shot.width;
+            const frame = shot.bare ? "" : `border border-paper/10 ${phone ? "rounded-3xl ring-4 ring-ink-raised" : "rounded-xl"}`;
             return (
               <figure key={shot.src} className="gallery-shot reveal" data-phone={phone || undefined} style={{ "--reveal-delay": `${300 + i * 120}ms` } as React.CSSProperties}>
-                <Image
-                  src={shot.src}
-                  width={shot.width}
-                  height={shot.height}
-                  alt={shot.alt}
-                  preload={i === 0}
-                  loading={i === 0 ? undefined : "eager"}
-                  sizes={phone ? "(min-width: 1024px) 25vw, 80vw" : "(min-width: 1024px) 70vw, 100vw"}
-                  className={`border border-paper/10 ${phone ? "rounded-3xl ring-4 ring-ink-raised" : "rounded-xl"}`}
-                />
-                <figcaption className="eyebrow pt-3 text-paper/50">{shot.caption}</figcaption>
+                <div className="relative">
+                  <Image
+                    src={shot.src}
+                    width={shot.width}
+                    height={shot.height}
+                    alt={shot.alt}
+                    preload={i === 0}
+                    loading={i === 0 ? undefined : "eager"}
+                    sizes={phone ? "(min-width: 1024px) 25vw, 80vw" : "(min-width: 1024px) 70vw, 100vw"}
+                    className={frame}
+                  />
+                  {shot.notes?.map((note) => (
+                    <span
+                      key={note.text}
+                      aria-hidden
+                      className="label absolute flex -translate-y-1/2 items-center gap-2 whitespace-nowrap text-paper max-lg:text-[10px] lg:gap-3"
+                      style={{ left: `${note.x * 100}%`, top: `${note.y * 100}%` }}
+                    >
+                      <span className="h-px w-3 bg-copper lg:w-10" />
+                      {note.text}
+                    </span>
+                  ))}
+                </div>
+                <figcaption className="eyebrow flex gap-3 pt-3 text-paper/50">
+                  {shot.bare ? <span className="text-copper">{pad(i + 1)}</span> : null}
+                  {shot.caption}
+                </figcaption>
               </figure>
             );
           })}

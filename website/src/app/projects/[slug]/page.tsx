@@ -4,11 +4,11 @@ import { notFound } from "next/navigation";
 import { ProjectDetail } from "@/components/project-detail";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { site } from "@/data/site";
-import { findProject, work } from "@/data/work";
+import { allProjects, findProject } from "@/data/work";
 
 /** One page per project, prerendered at build time. Unknown slugs get the 404. */
 export function generateStaticParams() {
-  return work.projects.map((p) => ({ slug: p.slug }));
+  return allProjects.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
@@ -53,7 +53,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </Link>
       </header>
       <main id="main" className="min-h-svh bg-ink">
-        <ProjectDetail project={project} index={index} count={work.projects.length} next={next} />
+        <ProjectDetail project={project} index={index} count={allProjects.length} next={next} />
       </main>
     </>
   );
