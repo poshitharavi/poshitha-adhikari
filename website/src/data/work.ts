@@ -1,7 +1,7 @@
-// Work: four sample projects, shown as cards on the home page (docs/sections.md, section 3) and as
-// one detail page each at /work/<slug>.
+// Projects: four sample projects, shown as cards on the home page (docs/sections.md, section 3), on
+// the all projects page (/projects) and as one detail page each at /projects/<slug>.
 // DRAFT: facts from each project's docs, mockups, repo and live site (2026-12-07). The owner
-// curates the final list later; a separate page with all work comes after.
+// curates the final list later.
 // Screens live in public/work/ (cover) and public/work/<slug>/ (gallery), captured with headless
 // Chrome from the owner's own mockups and live sites; other people's names are blurred.
 
@@ -78,7 +78,8 @@ const inviteCover: Shot = {
 
 export const work = {
   script: "Selected",
-  heading: "Work",
+  eyebrow: "Selected projects",
+  heading: "Projects",
   intro: "Four recent projects, each owned end to end: two live, one in build and one in design.",
 
   projects: [
@@ -276,8 +277,8 @@ export const work = {
     },
   ] satisfies readonly Project[],
 
-  // The separate page with all work is not built yet: no href renders the pill disabled.
-  allWork: { label: "All work", href: null as string | null, note: "The full list is on its way." },
+  all: { label: "See all projects", href: "/projects" },
+
 } as const;
 
 /** The project for a slug, with the one after it (wrapping round) for the "Next project" link. */

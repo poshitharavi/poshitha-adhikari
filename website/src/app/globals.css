@@ -510,7 +510,7 @@ body {
   }
 }
 
-/* ---------- 6. Project gallery (/work/<slug>), after Lusion's project pages ---------- */
+/* ---------- 6. Project gallery (/projects/<slug>), after Lusion's project pages ---------- */
 /* Phones, portrait screens, reduced motion and browsers without scroll timelines: one column.
    Landscape screens from 1024px: the page pins and the row (intro, screens, next project) slides
    sideways as you scroll down. The section is as tall as the row is wide (--row-w, set inline
@@ -607,4 +607,82 @@ body {
   background-size: 128px 128px;
   mix-blend-mode: overlay;
   opacity: 0.09;
+}
+
+/* ---------- Dot button (`DotButton`), after Lusion's "See all projects" ----------
+   The fill is a circle twice the pill's width, centred on the dot and scaled from nothing: as it
+   grows, the pill's rounded outline clips it, so its front sweeps across as a flattening arc.
+   Slow, fast, slow (like a drop spreading); the colour lags behind, copper to cream. Leaving runs
+   it back a little slower, the colour turning first. Reduced motion: only the colours change. */
+.dot-button {
+  --dot-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  transition: border-color 300ms ease-out, scale 300ms var(--ease-out-expo);
+}
+.dot-button-fill {
+  position: absolute;
+  top: 50%;
+  left: 1.5rem;
+  width: 200%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  scale: 0;
+  border-radius: 9999px;
+  background-color: var(--color-copper);
+  transition:
+    scale 520ms var(--dot-ease),
+    background-color 220ms ease-out;
+}
+.dot-button-label {
+  position: relative;
+  transition:
+    color 220ms ease-out,
+    translate 450ms var(--ease-out-expo);
+}
+.dot-button-arrow {
+  opacity: 0;
+  translate: -0.5rem 0;
+  color: var(--color-ink);
+  transition:
+    opacity 200ms ease-out,
+    translate 450ms var(--ease-out-expo);
+}
+@media (hover: hover) {
+  .dot-button:hover {
+    border-color: var(--color-cream);
+  }
+}
+.dot-button:is(:hover, :focus-visible) .dot-button-fill {
+  scale: 1;
+  background-color: var(--color-cream);
+  transition:
+    scale 420ms var(--dot-ease),
+    background-color 320ms ease-out 120ms;
+}
+.dot-button:is(:hover, :focus-visible) .dot-button-label {
+  color: var(--color-ink);
+  translate: -1.25rem 0;
+  transition:
+    color 260ms ease-out 120ms,
+    translate 500ms var(--ease-out-expo) 80ms;
+}
+.dot-button:is(:hover, :focus-visible) .dot-button-arrow {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 260ms ease-out 180ms,
+    translate 500ms var(--ease-out-expo) 180ms;
+}
+@media (hover: none) {
+  .dot-button:hover:not(:focus-visible) .dot-button-fill { scale: 0; background-color: var(--color-copper); }
+  .dot-button:hover:not(:focus-visible) .dot-button-label { color: var(--color-cream); translate: 0 0; }
+  .dot-button:hover:not(:focus-visible) .dot-button-arrow { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot-button-fill { scale: 1; background-color: transparent; }
+  .dot-button:is(:hover, :focus-visible) .dot-button-fill { background-color: var(--color-cream); }
+  .dot-button-label,
+  .dot-button-arrow,
+  .dot-button:is(:hover, :focus-visible) :is(.dot-button-label, .dot-button-arrow) {
+    translate: none;
+  }
 }

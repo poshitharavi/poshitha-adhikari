@@ -11,7 +11,7 @@ export function generateStaticParams() {
   return work.projects.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const found = findProject((await params).slug);
   if (!found) return {};
   const { project } = found;
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   };
 }
 
-export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
+export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   const found = findProject((await params).slug);
   if (!found) notFound();
   const { project, index, next } = found;
@@ -34,7 +34,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
       <SmoothScroll />
       <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between px-4 py-4 lg:px-12 lg:py-6">
         <Link
-          href="/#work"
+          href="/projects"
           className="group caps pointer-events-auto inline-flex items-center gap-3 rounded-full border border-cream/70 bg-ink/60 px-4 py-3 text-cream backdrop-blur-md transition duration-300 ease-out-expo hover:border-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream active:scale-98"
         >
           <svg
@@ -49,7 +49,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           >
             <path d="M27 16H5M13 8l-8 8 8 8" />
           </svg>
-          All work
+          All projects
         </Link>
       </header>
       <main id="main" className="min-h-svh bg-ink">

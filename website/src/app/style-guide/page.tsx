@@ -6,6 +6,7 @@ import {
 } from "next/font/google";
 import { WorkCard } from "@/components/work-card";
 import { Button } from "@/components/ui/button";
+import { DotButton } from "@/components/ui/dot-button";
 import { PillButton } from "@/components/ui/pill-button";
 import { Quote } from "@/components/ui/quote";
 import { Display, Eyebrow, Script, Text } from "@/components/ui/typography";
@@ -103,6 +104,9 @@ export default function StyleGuide() {
         <div className="flex flex-wrap justify-center gap-3">
           <PillButton href="#colors">Pill button</PillButton>
           <PillButton>Pill disabled</PillButton>
+          <span className="rounded-full bg-ink p-2">
+            <DotButton href="#colors">See all projects</DotButton>
+          </span>
           <span className="rounded-full bg-ink p-2">
             <PillButton href="#colors" tone="light">
               Pill on dark

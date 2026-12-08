@@ -11,7 +11,7 @@ import { site } from "@/data/site";
 const numberOf = (id: string) => site.sections.findIndex((s) => s.id === id) + 1;
 
 export default function Home() {
-  const stubs = site.sections.filter((s) => s.id !== "about" && s.id !== "work");
+  const stubs = site.sections.filter((s) => s.id !== "about" && s.id !== "projects");
 
   return (
     <>
@@ -22,8 +22,8 @@ export default function Home() {
         <Story start={<StoryStart />} after={<About index={numberOf("about")} />}>
           <Hero />
         </Story>
-        {/* The film ends here: Work rises over About as a layer while About dissolves (the cover). */}
-        <Work index={numberOf("work")} />
+        {/* The film ends here: Projects rises over About as a layer while About dissolves (the cover). */}
+        <Work index={numberOf("projects")} />
         {/* Placeholders until each section is built (docs/sections.md). */}
         {stubs.map((s) => (
           <SectionStub key={s.id} id={s.id} index={numberOf(s.id)} label={s.label} />

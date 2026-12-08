@@ -72,7 +72,7 @@ export const site = {
   // Page sections, in order. Drives the top navigation and the section anchors.
   sections: [
     { id: "about", label: "About" },
-    { id: "work", label: "Work" },
+    { id: "projects", label: "Projects" },
     { id: "experience", label: "Experience" },
     { id: "skills", label: "Skills" },
     { id: "beyond", label: "Beyond the code" },

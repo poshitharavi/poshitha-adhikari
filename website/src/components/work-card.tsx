@@ -6,7 +6,7 @@ import { RollText } from "./ui/roll-text";
 import { TechList } from "./ui/tech-list";
 
 /**
- * One project in the Work grid, after lusion.co/projects: a rounded picture, the category with
+ * One project in the Projects grid, after lusion.co/projects: a rounded picture, the category with
  * the status, the name in Anton, and the stack as logos (TechList). The whole card links to the
  * project page. Hover: the picture zooms a little and the name rolls letter by letter. Blurs in
  * the first time it scrolls into view. Phone screens stand on a blurred copy of themselves.
@@ -18,7 +18,7 @@ export function WorkCard({ project, delay = 0 }: { project: Project; delay?: num
   return (
     <InView>
       <Link
-        href={`/work/${project.slug}`}
+        href={`/projects/${project.slug}`}
         aria-labelledby={`${project.slug}-card`}
         data-rise
         data-blur

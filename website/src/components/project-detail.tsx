@@ -104,7 +104,7 @@ export function ProjectDetail({
           })}
 
           <Link
-            href={`/work/${next.slug}`}
+            href={`/projects/${next.slug}`}
             aria-labelledby="next-project"
             className="gallery-panel gallery-next group justify-between rounded-xl bg-cream p-8 text-espresso transition-colors duration-300 ease-out-expo hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
           >

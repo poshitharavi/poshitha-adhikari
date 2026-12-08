@@ -2,10 +2,10 @@ import { work } from "@/data/work";
 import { FluidTrail } from "../fluid-trail";
 import { InView } from "../in-view";
 import { WorkCard } from "../work-card";
-import { PillButton } from "../ui/pill-button";
+import { DotButton } from "../ui/dot-button";
 
 /**
- * Work: the projects as a card grid after lusion.co/projects (docs/sections.md, section 3).
+ * Projects (file kept as work.tsx): the projects as a card grid after lusion.co/projects (docs/sections.md, section 3).
  * It arrives as a layer: a near black sheet that rises over About while About stays put and
  * dissolves, widening to full width as it covers (the "cover", globals.css). The page starts
  * with 100svh of overlap so the cover has room (`-mt-[100svh]`, matched by the story's cover room).
@@ -19,16 +19,16 @@ export function Work({ index }: { index: number }) {
   const count = String(work.projects.length).padStart(2, "0");
   return (
     <section
-      id="work"
-      aria-labelledby="work-heading"
+      id="projects"
+      aria-labelledby="projects-heading"
       className="work-cover relative z-20 -mt-[100svh] overflow-x-clip rounded-t-3xl bg-ink px-4 pt-16 pb-24 lg:px-12 lg:pt-24"
     >
       <FluidTrail />
       <div className="relative mx-auto max-w-7xl">
         <InView className="grid gap-8 border-b border-dashed border-cream/20 pb-12 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12 lg:pb-16">
           <div data-rise data-blur className="flex flex-col gap-4">
-            <p className="eyebrow text-sand">{String(index).padStart(2, "0")} · Selected work</p>
-            <h2 id="work-heading" className="flex items-start gap-3 lg:gap-6">
+            <p className="eyebrow text-sand">{String(index).padStart(2, "0")} · {work.eyebrow}</p>
+            <h2 id="projects-heading" className="flex items-start gap-3 lg:gap-6">
               <span className="display-poster text-cream">{work.heading}</span>
               <span aria-hidden className="display-3 pt-1 text-sand lg:pt-3">
                 {count}
@@ -61,12 +61,8 @@ export function Work({ index }: { index: number }) {
           ))}
         </ul>
 
-        {/* The page with all work comes later; until then the pill is disabled, never a dead link. */}
-        <div className="flex flex-col items-center gap-3 pt-20 text-center">
-          <PillButton href={work.allWork.href} tone="light">
-            {work.allWork.label}
-          </PillButton>
-          <p className="eyebrow text-sand/80">{work.allWork.note}</p>
+        <div className="flex justify-center pt-20">
+          <DotButton href={work.all.href}>{work.all.label}</DotButton>
         </div>
       </div>
     </section>
