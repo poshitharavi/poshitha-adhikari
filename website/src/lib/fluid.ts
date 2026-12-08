@@ -1,12 +1,11 @@
 /**
- * A small fluid simulation in WebGL2 for the Work section's smoke trail (components/fluid-trail.tsx).
+ * A small fluid simulation in WebGL2 for the liquid trail (components/fluid-trail.tsx).
  * Stable fluids on the GPU (Jos Stam, "Real-Time Fluid Dynamics for Games"): each frame the
  * velocity gets its swirl back (vorticity confinement), is made divergence free (Jacobi pressure
  * solve), then carries itself and the smoke along. The pointer stirs it with splats.
  *
- * The smoke is drawn on a transparent canvas: a warm cream body with a little glossy relief and
- * copper and sand fringes where it moves fastest (after the trail on lusion.co/projects, recoloured
- * for this site). Needs WebGL2 and renderable half float textures; `createFluid` returns null
+ * The trail is drawn on a transparent canvas as clear liquid glass: white highlights and a bright
+ * rim with almost no fill (owner, 2026-12-08; it began as a warm smoke after lusion.co/projects). Needs WebGL2 and renderable half float textures; `createFluid` returns null
  * without them, and the page simply shows its plain background.
  */
 
@@ -15,17 +14,13 @@ const CONFIG = {
   dyeResolution: 512, // smoke grid, short side
   pressureIterations: 16,
   pressure: 0.8, // share of last frame's pressure kept as the solver's first guess
-  curl: 14, // swirl strength
-  velocityDissipation: 0.9,
-  densityDissipation: 2, // the trail fades in about a second
-  splatRadius: 0.2, // percent of the screen
-  splatForce: 5200,
-  splatAmount: 0.12,
-  intensity: 0.55, // overall strength on screen
-  // Brand colours (globals.css): cream body, copper and sand fringes. Linear 0 to 1.
-  body: [0.945, 0.812, 0.631],
-  rimA: [0.86, 0.42, 0.12],
-  rimB: [0.824, 0.678, 0.498],
+  curl: 2, // swirl strength: low, so it flows like liquid rather than curling like smoke
+  velocityDissipation: 1.4, // settles soon after the pointer stops: calm
+  densityDissipation: 1.4, // the trail fades in about a second and a half
+  splatRadius: 0.3, // percent of the screen
+  splatForce: 2400, // a gentle push
+  splatAmount: 0.1,
+  intensity: 0.6, // overall strength on screen: soft highlights
 };
 
 type Fbo = {
@@ -177,32 +172,29 @@ void main () {
   fragColor = vec4(velocity, 0.0, 1.0);
 }`,
 
-  // The smoke on screen: density as a cream body lit from the top left (relief from its
-  // gradient), plus copper and sand fringes sampled ahead of and behind the motion.
+  // The liquid on screen, drawn as clear glass: the trail's thickness is a height field, lit from
+  // the top left. Almost no fill; white specular highlights where it curves towards the light, a
+  // bright rim where it thins out at its edges, and a faint shadow on the far side of each ridge.
   display: `${HEAD}
 uniform sampler2D uTexture;
-uniform sampler2D uVelocity;
 uniform vec2 texelSize;
-uniform vec3 uBody;
-uniform vec3 uRimA;
-uniform vec3 uRimB;
 uniform float uIntensity;
 void main () {
-  vec2 v = texture(uVelocity, vUv).xy;
-  float speed = length(v);
-  vec2 off = speed > 0.0001 ? v / speed * min(speed * 0.00005, 0.012) : vec2(0.0);
-  float d0 = texture(uTexture, vUv).r;
-  float dA = texture(uTexture, vUv + off).r;
-  float dB = texture(uTexture, vUv - off).r;
-  float dx = texture(uTexture, vR).r - texture(uTexture, vL).r;
-  float dy = texture(uTexture, vT).r - texture(uTexture, vB).r;
-  vec3 n = normalize(vec3(dx, dy, length(texelSize)));
-  float light = clamp(dot(n, normalize(vec3(-0.4, 0.6, 1.0))) + 0.35, 0.8, 1.1);
-  float body = 1.0 - exp(-d0 * 2.2); // soft shoulder: thick smoke never turns flat
-  vec3 c = uBody * body * light + uRimA * max(dA - d0, 0.0) * 2.5 + uRimB * max(dB - d0, 0.0) * 2.5;
-  c = clamp(c * uIntensity, 0.0, 1.0);
-  float a = max(c.r, max(c.g, c.b));
-  fragColor = vec4(c, a);
+  vec2 o = texelSize * 2.0; // a little wider than one texel: smoother, rounder surface
+  float d = texture(uTexture, vUv).r;
+  float dx = texture(uTexture, vUv + vec2(o.x, 0.0)).r - texture(uTexture, vUv - vec2(o.x, 0.0)).r;
+  float dy = texture(uTexture, vUv + vec2(0.0, o.y)).r - texture(uTexture, vUv - vec2(0.0, o.y)).r;
+  float thick = 1.0 - exp(-d * 2.5);
+  vec3 n = normalize(vec3(-dx * 18.0, -dy * 18.0, 1.0));
+  vec3 l = normalize(vec3(-0.45, 0.6, 0.65));
+  vec3 h = normalize(l + vec3(0.0, 0.0, 1.0));
+  float spec = pow(max(dot(n, h), 0.0), 48.0) * 1.1 + pow(max(dot(n, h), 0.0), 8.0) * 0.18;
+  float rim = (1.0 - n.z) * 1.0; // steep slope: the liquid's edge catches the light
+  float shade = max(dot(n.xy, -l.xy), 0.0) * 0.35;
+  float white = clamp((spec + rim + thick * 0.06) * thick * uIntensity, 0.0, 1.0);
+  float dark = clamp(shade * thick * uIntensity, 0.0, 0.4);
+  // Premultiplied: white light on top, a little darkening under it.
+  fragColor = vec4(vec3(white), clamp(white + dark, 0.0, 1.0));
 }`,
 };
 
@@ -477,10 +469,6 @@ function build(gl: WebGL2RenderingContext, canvas: HTMLCanvasElement): Fluid {
     const u = programs.display.use();
     gl.uniform2f(u.texelSize, 1 / dye.width, 1 / dye.height);
     gl.uniform1i(u.uTexture, dye.read.attach(0));
-    gl.uniform1i(u.uVelocity, velocity.read.attach(1));
-    gl.uniform3f(u.uBody, CONFIG.body[0], CONFIG.body[1], CONFIG.body[2]);
-    gl.uniform3f(u.uRimA, CONFIG.rimA[0], CONFIG.rimA[1], CONFIG.rimA[2]);
-    gl.uniform3f(u.uRimB, CONFIG.rimB[0], CONFIG.rimB[1], CONFIG.rimB[2]);
     gl.uniform1f(u.uIntensity, CONFIG.intensity);
     blit(null);
   };
