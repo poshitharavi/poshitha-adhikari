@@ -1,4 +1,5 @@
 import { work } from "@/data/work";
+import { FluidTrail } from "../fluid-trail";
 import { InView } from "../in-view";
 import { WorkCard } from "../work-card";
 import { PillButton } from "../ui/pill-button";
@@ -8,7 +9,8 @@ import { PillButton } from "../ui/pill-button";
  * It arrives as a layer: a near black sheet that rises over About while About stays put and
  * dissolves, widening to full width as it covers (the "cover", globals.css). The page starts
  * with 100svh of overlap so the cover has room (`-mt-[100svh]`, matched by the story's cover room).
- * Each card opens its project page. Copy and projects in `data/work.ts`.
+ * Each card opens its project page. Moving the mouse stirs a warm smoke trail behind the grid
+ * (FluidTrail, after lusion.co/projects). Copy and projects in `data/work.ts`.
  *
  * Plain elements with the text style utilities, not the typography components: those carry
  * colours for light surfaces, and this section is dark.
@@ -21,7 +23,8 @@ export function Work({ index }: { index: number }) {
       aria-labelledby="work-heading"
       className="work-cover relative z-20 -mt-[100svh] overflow-x-clip rounded-t-3xl bg-ink px-4 pt-16 pb-24 lg:px-12 lg:pt-24"
     >
-      <div className="mx-auto max-w-7xl">
+      <FluidTrail />
+      <div className="relative mx-auto max-w-7xl">
         <InView className="grid gap-8 border-b border-dashed border-cream/20 pb-12 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12 lg:pb-16">
           <div data-rise data-blur className="flex flex-col gap-4">
             <p className="eyebrow text-sand">{String(index).padStart(2, "0")} · Selected work</p>
