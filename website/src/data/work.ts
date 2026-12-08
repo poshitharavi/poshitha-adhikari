@@ -5,6 +5,8 @@
 // Screens live in public/work/ (cover) and public/work/<slug>/ (gallery), captured with headless
 // Chrome from the owner's own mockups and live sites; other people's names are blurred.
 
+import type { Tech } from "@/lib/tech";
+
 export type ProjectStatus = "Live" | "In build" | "In design";
 
 /** One screen. Captured at 1.5 to 2×. Taller than wide means a phone screen. */
@@ -32,7 +34,8 @@ export type Project = {
   /** Second paragraph: what is in it. */
   readonly story: string;
   readonly role: string;
-  readonly stack: readonly string[];
+  /** Shown with logos (lib/tech.ts names them). */
+  readonly stack: readonly Tech[];
   /** Public link, when there is one. */
   readonly link?: { readonly href: string; readonly label: string };
   /** The card's picture. */

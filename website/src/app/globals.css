@@ -12,6 +12,7 @@
   --font-sans: var(--font-montserrat); /* body, buttons, tracked caps */
   --font-display: var(--font-anton), var(--font-noto-sinhala), var(--font-noto-tamil); /* heavy condensed headlines; Noto fills in Sinhala and Tamil letters */
   --font-script: var(--font-mrs-saint-delafield); /* signature accent word */
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace; /* technology labels only */
 
   /* Colours sampled from design-references/images-with-text */
   --color-cream: #f1cfa1; /* page background, sunlit wall */
@@ -172,6 +173,16 @@ body {
   line-height: var(--text-sm--line-height);
   font-weight: 500;
   letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* Tech label: Geist Mono caps beside a technology's logo (TechList), after romancaseres.cloud. */
+@utility tech-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: 400;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 

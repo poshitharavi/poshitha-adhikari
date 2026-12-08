@@ -46,6 +46,7 @@ Three fonts, each with one job:
 | Display | **Anton** (+ Noto Sans Sinhala / Tamil 700 as fallbacks for those scripts) | `font-display` | Big uppercase headlines only |
 | Script | **Mrs Saint Delafield** (may change, see `/style-guide`) | `font-script` | One or two accent words over a display headline |
 | Body | **Montserrat** | `font-sans` (default) | Everything else: body, buttons, eyebrows |
+| Mono | **Geist Mono** | `font-mono` | Technology labels only (`tech-label`, beside a logo), after romancaseres.cloud |
 
 ### Text styles
 
@@ -65,6 +66,7 @@ Mobile size → desktop size (from `lg`, 1024px). Always use these classes, or t
 | `body` | Montserrat 400, 16/24 | `<Text>` |
 | `body-sm` | Montserrat 400, 14/20 | `<Text size="sm">` |
 | `label` | Montserrat 600, 14/20 | — |
+| `tech-label` | Geist Mono 400, 12/16, tracking 0.08em, uppercase | `TechList` labels |
 | `button-md` / `button-sm` | Montserrat 600, 16/24 · 14/20 | `<Button>` |
 
 ### The signature composition
@@ -102,9 +104,10 @@ Keep the script inside the same heading so screen readers read one sentence.
 | `SmoothScroll` (`components/smooth-scroll.tsx`, client) | — | Lenis smooth wheel scrolling for the home page (`lerp` 0.1; touch stays native; in-page links glide). Off under reduced motion. `lib/smooth-scroll.ts` lets the story pause it while it plays |
 | `Story` (`components/story.tsx`, client) | `start`, `children`, `after` | Pins the hero; the first scroll plays the frames by itself (about 1.2 s both ways, per part `ms` in `data/story.ts`, timeline in `lib/story.ts`) and lands on `after` (About) over a pinned typing loop; scrolling up from About rewinds. Input is blocked while it plays; in-page links skip it. One rAF throttled scroll listener; frames load coarse to fine after page load |
 | `PillButton` | `href`, `download`, `external`, `tone` dark / light, children | Outlined hairline pill, `caps` label, `Plus` icon. Hover: label rolls up, "+" turns 90°. No `href` renders it disabled (half opacity, `aria-disabled`). `tone="light"` on dark surfaces; `external` opens a new tab |
-| `WorkCard` (`components/work-card.tsx`) | `project`, `delay` | One project in the Work grid, after lusion.co/projects: rounded 16:10 picture on `ink-raised` (phone screens stand on a blurred copy of themselves), tag line (category and three stack items) with the status, name in `display-3`. The whole card links to `/work/<slug>`, named by its heading. Hover: picture zooms to 1.04, the name rolls letter by letter (`RollText`). Blurs in on first view (`data-rise data-blur`) |
+| `WorkCard` (`components/work-card.tsx`) | `project`, `delay` | One project in the Work grid, after lusion.co/projects: rounded 16:10 picture on `ink-raised` (phone screens stand on a blurred copy of themselves), category with the status, name in `display-3`, then the stack as logos (`TechList`, `sm`). The whole card links to `/work/<slug>`, named by its heading. Hover: picture zooms to 1.04, the name rolls letter by letter (`RollText`). Blurs in on first view (`data-rise data-blur`) |
+| `TechList` (`components/ui/tech-list.tsx`) | `items`, `surface`, `size` | Wrapping row of technologies, each a brand logo and a `tech-label` (after romancaseres.cloud). Logos from Simple Icons (CC0) via `lib/tech.ts`, which names every technology the site may use (`Tech` type); Amazon and Java have no logo there, so they get a lettered tile. A logo keeps its brand colour unless it would vanish on the `surface` (contrast under 2.2 on dark, 1.6 on light): then cream or ink. Used on cards, project pages and About |
 | `RollText` (`components/ui/roll-text.tsx`) | `text` | Lusion letter roll for the nearest `.group`: each letter slides up and a copy rolls in, 18ms apart; words never break. Decorative, pair with `sr-only` text |
-| `ProjectDetail` (`components/project-detail.tsx`) | `project`, `index`, `count`, `next` | The project page (`app/work/[slug]`), after Lusion's: one row with the intro (number, category, year, `display-2` name, summary, story, Role, Status, Stack, link pill), the gallery screens with captions, and a cream "Next project" card. Landscape screens from 1024px: the row pins and slides sideways as you scroll down (`.gallery`, height worked out from the screens so the slide is 1:1). Elsewhere: one column. Fixed "All work" pill back to `/#work` |
+| `ProjectDetail` (`components/project-detail.tsx`) | `project`, `index`, `count`, `next` | The project page (`app/work/[slug]`), after Lusion's: one row with the intro (number, category, year, `display-2` name, summary, story, Role, Status, Stack as logos, link pill), the gallery screens with captions, and a cream "Next project" card. Landscape screens from 1024px: the row pins and slides sideways as you scroll down (`.gallery`, height worked out from the screens so the slide is 1:1). Elsewhere: one column. Fixed "All work" pill back to `/#work` |
 | `Work` (`components/sections/work.tsx`) | `index` | Near black (`ink`) layer that covers About (the cover, below): giant `display-poster` "Work" with the count and a ↘ arrow, the intro, a dashed hairline, then a two column `WorkCard` grid (one column on phones), disabled "All work" pill until that page exists. Starts 100svh early (`-mt-[100svh]`) to overlap the story's cover room |
 | `Plus` | `className` | Drawn "+" mark (pill button icon) |
 | `Button` | `href`, `variant` primary / secondary, `size` md / sm | No `href` renders disabled, so there are no dead links. Full hover, active and focus states |
@@ -133,4 +136,4 @@ Taken from the Lusion and GSAP style references (refero.design) the owner likes.
 - **Project gallery** (Lusion): on project pages the row of screens slides sideways with the scroll (`gallery-slide`, linear, on the section's `contain` range); the intro and screens arrive with `.reveal` / `.mask-reveal` on load.
 - Next, with the real sections: Zayla style scroll lit paragraphs (words light up as you scroll, B11) and headings rising letter by letter.
 - All of it falls back to a plain fade (or nothing) under reduced motion.
-- Kept from our brand, not taken from the references: colours, Anton / script / Montserrat fonts.
+- Kept from our brand, not taken from the references: colours, Anton / script / Montserrat fonts (Geist Mono added for technology labels only).

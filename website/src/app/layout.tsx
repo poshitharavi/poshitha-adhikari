@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Montserrat, Mrs_Saint_Delafield, Noto_Sans_Sinhala, Noto_Sans_Tamil } from "next/font/google";
+import { Anton, Geist_Mono, Montserrat, Mrs_Saint_Delafield, Noto_Sans_Sinhala, Noto_Sans_Tamil } from "next/font/google";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -18,6 +18,12 @@ const anton = Anton({
 const script = Mrs_Saint_Delafield({
   variable: "--font-mrs-saint-delafield",
   weight: "400",
+  subsets: ["latin"],
+});
+
+/* Mono for technology labels only (`tech-label`), after the skills list on romancaseres.cloud. */
+const mono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -48,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} ${anton.variable} ${script.variable} ${sinhala.variable} ${tamil.variable} antialiased`}
+      className={`${montserrat.variable} ${anton.variable} ${script.variable} ${mono.variable} ${sinhala.variable} ${tamil.variable} antialiased`}
     >
       <body>
         <a

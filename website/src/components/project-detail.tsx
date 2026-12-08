@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Project } from "@/data/work";
 import { PillButton } from "./ui/pill-button";
 import { RollText } from "./ui/roll-text";
+import { TechList } from "./ui/tech-list";
 
 /** Panel width in the sideways row: the intro and the next project card. */
 const PANEL = "min(34rem, 38vw)";
@@ -66,9 +67,11 @@ export function ProjectDetail({
                   {project.status}
                 </dd>
               </div>
-              <div className="col-span-2 flex flex-col gap-1">
+              <div className="col-span-2 flex flex-col gap-3">
                 <dt className="eyebrow text-sand">Stack</dt>
-                <dd className="label text-cream">{project.stack.join(" · ")}</dd>
+                <dd>
+                  <TechList items={project.stack} surface="dark" />
+                </dd>
               </div>
             </dl>
             <div className="reveal flex flex-wrap items-center gap-6 [--reveal-delay:440ms]">

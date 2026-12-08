@@ -42,10 +42,10 @@ The landing page is one scrolling page. This doc lists every section, in order, 
 - **Status:** built. **Needs from owner:** click and ambient sound files (then a sound toggle, off by default).
 
 ### 2. About
-- **Layout:** printed on the wall over the pinned typing loop, no panel (owner removed the frosted panel). Desktop: heading and facts left, story right, the middle kept clear for the person. Phones: heading on the wall above the person, then facts and story on a cream sheet that slides up.
+- **Layout:** printed on the wall over the pinned typing loop, no panel (owner removed the frosted panel), laid out after romancaseres.cloud's about (owner's pick, 2026-12-07). Desktop: heading, a lead paragraph and two smaller supporting paragraphs left; skills by group (Frontend, Mobile, Backend, Data, Cloud), each with brand logos and mono labels, right; the middle kept clear for the person. Phones: heading on the wall above the person, then text and skills on a cream sheet that slides up. Work then covers it as a layer.
 - **Job:** the person behind the work: why Poshitha builds, how they think, what kind of engineer they are.
 - **Content:** short story (3–5 sentences), current role and location, optional portrait.
-- **Status:** draft built (`website/src/components/sections/about.tsx`, copy in `site.about`): script "Building" over "products end to end", four quick facts (now, industries, based in, shipping since) and a one paragraph third person story (style the owner picked) drawn from the owner's career. Panel rises in on first view. **Needs from owner:** approve the wording and the Zerobeta title.
+- **Status:** draft built (`website/src/components/sections/about.tsx`, copy in `site.about`): script "Building" over "products end to end", the owner's third person story split into a lead and two supporting paragraphs (same words as before), and the skills groups. The four quick facts were dropped for the skills (the story already says them). **Needs from owner:** approve the wording, the Zerobeta title and the skills list (drafted from the career history).
 
 ### 3. Work (selected projects)
 - **Job:** the strongest proof of senior level ability.

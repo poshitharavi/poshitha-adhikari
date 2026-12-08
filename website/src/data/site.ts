@@ -41,17 +41,26 @@ export const site = {
   about: {
     script: "Building",
     heading: "products end to end",
-    // One paragraph, third person. Plain strings are text; { text, href } is a highlighted link.
-    story: [
-      "Poshitha is a senior full stack engineer based in Sri Lanka, building software since 2018 with a knack for owning a product end to end: from the first requirements call and the data model to the interface and the pipeline that puts it live on AWS. That path runs through taxi booking apps, warehouse scanners and an edtech platform built with a team in London. Today, at Zerobeta, it means fintech and blockchain: trading platforms, digital wallets and Innovo Markets, where renewable energy certificates are minted as NFTs and sold by bidding. Away from the day job, Poshitha built ",
-      { text: "Panchikawaththa", href: "https://pnchikawatta.com" },
-      ", a Sri Lankan social platform that is live today.",
+    // Third person. A lead paragraph, then smaller supporting ones (after romancaseres.cloud).
+    // In the supporting paragraphs plain strings are text; { text, href } is a highlighted link.
+    lead: "Poshitha is a senior full stack engineer based in Sri Lanka, building software since 2018 with a knack for owning a product end to end: from the first requirements call and the data model to the interface and the pipeline that puts it live on AWS.",
+    paragraphs: [
+      [
+        "That path runs through taxi booking apps, warehouse scanners and an edtech platform built with a team in London. Today, at Zerobeta, it means fintech and blockchain: trading platforms, digital wallets and Innovo Markets, where renewable energy certificates are minted as NFTs and sold by bidding.",
+      ],
+      [
+        "Away from the day job, Poshitha built ",
+        { text: "Panchikawaththa", href: "https://pnchikawatta.com" },
+        ", a Sri Lankan social platform that is live today.",
+      ],
     ],
-    facts: [
-      { label: "Now", value: "Senior full stack engineer, Zerobeta" },
-      { label: "Industries", value: "Fintech, edtech, mobility, logistics" },
-      { label: "Based in", value: "Sri Lanka" },
-      { label: "Shipping since", value: "2018" },
+    // DRAFT, from the owner's career history (2026-11-25): owner to confirm. Logos in lib/tech.ts.
+    skills: [
+      { group: "Frontend", items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Three.js"] },
+      { group: "Mobile", items: ["Android", "React Native"] },
+      { group: "Backend", items: ["Node.js", "NestJS", "Java", "Spring Boot", "Laravel"] },
+      { group: "Data", items: ["PostgreSQL", "MySQL", "Redis", "Prisma"] },
+      { group: "Cloud", items: ["AWS", "Docker", "Vercel", "Git"] },
     ],
   },
 

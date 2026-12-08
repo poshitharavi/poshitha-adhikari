@@ -3,17 +3,17 @@ import Link from "next/link";
 import type { Project } from "@/data/work";
 import { InView } from "./in-view";
 import { RollText } from "./ui/roll-text";
+import { TechList } from "./ui/tech-list";
 
 /**
- * One project in the Work grid, after lusion.co/projects: a rounded picture, a small tag line
- * (category and stack) with the status, and the name in Anton. The whole card links to the
+ * One project in the Work grid, after lusion.co/projects: a rounded picture, the category with
+ * the status, the name in Anton, and the stack as logos (TechList). The whole card links to the
  * project page. Hover: the picture zooms a little and the name rolls letter by letter. Blurs in
  * the first time it scrolls into view. Phone screens stand on a blurred copy of themselves.
  */
 export function WorkCard({ project, delay = 0 }: { project: Project; delay?: number }) {
   const { cover } = project;
   const phone = cover.height > cover.width;
-  const tags = [project.category, ...project.stack.slice(0, 3)].join(" • ");
 
   return (
     <InView>
@@ -57,7 +57,7 @@ export function WorkCard({ project, delay = 0 }: { project: Project; delay?: num
         </div>
 
         <div className="flex items-center justify-between gap-4 pt-4">
-          <p className="eyebrow truncate text-sand/80">{tags}</p>
+          <p className="eyebrow truncate text-sand/80">{project.category}</p>
           <p className="eyebrow inline-flex shrink-0 items-center gap-2 text-sand">
             <span aria-hidden className="size-1.5 rounded-full bg-current" />
             {project.status}
@@ -67,6 +67,7 @@ export function WorkCard({ project, delay = 0 }: { project: Project; delay?: num
           <span className="sr-only">{project.name}</span>
           <RollText text={project.title} />
         </h3>
+        <TechList items={project.stack} surface="dark" size="sm" className="pt-4" />
       </Link>
     </InView>
   );
