@@ -731,107 +731,88 @@ body {
   transition: translate 750ms cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-/* Project slides (ProjectSlides). All slides share one cell; the active one fades and rises in,
-   its picture settles from 94% and its text follows a beat later. The method's phases step down
-   and fill accent one after another. The progress line runs along the active tab's foot (its
-   left edge from 1024px). Reduced motion: no movement, only the swap. */
-.slide {
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 400ms var(--ease-out-expo),
-    visibility 0s linear 400ms;
+/* Project story (ProjectStory). The description is set large; its words light up from dim to
+   full as each line scrolls up the screen, and the pictures rise and settle into place as they
+   scroll in. Both are scroll driven: where unsupported, or under reduced motion, everything is
+   simply shown. */
+.story-description p {
+  font-size: clamp(1.125rem, 0.9rem + 0.9vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
 }
-.slide[data-active] {
-  opacity: 1;
-  visibility: visible;
-  transition:
-    opacity 600ms var(--ease-out-expo),
-    visibility 0s;
-}
-.slide-visual,
-.slide-text {
-  translate: 0 1.5rem;
-  transition: translate 800ms var(--ease-out-expo);
-}
-.slide-visual {
-  scale: 0.94;
-  transition:
-    translate 800ms var(--ease-out-expo),
-    scale 900ms var(--ease-out-expo);
-}
-.slide-text {
-  transition-delay: 80ms;
-}
-.slide[data-active] .slide-visual,
-.slide[data-active] .slide-text {
-  translate: 0 0;
-  scale: 1;
-}
-.slide-phase {
-  opacity: 0;
-  translate: -1rem 0;
-  transition:
-    opacity 500ms var(--ease-out-expo),
-    translate 600ms var(--ease-out-expo),
-    background-color 400ms var(--ease-out-expo),
-    border-color 400ms var(--ease-out-expo);
-}
-.slide[data-active] .slide-phase {
-  opacity: 1;
-  translate: 0 0;
-  background-color: color-mix(in oklab, var(--color-accent) 22%, transparent);
-  border-color: var(--color-accent);
-  transition-delay: var(--phase), var(--phase), calc(var(--phase) + 250ms), calc(var(--phase) + 250ms);
-}
-@keyframes slide-progress {
-  from {
-    scale: 0 1;
-  }
-  to {
-    scale: 1 1;
-  }
-}
-@keyframes slide-progress-y {
-  from {
-    scale: 1 0;
-  }
-  to {
-    scale: 1 1;
-  }
-}
-.slide-progress {
+/* The pictures' flow: a dashed line down the left (centre from 1024px) with a dot level with each
+   caption; from 1024px the pictures alternate either side, the left ones aligned to the line. */
+.story-flow::before {
+  content: "";
   position: absolute;
-  inset: auto 0 0 0;
-  height: 2px;
+  top: 0;
+  bottom: 0;
+  left: 0.3125rem;
+  border-left: 1px dashed color-mix(in oklab, var(--color-paper) 22%, transparent);
+}
+.story-flow-item::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: 0;
+  width: 0.6875rem;
+  height: 0.6875rem;
+  border-radius: 9999px;
   background: var(--color-accent);
-  transform-origin: left;
-  animation: slide-progress linear both;
+  box-shadow: 0 0 0 4px var(--color-ink);
 }
 @media (min-width: 64rem) {
-  .slide-progress {
-    inset: 0 auto 0 -1px;
-    width: 2px;
-    height: auto;
-    transform-origin: top;
-    animation-name: slide-progress-y;
+  .story-flow::before {
+    left: 50%;
+  }
+  .story-flow-item:nth-child(odd)::before {
+    left: auto;
+    right: -0.34375rem;
+  }
+  .story-flow-item:nth-child(even)::before {
+    left: -0.34375rem;
+  }
+  .story-flow-item:nth-child(odd) figure {
+    align-items: flex-end;
+    text-align: right;
+  }
+  .story-flow-item:nth-child(odd) figcaption {
+    flex-direction: row-reverse;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .slide,
-  .slide[data-active],
-  .slide-visual,
-  .slide-text,
-  .slide-phase {
-    transition: none;
-    translate: none;
-    scale: none;
+@keyframes story-word {
+  from {
+    opacity: 0.16;
   }
-  .slide-phase {
+  to {
     opacity: 1;
   }
-  .slide-progress {
-    display: none;
+}
+@keyframes story-shot {
+  from {
+    opacity: 0;
+    translate: 0 6rem;
+    scale: 0.9;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .story-word {
+      animation: story-word linear both;
+      animation-timeline: view();
+      animation-range: entry 80% cover 42%;
+    }
+    .story-shot {
+      animation: story-shot linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
   }
 }
 

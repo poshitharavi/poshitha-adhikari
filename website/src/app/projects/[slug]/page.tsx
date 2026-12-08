@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BackPill } from "@/components/back-pill";
 import { notFound } from "next/navigation";
 import { ProjectDetail } from "@/components/project-detail";
-import { ProjectFlow } from "@/components/project-flow";
+import { ProjectStory } from "@/components/project-story";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { site } from "@/data/site";
 import { allProjects, findProject } from "@/data/work";
@@ -35,8 +35,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <SmoothScroll />
       <BackPill href="/projects" label="All projects" />
       <main id="main" className="min-h-svh bg-ink">
-        {project.flow ? (
-          <ProjectFlow project={project} flow={project.flow} index={index} count={allProjects.length} next={next} />
+        {project.storyline ? (
+          <ProjectStory project={project} story={project.storyline} index={index} count={allProjects.length} next={next} />
         ) : (
           <ProjectDetail project={project} index={index} count={allProjects.length} next={next} />
         )}

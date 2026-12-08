@@ -23,24 +23,15 @@ export type Shot = {
   readonly notes?: readonly { readonly x: number; readonly y: number; readonly text: string }[];
 };
 
-/** One slide of a project's presentation (ProjectFlow): a picture or the method, and a few lines. */
-export type Slide = {
-  /** Tab label. */
-  readonly label: string;
-  readonly title: string;
-  readonly text: string;
-  readonly points?: readonly string[];
-  readonly shot?: Shot;
-  /** The delivery method, drawn as phases stepping down, in place of a picture. */
-  readonly method?: { readonly name: string; readonly phases: readonly string[] };
-};
-
-/** A project presented on one short page (ProjectFlow): the facts, then slides to click through. */
-export type Flow = {
-  /** The setting, shown as a tag above the name (an internship, a contract). */
-  readonly context: string;
+/**
+ * A project told on one page (ProjectStory): the facts, one large description, then its pictures.
+ * In the description, words wrapped in *asterisks* are emphasised (the technologies).
+ */
+export type Story = {
   readonly facts: readonly { readonly label: string; readonly value: string }[];
-  readonly slides: readonly Slide[];
+  /** Paragraphs: what the application is, the technologies, what the work gave. */
+  readonly description: readonly string[];
+  readonly shots: readonly Shot[];
 };
 
 export type Project = {
@@ -66,8 +57,8 @@ export type Project = {
   readonly cover: Shot;
   /** The detail page's sideways gallery, in order. */
   readonly gallery: readonly Shot[];
-  /** When present, the page presents the project on one short page (ProjectFlow) instead of the gallery. */
-  readonly flow?: Flow;
+  /** When present, the page tells the project as a story (ProjectStory) instead of the gallery. */
+  readonly storyline?: Story;
 };
 
 const flexposCover: Shot = {
@@ -382,57 +373,20 @@ export const work = {
       stack: ["Laravel", "PHP", "Eloquent ORM", "MySQL", "Bootstrap", "jQuery"],
       cover: { ...sedCover, src: "/work/sed/cover.jpg", width: 1558, height: 974 },
       gallery: [sedCover, sedForm, sedMessages, sedOperations, sedStack],
-      flow: {
-        context: "University internship",
+      // DRAFT: from the owner's own account (2026-12-08).
+      storyline: {
         facts: [
           { label: "Role", value: "Intern developer, front end and back end" },
-          { label: "Team", value: "Belvantage team, under a supervisor" },
+          { label: "Program", value: "University internship" },
+          { label: "Team", value: "Belvantage team" },
           { label: "Method", value: "Waterfall" },
           { label: "When", value: "2018, three months" },
+          { label: "Status", value: "Delivered" },
         ],
-        slides: [
-          {
-            label: "Register",
-            title: "Register online",
-            text: "Small entrepreneurs register their business with SED through the web application.",
-            shot: sedCover,
-          },
-          {
-            label: "Stay in touch",
-            title: "Stay in touch",
-            text: "Entrepreneurs and SED officers talk to each other in the same system.",
-            shot: sedMessages,
-          },
-          {
-            label: "Run the office",
-            title: "Run the office",
-            text: "SED's own staff run their internal operations in it.",
-            shot: sedOperations,
-          },
-          {
-            label: "How I worked",
-            title: "Listening, then building",
-            text: "A team project with a client, delivered phase by phase.",
-            points: [
-              "Sat in the client meetings and listened to SED explain what they needed",
-              "Followed the waterfall model, finishing each phase before the next",
-              "Worked in the Belvantage team, under a supervisor",
-            ],
-            method: { name: "Waterfall", phases: ["Requirements", "Design", "Build", "Test", "Deliver"] },
-          },
-          {
-            label: "What I learned",
-            title: "Where my engineering started",
-            text: "What three months on this project taught me.",
-            points: [
-              "PHP as a programming language, and Laravel 5.2 in depth",
-              "SQL and MySQL, through Laravel's Eloquent ORM",
-              "Turning what a client explains into features",
-              "Working in a team, guided by a supervisor",
-            ],
-            shot: sedStack,
-          },
+        description: [
+          "The SED web system is a web application for SED, the Sri Lankan government body for small enterprise development: small entrepreneurs register their businesses and stay in contact with SED through it, and SED runs its internal operations on it. I built it end to end on *Laravel 5.2*, with *Bootstrap* and *jQuery* screens, *PHP* on the server and *MySQL* through *Eloquent ORM*, in three months of my university internship. It gave me PHP, Laravel and SQL in depth, client meetings and waterfall delivery.",
         ],
+        shots: [sedCover, sedForm, sedMessages, sedOperations, sedStack],
       },
     },
   ] satisfies readonly Project[],
