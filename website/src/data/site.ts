@@ -6,8 +6,26 @@ export const site = {
   shortName: "Poshitha",
   role: "Senior full stack engineer",
 
-  // From the owner's CV. Confirm this is the address to publish.
+  // Confirmed by the owner as the address to publish (2026-12-08).
   email: "raviposhitha@gmail.com",
+
+  // Social links, shown in the footer's Connect row in this order (a link left empty is not
+  // shown). LinkedIn and GitHub from the owner's CV; Facebook, Instagram and X from the owner.
+  links: {
+    linkedin: "https://www.linkedin.com/in/raviposhitha/",
+    github: "https://github.com/poshitharavi",
+    facebook: "https://www.facebook.com/poshitha.ravindu/",
+    instagram: "https://www.instagram.com/_mr_poshitha_/",
+    x: "https://x.com/poshitha96",
+  },
+
+  // Footer (components/site-footer.tsx), after yourcreative.com.au's: contact
+  // details, a call to action and the name as a wordmark.
+  footer: {
+    cta: { label: "Say hello" },
+    // Set by hand: a year computed at build time would freeze in the prerendered page anyway.
+    year: 2026,
+  },
 
   // Old CV for now; replace the file (same name) when the new one is ready.
   cv: {

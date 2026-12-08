@@ -909,3 +909,50 @@ html.has-cursor :is(input, textarea, select, [contenteditable]) {
     display: none;
   }
 }
+
+/* Footer panel (SiteFooter): a panel with rounded top corners whose colour runs from black at the top (continuing the page) into a rich, even blue
+   (owner's ask; the one gradient background on the site). Fine grain keeps the long gradient
+   from banding. */
+.footer-panel {
+  isolation: isolate;
+  border-radius: 24px 24px 0 0;
+  background: linear-gradient(
+    to bottom,
+    #000 0%,
+    color-mix(in oklab, var(--color-accent) 40%, #000) 22%,
+    color-mix(in oklab, var(--color-accent) 62%, #000) 50%,
+    color-mix(in oklab, var(--color-accent) 85%, #000) 78%,
+    var(--color-accent) 100%
+  );
+}
+.footer-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Footer wordmark (SiteFooter): the name across the full width in a pale tint of the panel, like
+   yourcreative.com.au's; rises a little further and slower than other [data-rise] items. */
+.footer-wordmark {
+  color: color-mix(in oklab, white 55%, var(--color-accent));
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 1s var(--ease-out-expo),
+    transform 1s var(--ease-out-expo);
+}
+[data-in] .footer-wordmark {
+  opacity: 0.5;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-wordmark {
+    transform: none;
+  }
+}

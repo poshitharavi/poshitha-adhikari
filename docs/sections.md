@@ -80,6 +80,7 @@ The landing page is one scrolling page. This doc lists every section, in order, 
 
 ### Footer
 - Name, links repeated, copyright. Privacy note if any analytics are added.
+- **Status:** built (`components/site-footer.tsx`, on every page), after yourcreative.com.au: blue panel, lead line, email, CV, LinkedIn and GitHub (from the CV), a "Say hello" email call to action, the sections, copyright and the name as a wordmark. Copy in `site.footer`.
 
 ## Not included (for now)
 
