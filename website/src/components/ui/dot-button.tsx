@@ -15,7 +15,7 @@ type Props = {
  * just the colour change.
  */
 export function DotButton({ href, className = "", children }: Props) {
-  const base = `caps relative isolate inline-flex h-12 items-center overflow-hidden rounded-full border border-cream/70 pr-6 pl-11 whitespace-nowrap text-cream ${className}`;
+  const base = `caps relative isolate inline-flex h-12 items-center overflow-hidden rounded-full border border-paper/70 pr-6 pl-11 whitespace-nowrap text-paper ${className}`;
   const dot = <span aria-hidden className="absolute top-1/2 left-6 size-2 -translate-1/2 rounded-full bg-copper" />;
 
   if (!href) {
@@ -30,7 +30,7 @@ export function DotButton({ href, className = "", children }: Props) {
   return (
     <Link
       href={href}
-      className={`dot-button group ${base} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream active:scale-98`}
+      className={`dot-button group ${base} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper active:scale-98`}
     >
       {dot}
       <span aria-hidden className="dot-button-fill" />

@@ -33,10 +33,10 @@ export type TileImage = { readonly src: string; readonly width: number; readonly
 
 /**
  * PLACEHOLDER (owner, 2026-12-08: "random images for now"): a fixed random photo per project from
- * picsum.photos, shown in grey with a warm tint. Replace with real screens as they come.
+ * picsum.photos, in plain colour. Replace with real screens as they come.
  */
 export const placeholderImage = (id: string): TileImage => ({
-  src: `https://picsum.photos/seed/${id}/1200/750?grayscale`,
+  src: `https://picsum.photos/seed/${id}/1200/750`,
   width: 1200,
   height: 750,
   placeholder: true,

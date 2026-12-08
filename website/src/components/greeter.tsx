@@ -149,18 +149,18 @@ export function Greeter({
 
   return (
     <div aria-hidden className="flex flex-col items-center text-center">
-      <p key={index} className="eyebrow reveal text-bark">
+      <p key={index} className="eyebrow reveal text-ink/70">
         {g.label}
       </p>
 
-      <p lang={g.lang} className="display-1 mt-2 text-espresso">
+      <p lang={g.lang} className="display-1 mt-2 text-ink">
         {greet || "​"}
         {line === 1 && <Caret idle={idle} />}
       </p>
 
       {/* Each line stacks an invisible copy of its longest text under the visible one, so nothing
           shifts while typing or rolling. */}
-      <div className="intro mt-4 flex max-w-[680px] flex-col text-balance text-espresso lg:mt-6">
+      <div className="intro mt-4 flex max-w-[680px] flex-col text-balance text-ink lg:mt-6">
         <p className="grid">
           <span className="invisible col-start-1 row-start-1">{intro}</span>
           <span className="col-start-1 row-start-1">
@@ -203,7 +203,7 @@ export function Greeter({
       </div>
 
       {/* The instruction, typed at the bottom of the screen. */}
-      <p className="eyebrow absolute inset-x-0 bottom-6 text-bark lg:bottom-8">
+      <p className="eyebrow absolute inset-x-0 bottom-6 text-ink/70 lg:bottom-8">
         {hint.slice(0, hinted) || "​"}
         {hintTyping && <Caret idle={false} />}
       </p>

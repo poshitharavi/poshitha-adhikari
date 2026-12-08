@@ -32,7 +32,7 @@ export function TechList({
   sequence?: number;
   className?: string;
 }) {
-  const color = surface === "dark" ? "text-cream/80" : "text-bark";
+  const color = surface === "dark" ? "text-paper/80" : "text-ink/70";
   const logo = { sm: "size-4", md: "size-5", lg: "size-6" }[size];
   const label = size === "lg" ? "tech-label-lg" : "tech-label";
   const layout = columns ? `${COLUMNS[columns]} gap-x-8 gap-y-4` : "flex flex-wrap gap-x-5 gap-y-3";

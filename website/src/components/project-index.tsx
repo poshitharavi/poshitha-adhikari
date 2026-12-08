@@ -58,13 +58,13 @@ export function ProjectIndex({
 
   return (
     <div>
-      <div className="flex flex-col gap-4 border-b border-dashed border-cream/20 pb-8 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 border-b border-dashed border-paper/20 pb-8 lg:flex-row lg:items-center lg:justify-between">
         <label className="relative block w-full lg:max-w-sm">
           <span className="sr-only">Search projects</span>
           <svg
             aria-hidden
             viewBox="0 0 24 24"
-            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-cream/60"
+            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-paper/60"
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
@@ -78,7 +78,7 @@ export function ProjectIndex({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by name, company or tech"
-            className="body h-12 w-full rounded-full border border-cream/30 bg-ink-raised/60 pr-4 pl-11 text-cream placeholder:text-cream/50 focus-visible:border-cream focus-visible:outline-none"
+            className="body h-12 w-full rounded-full border border-paper/30 bg-ink-raised/60 pr-4 pl-11 text-paper placeholder:text-paper/50 focus-visible:border-paper focus-visible:outline-none"
           />
         </label>
 
@@ -88,20 +88,20 @@ export function ProjectIndex({
         </div>
       </div>
 
-      <p aria-live="polite" className="eyebrow pt-6 text-sand">
+      <p aria-live="polite" className="eyebrow pt-6 text-paper/60">
         {shown.length} {shown.length === 1 ? "project" : "projects"}
       </p>
 
       {shown.length === 0 ? (
         <div className="flex flex-col items-start gap-4 py-16">
-          <p className="body-lg text-cream/70">Nothing matches “{query}”.</p>
+          <p className="body-lg text-paper/70">Nothing matches “{query}”.</p>
           <button
             type="button"
             onClick={() => {
               setQuery("");
               setKind("all");
             }}
-            className="caps rounded-full border border-cream/70 px-4 py-3 text-cream transition duration-300 ease-out-expo hover:border-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream active:scale-98"
+            className="caps rounded-full border border-paper/70 px-4 py-3 text-paper transition duration-300 ease-out-expo hover:border-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper active:scale-98"
           >
             Clear search
           </button>
@@ -122,24 +122,22 @@ export function ProjectIndex({
 function Tile({ project: p, image }: { project: ProjectEntry; image: TileImage }) {
   const body = (
     <>
-      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-cream/10 bg-ink-raised">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-paper/10 bg-ink-raised">
         <Image
           src={image.src}
           alt={image.placeholder ? "" : `${p.name}, a screen from the project`}
           fill
           sizes="(min-width: 768px) 50vw, 100vw"
-          className={`object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105 motion-reduce:transition-none ${image.placeholder ? "opacity-70" : ""}`}
+          className={`object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105 motion-reduce:transition-none`}
         />
-        {/* Placeholders are grey photos: a copper wash brings them into the palette. */}
-        {image.placeholder && <div aria-hidden className="absolute inset-0 bg-copper/30 mix-blend-color" />}
-        <p className="tech-label absolute top-4 left-4 rounded-full bg-ink/70 px-3 py-1 text-cream backdrop-blur-md">{years(p)}</p>
+        <p className="tech-label absolute top-4 left-4 rounded-full bg-ink/70 px-3 py-1 text-paper backdrop-blur-md">{years(p)}</p>
       </div>
       <div className="flex flex-col gap-4 pt-6">
-        <p className="eyebrow text-sand">
+        <p className="eyebrow text-paper/60">
           {p.org} · {p.category}
         </p>
-        <h2 className="display-4 text-cream">{p.name}</h2>
-        <p className="body text-pretty text-cream/70">{p.summary}</p>
+        <h2 className="display-4 text-paper">{p.name}</h2>
+        <p className="body text-pretty text-paper/70">{p.summary}</p>
         {(p.team || p.sprints) && (
           <ul className="flex flex-wrap gap-2" aria-label="How it was built">
             {p.team && <Badge strong={p.team !== "Solo"}>{p.team}</Badge>}
@@ -155,7 +153,7 @@ function Tile({ project: p, image }: { project: ProjectEntry; image: TileImage }
   return (
     <Link
       href={p.href}
-      className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-cream"
+      className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-paper"
     >
       {body}
     </Link>
@@ -165,7 +163,7 @@ function Tile({ project: p, image }: { project: ProjectEntry; image: TileImage }
 function Badge({ strong, children }: { strong?: boolean; children: string }) {
   return (
     <li
-      className={`tech-label rounded-full border px-3 py-1 ${strong ? "border-copper bg-copper/15 text-cream" : "border-cream/25 text-cream/70"}`}
+      className={`tech-label rounded-full border px-3 py-1 ${strong ? "border-copper bg-copper/15 text-paper" : "border-paper/25 text-paper/70"}`}
     >
       {children}
     </li>
@@ -185,15 +183,15 @@ function Toggle<T extends string>({
 }) {
   return (
     <div role="group" aria-label={label} className="flex items-center gap-3">
-      <span className="eyebrow text-sand">{label}</span>
-      <div className="flex rounded-full border border-cream/30 p-1">
+      <span className="eyebrow text-paper/60">{label}</span>
+      <div className="flex rounded-full border border-paper/30 p-1">
         {options.map((o) => (
           <button
             key={o.value}
             type="button"
             aria-pressed={value === o.value}
             onClick={() => onChange(o.value)}
-            className={`caps rounded-full px-3 py-2 transition-colors duration-300 ease-out-expo focus-visible:outline-2 focus-visible:outline-cream ${value === o.value ? "bg-cream text-ink" : "text-cream/80 hover:text-cream"}`}
+            className={`caps rounded-full px-3 py-2 transition-colors duration-300 ease-out-expo focus-visible:outline-2 focus-visible:outline-paper ${value === o.value ? "bg-paper text-ink" : "text-paper/80 hover:text-paper"}`}
           >
             {o.label}
           </button>

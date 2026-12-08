@@ -38,14 +38,14 @@ export function About({ index }: { index: number }) {
         </div>
 
         {/* Phones: a cream sheet. Desktop: dissolves, its children join the grid. */}
-        <div className="flex flex-col gap-12 rounded-t-3xl bg-cream px-4 pt-12 pb-24 lg:contents">
+        <div className="flex flex-col gap-12 rounded-t-3xl bg-paper px-4 pt-12 pb-24 lg:contents">
           <div
             data-rise
-            className="flex flex-col gap-4 [--rise-delay:120ms] lg:col-start-1 lg:row-start-2 lg:self-start lg:border-t lg:border-bark/20 lg:pt-6"
+            className="flex flex-col gap-4 [--rise-delay:120ms] lg:col-start-1 lg:row-start-2 lg:self-start lg:border-t lg:border-ink/20 lg:pt-6"
           >
-            <p className="body-lg text-pretty text-espresso">{about.lead}</p>
+            <p className="body-lg text-pretty text-ink">{about.lead}</p>
             {about.paragraphs.map((parts, i) => (
-              <p key={i} className="body-sm text-pretty text-bark">
+              <p key={i} className="body-sm text-pretty text-ink/70">
                 {parts.map((part) =>
                   typeof part === "string" ? (
                     part
@@ -76,7 +76,7 @@ export function About({ index }: { index: number }) {
                 const sequence = about.skills.slice(0, i).reduce((n, p) => n + p.items.length, 0);
                 return (
                   <div key={g.group} className={`flex flex-col gap-4 ${last ? "col-span-2" : ""}`}>
-                    <dt className="display-4 border-b border-dashed border-bark/30 pb-3 text-espresso">{g.group}</dt>
+                    <dt className="display-4 border-b border-dashed border-ink/30 pb-3 text-ink">{g.group}</dt>
                     <dd>
                       <TechList items={g.items} surface="light" size="lg" columns={last ? 4 : 1} sequence={sequence} />
                     </dd>

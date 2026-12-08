@@ -16,12 +16,13 @@
 
   /* Colours sampled from design-references/images-with-text */
   --color-cream: #f1cfa1; /* page background, sunlit wall */
+  --color-paper: #ede6da; /* text on the dark sections: a cooler cream */
   --color-sand: #d2ad7f; /* surfaces, wall in shade */
   --color-clay: #8b6643; /* muted details, large text only */
   --color-copper: #a14b06; /* script accent, large text only */
   --color-bark: #553720; /* body text, small caps */
   --color-espresso: #491a01; /* headlines */
-  --color-ink: #131209; /* buttons, darkest text */
+  --color-ink: #000000; /* buttons, darkest text, the dark sections (pure black, 2026-12-08) */
   --color-ink-soft: #272727; /* button hover */
   --color-ink-raised: #1f1f1f; /* raised surfaces on ink (Work cards) */
 
@@ -648,12 +649,12 @@ body {
 }
 @media (hover: hover) {
   .dot-button:hover {
-    border-color: var(--color-cream);
+    border-color: var(--color-paper);
   }
 }
 .dot-button:is(:hover, :focus-visible) .dot-button-fill {
   scale: 1;
-  background-color: var(--color-cream);
+  background-color: var(--color-paper);
   transition:
     scale 420ms var(--dot-ease),
     background-color 320ms ease-out 120ms;
@@ -674,12 +675,12 @@ body {
 }
 @media (hover: none) {
   .dot-button:hover:not(:focus-visible) .dot-button-fill { scale: 0; background-color: var(--color-copper); }
-  .dot-button:hover:not(:focus-visible) .dot-button-label { color: var(--color-cream); translate: 0 0; }
+  .dot-button:hover:not(:focus-visible) .dot-button-label { color: var(--color-paper); translate: 0 0; }
   .dot-button:hover:not(:focus-visible) .dot-button-arrow { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dot-button-fill { scale: 1; background-color: transparent; }
-  .dot-button:is(:hover, :focus-visible) .dot-button-fill { background-color: var(--color-cream); }
+  .dot-button:is(:hover, :focus-visible) .dot-button-fill { background-color: var(--color-paper); }
   .dot-button-label,
   .dot-button-arrow,
   .dot-button:is(:hover, :focus-visible) :is(.dot-button-label, .dot-button-arrow) {

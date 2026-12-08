@@ -25,12 +25,12 @@ export function Work({ index }: { index: number }) {
     >
       <FluidTrail />
       <div className="relative mx-auto max-w-7xl">
-        <InView className="grid gap-8 border-b border-dashed border-cream/20 pb-12 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12 lg:pb-16">
+        <InView className="grid gap-8 border-b border-dashed border-paper/20 pb-12 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12 lg:pb-16">
           <div data-rise data-blur className="flex flex-col gap-4">
-            <p className="eyebrow text-sand">{String(index).padStart(2, "0")} · {work.eyebrow}</p>
+            <p className="eyebrow text-paper/60">{String(index).padStart(2, "0")} · {work.eyebrow}</p>
             <h2 id="projects-heading" className="flex items-start gap-3 lg:gap-6">
-              <span className="display-poster text-cream">{work.heading}</span>
-              <span aria-hidden className="display-3 pt-1 text-sand lg:pt-3">
+              <span className="display-poster text-paper">{work.heading}</span>
+              <span aria-hidden className="display-3 pt-1 text-paper/60 lg:pt-3">
                 {count}
               </span>
               <span className="sr-only">, {work.projects.length} projects</span>
@@ -40,7 +40,7 @@ export function Work({ index }: { index: number }) {
             <svg
               aria-hidden
               viewBox="0 0 32 32"
-              className="hidden size-10 text-cream lg:block"
+              className="hidden size-10 text-paper lg:block"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.5"
@@ -49,7 +49,7 @@ export function Work({ index }: { index: number }) {
             >
               <path d="M8 8 24 24M24 11v13H11" />
             </svg>
-            <p className="body-lg text-pretty text-cream/70">{work.intro}</p>
+            <p className="body-lg text-pretty text-paper/70">{work.intro}</p>
           </div>
         </InView>
 

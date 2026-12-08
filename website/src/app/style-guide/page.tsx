@@ -34,7 +34,8 @@ const colors = [
   { name: "copper", hex: "#A14B06", use: "Script accent, large text only", cls: "bg-copper" },
   { name: "bark", hex: "#553720", use: "Body text, eyebrows", cls: "bg-bark" },
   { name: "espresso", hex: "#491A01", use: "Headlines", cls: "bg-espresso" },
-  { name: "ink", hex: "#131209", use: "Buttons, darkest text, dark sections (Work on)", cls: "bg-ink" },
+  { name: "ink", hex: "#000000", use: "Buttons, darkest text, dark sections (Projects on)", cls: "bg-ink" },
+  { name: "paper", hex: "#EDE6DA", use: "Text on the dark sections: a cooler cream", cls: "bg-paper" },
   { name: "ink-raised", hex: "#1F1F1F", use: "Raised surfaces on ink (Work posters)", cls: "bg-ink-raised" },
 ];
 

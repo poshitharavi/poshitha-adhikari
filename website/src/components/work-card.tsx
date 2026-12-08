@@ -23,9 +23,9 @@ export function WorkCard({ project, delay = 0 }: { project: Project; delay?: num
         data-rise
         data-blur
         style={{ "--rise-delay": `${delay}ms` } as React.CSSProperties}
-        className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-cream"
+        className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-paper"
       >
-        <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-cream/10 bg-ink-raised">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-paper/10 bg-ink-raised">
           {phone ? (
             <>
               <Image
@@ -57,13 +57,13 @@ export function WorkCard({ project, delay = 0 }: { project: Project; delay?: num
         </div>
 
         <div className="flex items-center justify-between gap-4 pt-4">
-          <p className="eyebrow truncate text-sand/80">{project.category}</p>
-          <p className="eyebrow inline-flex shrink-0 items-center gap-2 text-sand">
+          <p className="eyebrow truncate text-paper/50">{project.category}</p>
+          <p className="eyebrow inline-flex shrink-0 items-center gap-2 text-paper/60">
             <span aria-hidden className="size-1.5 rounded-full bg-current" />
             {project.status}
           </p>
         </div>
-        <h3 id={`${project.slug}-card`} className="display-3 pt-2 text-cream">
+        <h3 id={`${project.slug}-card`} className="display-3 pt-2 text-paper">
           <span className="sr-only">{project.name}</span>
           <RollText text={project.title} />
         </h3>

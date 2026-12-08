@@ -45,30 +45,30 @@ export function ProjectDetail({
       <div className="gallery-pin">
         <div className="gallery-row">
           <div className="gallery-panel">
-            <p className="eyebrow reveal text-sand">
+            <p className="eyebrow reveal text-paper/60">
               {pad(index + 1)} / {pad(count)} · {project.category} · {project.year}
             </p>
-            <h1 id="project-title" className="mask-reveal display-2 text-balance text-cream">
+            <h1 id="project-title" className="mask-reveal display-2 text-balance text-paper">
               <span className="[--reveal-delay:80ms]">{project.title}</span>
             </h1>
             <div className="reveal flex flex-col gap-4 [--reveal-delay:200ms]">
-              <p className="body-lg text-pretty text-cream/85">{project.summary}</p>
-              <p className="body text-pretty text-cream/65">{project.story}</p>
+              <p className="body-lg text-pretty text-paper/85">{project.summary}</p>
+              <p className="body text-pretty text-paper/65">{project.story}</p>
             </div>
-            <dl className="reveal grid grid-cols-2 gap-6 border-t border-dashed border-cream/20 pt-6 [--reveal-delay:320ms]">
+            <dl className="reveal grid grid-cols-2 gap-6 border-t border-dashed border-paper/20 pt-6 [--reveal-delay:320ms]">
               <div className="flex flex-col gap-1">
-                <dt className="eyebrow text-sand">Role</dt>
-                <dd className="label text-cream">{project.role}</dd>
+                <dt className="eyebrow text-paper/60">Role</dt>
+                <dd className="label text-paper">{project.role}</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="eyebrow text-sand">Status</dt>
-                <dd className="label inline-flex items-center gap-2 text-cream">
-                  <span aria-hidden className="size-1.5 rounded-full bg-sand" />
+                <dt className="eyebrow text-paper/60">Status</dt>
+                <dd className="label inline-flex items-center gap-2 text-paper">
+                  <span aria-hidden className="size-1.5 rounded-full bg-paper/85" />
                   {project.status}
                 </dd>
               </div>
               <div className="col-span-2 flex flex-col gap-3">
-                <dt className="eyebrow text-sand">Stack</dt>
+                <dt className="eyebrow text-paper/60">Stack</dt>
                 <dd>
                   <TechList items={project.stack} surface="dark" />
                 </dd>
@@ -80,7 +80,7 @@ export function ProjectDetail({
                   {project.link.label}
                 </PillButton>
               ) : null}
-              <p className="gallery-hint eyebrow text-sand/70">Scroll to explore →</p>
+              <p className="gallery-hint eyebrow text-paper/50">Scroll to explore →</p>
             </div>
           </div>
 
@@ -96,9 +96,9 @@ export function ProjectDetail({
                   preload={i === 0}
                   loading={i === 0 ? undefined : "eager"}
                   sizes={phone ? "(min-width: 1024px) 25vw, 80vw" : "(min-width: 1024px) 70vw, 100vw"}
-                  className={`border border-cream/10 ${phone ? "rounded-3xl ring-4 ring-ink-raised" : "rounded-xl"}`}
+                  className={`border border-paper/10 ${phone ? "rounded-3xl ring-4 ring-ink-raised" : "rounded-xl"}`}
                 />
-                <figcaption className="eyebrow pt-3 text-sand/80">{shot.caption}</figcaption>
+                <figcaption className="eyebrow pt-3 text-paper/50">{shot.caption}</figcaption>
               </figure>
             );
           })}
@@ -106,15 +106,15 @@ export function ProjectDetail({
           <Link
             href={`/projects/${next.slug}`}
             aria-labelledby="next-project"
-            className="gallery-panel gallery-next group justify-between rounded-xl bg-cream p-8 text-espresso transition-colors duration-300 ease-out-expo hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
+            className="gallery-panel gallery-next group justify-between rounded-xl bg-paper p-8 text-ink transition-colors duration-300 ease-out-expo hover:bg-paper/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
           >
-            <p className="eyebrow text-bark">Next project</p>
+            <p className="eyebrow text-ink">Next project</p>
             <div className="flex flex-col gap-4">
-              <p id="next-project" className="display-3 text-espresso lg:display-2">
+              <p id="next-project" className="display-3 text-ink lg:display-2">
                 <span className="sr-only">Next project: {next.name}</span>
                 <RollText text={next.title} />
               </p>
-              <p className="eyebrow text-bark">
+              <p className="eyebrow text-ink">
                 {next.category} · {next.status}
               </p>
             </div>

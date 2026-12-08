@@ -24,7 +24,7 @@ export function Display<T extends React.ElementType = "h2">({
   const Tag = as ?? "h2";
   const size = { 1: "display-1", 2: "display-2", 3: "display-3" }[level];
   return (
-    <Tag className={cx(size, "text-espresso", className)} {...rest}>
+    <Tag className={cx(size, "text-ink", className)} {...rest}>
       {children}
     </Tag>
   );
@@ -58,7 +58,7 @@ export function Eyebrow<T extends React.ElementType = "p">({
 }: Props<T>) {
   const Tag = as ?? "p";
   return (
-    <Tag className={cx("eyebrow text-bark", className)} {...rest}>
+    <Tag className={cx("eyebrow text-ink/70", className)} {...rest}>
       {children}
     </Tag>
   );
@@ -75,7 +75,7 @@ export function Text<T extends React.ElementType = "p">({
   const Tag = as ?? "p";
   const cls = { lg: "body-lg", md: "body", sm: "body-sm" }[size];
   return (
-    <Tag className={cx(cls, "text-pretty text-bark", className)} {...rest}>
+    <Tag className={cx(cls, "text-pretty text-ink/70", className)} {...rest}>
       {children}
     </Tag>
   );

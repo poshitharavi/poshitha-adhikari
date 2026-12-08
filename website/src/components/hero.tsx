@@ -58,8 +58,8 @@ export function Hero() {
         </h1>
         <Greeter greetings={greetings} intro={intro} lead={lead} words={words} hint={scrollHint} />
         <noscript>
-          <p className="display-1 text-espresso">{greetings[0].text},</p>
-          <p className="intro mt-4 text-espresso">
+          <p className="display-1 text-ink">{greetings[0].text},</p>
+          <p className="intro mt-4 text-ink">
             {intro} {lead} {words[0]}
           </p>
         </noscript>

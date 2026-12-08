@@ -110,5 +110,5 @@ const MIN_CONTRAST = { dark: 2.2, light: 1.6 };
  */
 export function logoColor(hex: string, surface: "dark" | "light") {
   if (contrast(luminance(hex), SURFACES[surface]) >= MIN_CONTRAST[surface]) return `#${hex}`;
-  return surface === "dark" ? "var(--color-cream)" : "var(--color-ink)";
+  return surface === "dark" ? "var(--color-paper)" : "var(--color-ink)";
 }
