@@ -21,7 +21,7 @@ const KINDS: { value: ProjectKind | "all"; label: string }[] = [
 const NOW = 9999; // "now" sorts as the latest year
 const years = (p: ProjectEntry) => (p.from === p.to ? `${p.from}` : `${p.from} to ${p.to ?? "now"}`);
 const haystack = (p: ProjectEntry) =>
-  [p.name, p.org, p.category, p.summary, p.team ?? "", p.sprints ? "agile sprints scrum" : "", ...p.stack]
+  [p.name, p.org, p.category, p.summary ?? "", p.team ?? "", p.sprints ? "agile sprints scrum" : "", ...p.stack]
     .join(" ")
     .toLowerCase();
 
@@ -49,9 +49,11 @@ export function ProjectIndex({
       (p) => (kind === "all" || p.kind === kind) && words.every((w) => haystack(p).includes(w)),
     );
     const end = (p: ProjectEntry) => p.to ?? NOW;
+    // Same years: the order in the data (newest first), reversed for oldest first.
+    const order = (p: ProjectEntry) => entries.indexOf(p);
     return [...list].sort((a, b) => {
       if (sort === "name") return a.name.localeCompare(b.name);
-      const byYear = end(b) - end(a) || b.from - a.from;
+      const byYear = end(b) - end(a) || b.from - a.from || order(a) - order(b);
       return sort === "newest" ? byYear : -byYear;
     });
   }, [entries, search, sort, kind]);
@@ -133,11 +135,13 @@ function Tile({ project: p, image }: { project: ProjectEntry; image: TileImage }
         <p className="tech-label absolute top-4 left-4 rounded-full bg-ink/70 px-3 py-1 text-paper backdrop-blur-md">{years(p)}</p>
       </div>
       <div className="flex flex-col gap-4 pt-6">
-        <p className="eyebrow text-paper/60">
-          {p.org} · {p.category}
-        </p>
+        {!p.hideOrg && (
+          <p className="eyebrow text-paper/60">
+            {p.org} · {p.category}
+          </p>
+        )}
         <h2 className="display-4 text-paper">{p.name}</h2>
-        <p className="body text-pretty text-paper/70">{p.summary}</p>
+        {p.summary && <p className="body text-pretty text-paper/70">{p.summary}</p>}
         {(p.team || p.sprints) && (
           <ul className="flex flex-wrap gap-2" aria-label="How it was built">
             {p.team && <Badge strong={p.team !== "Solo"}>{p.team}</Badge>}

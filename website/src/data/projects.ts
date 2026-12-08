@@ -13,14 +13,17 @@ export type ProjectEntry = {
   readonly name: string;
   /** Who it was built at or for. */
   readonly org: string;
+  /** Hide the "org · category" line on the tile (owner's choice); both still match a search. */
+  readonly hideOrg?: boolean;
   readonly kind: ProjectKind;
   readonly category: string;
   readonly from: number;
   /** Last year worked on; null while it is still going. */
   readonly to: number | null;
-  readonly summary: string;
+  /** One line on what it is; left out where the owner wants only the stack shown. */
+  readonly summary?: string;
   readonly stack: readonly Tech[];
-  /** How the work was done: in a team (and with whom), or alone. */
+  /** How the work was done: in a team (and with whom), alone, or as an internship. */
   readonly team?: string;
   /** Planned and shipped in agile sprints. */
   readonly sprints?: boolean;
@@ -196,19 +199,6 @@ export const projectIndex = {
       stack: ["Java", "Spring Boot", "Android", "MySQL"],
     },
     {
-      id: "sed",
-      name: "SED web system",
-      org: "Apps Technologies, at Belvantage",
-      kind: "Company",
-      category: "Government",
-      from: 2018,
-      to: 2018,
-      summary: "Online registration for small entrepreneurs, messages with SED officers and SED's internal operations, built on Laravel in three months. My first project, during my university internship.",
-      stack: ["Laravel", "PHP", "MySQL", "Bootstrap", "jQuery"],
-      team: "Belvantage team, under a supervisor",
-      href: "/projects/sed",
-    },
-    {
       id: "seylan-mail",
       name: "Mail and transport management",
       org: "Seylan Bank, at Apps Technologies",
@@ -220,6 +210,19 @@ export const projectIndex = {
         "An internal system for the bank's physical mail and transport: gathered the requirements, planned the tasks, built it and presented it to the client.",
       stack: ["CodeIgniter", "PHP", "Bootstrap", "MySQL"],
       team: "Solo",
+    },
+    {
+      id: "sed",
+      name: "SED web system",
+      org: "Apps Technologies, at Belvantage",
+      kind: "Company",
+      category: "Government",
+      from: 2018,
+      to: 2018,
+      stack: ["Laravel", "PHP", "MySQL", "Bootstrap", "jQuery"],
+      team: "Internship",
+      hideOrg: true,
+      href: "/projects/sed",
     },
 
     // Side projects.
