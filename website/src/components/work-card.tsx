@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { TransitionLink } from "./page-transition";
 import type { Project } from "@/data/work";
 import { InView } from "./in-view";
 import { RollText } from "./ui/roll-text";
@@ -17,7 +17,7 @@ export function WorkCard({ project, delay = 0 }: { project: Project; delay?: num
 
   return (
     <InView>
-      <Link
+      <TransitionLink
         href={`/projects/${project.slug}`}
         aria-labelledby={`${project.slug}-card`}
         data-rise
@@ -68,7 +68,7 @@ export function WorkCard({ project, delay = 0 }: { project: Project; delay?: num
           <RollText text={project.title} />
         </h3>
         <TechList items={project.stack} surface="dark" size="sm" className="pt-4" />
-      </Link>
+      </TransitionLink>
     </InView>
   );
 }

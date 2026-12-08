@@ -23,6 +23,26 @@ export type Shot = {
   readonly notes?: readonly { readonly x: number; readonly y: number; readonly text: string }[];
 };
 
+/** One slide of a project's presentation (ProjectFlow): a picture or the method, and a few lines. */
+export type Slide = {
+  /** Tab label. */
+  readonly label: string;
+  readonly title: string;
+  readonly text: string;
+  readonly points?: readonly string[];
+  readonly shot?: Shot;
+  /** The delivery method, drawn as phases stepping down, in place of a picture. */
+  readonly method?: { readonly name: string; readonly phases: readonly string[] };
+};
+
+/** A project presented on one short page (ProjectFlow): the facts, then slides to click through. */
+export type Flow = {
+  /** The setting, shown as a tag above the name (an internship, a contract). */
+  readonly context: string;
+  readonly facts: readonly { readonly label: string; readonly value: string }[];
+  readonly slides: readonly Slide[];
+};
+
 export type Project = {
   readonly slug: string;
   /** Full name: page title, screen readers, image context. */
@@ -46,6 +66,8 @@ export type Project = {
   readonly cover: Shot;
   /** The detail page's sideways gallery, in order. */
   readonly gallery: readonly Shot[];
+  /** When present, the page presents the project on one short page (ProjectFlow) instead of the gallery. */
+  readonly flow?: Flow;
 };
 
 const flexposCover: Shot = {
@@ -96,6 +118,46 @@ const sedCover = sedShot(
   "Illustration: a tailor in a small workshop registers the business online on a laptop, and the form is accepted.",
   "Register the business online",
 );
+
+const sedForm = sedShot(
+  "form",
+  1632,
+  822,
+  "Illustration: hands at a laptop filling in a registration form in three steps.",
+  "Registration, step by step",
+);
+
+const sedMessages = sedShot(
+  "messages",
+  1080,
+  802,
+  "Illustration: the business owner reads a message on a phone in the shop while an SED officer replies from the office.",
+  "Owners and officers in one conversation",
+);
+
+const sedOperations = sedShot(
+  "operations",
+  1218,
+  912,
+  "Illustration: an SED officer reviews a list of applications with their status, and one is stamped approved.",
+  "Internal operations",
+);
+
+const sedStack: Shot = {
+  ...sedShot(
+    "stack",
+    1542,
+    832,
+    "Illustration: a laptop with code beside four stacked layers: Bootstrap and jQuery screens, Laravel 5.2 and PHP, the Eloquent ORM, and MySQL.",
+    "Under the hood",
+  ),
+  notes: [
+    { x: 0.64, y: 0.13, text: "Bootstrap · jQuery" },
+    { x: 0.64, y: 0.29, text: "Laravel 5.2 · PHP" },
+    { x: 0.64, y: 0.41, text: "Eloquent ORM" },
+    { x: 0.64, y: 0.53, text: "MySQL" },
+  ],
+};
 
 export const work = {
   script: "Selected",
@@ -313,51 +375,65 @@ export const work = {
       year: "2018",
       status: "Delivered",
       summary:
-        "A web system for SED, Sri Lanka's small enterprise development body. Small entrepreneurs register online and stay in touch with SED officers, and SED runs its internal operations from the same system.",
+        "A web system for SED, Sri Lanka's small enterprise development body: entrepreneurs register and stay in touch with SED, and SED runs its office on it.",
       story:
-        "It was my first project. Over three months I designed and built it end to end on Laravel 5.2: the screens in Bootstrap and jQuery, the PHP back end, and a MySQL database modelled with Laravel's Eloquent ORM.",
-      role: "Front end and back end, from design to build",
+        "My first project, built in three months during my university internship. I designed and built the front end and the back end on Laravel 5.2.",
+      role: "Intern developer, front end and back end",
       stack: ["Laravel", "PHP", "Eloquent ORM", "MySQL", "Bootstrap", "jQuery"],
       cover: { ...sedCover, src: "/work/sed/cover.jpg", width: 1558, height: 974 },
-      gallery: [
-        sedCover,
-        sedShot(
-          "form",
-          1632,
-          822,
-          "Illustration: hands at a laptop filling in a registration form in three steps, the last one a document upload.",
-          "Step by step, documents included",
-        ),
-        sedShot(
-          "messages",
-          1080,
-          802,
-          "Illustration: the business owner reads a message on a phone in the shop while an SED officer replies from the office.",
-          "Owners and officers in one conversation",
-        ),
-        sedShot(
-          "operations",
-          1218,
-          912,
-          "Illustration: an SED officer reviews a list of applications with their status, and one is stamped approved.",
-          "Internal operations: review and approve",
-        ),
-        {
-          ...sedShot(
-            "stack",
-            1542,
-            832,
-            "Illustration: a laptop with code beside four stacked layers: Bootstrap and jQuery screens, Laravel 5.2 and PHP, the Eloquent ORM, and MySQL.",
-            "Under the hood",
-          ),
-          notes: [
-            { x: 0.64, y: 0.13, text: "Bootstrap · jQuery" },
-            { x: 0.64, y: 0.29, text: "Laravel 5.2 · PHP" },
-            { x: 0.64, y: 0.41, text: "Eloquent ORM" },
-            { x: 0.64, y: 0.53, text: "MySQL" },
-          ],
-        },
-      ],
+      gallery: [sedCover, sedForm, sedMessages, sedOperations, sedStack],
+      flow: {
+        context: "University internship",
+        facts: [
+          { label: "Role", value: "Intern developer, front end and back end" },
+          { label: "Team", value: "Belvantage team, under a supervisor" },
+          { label: "Method", value: "Waterfall" },
+          { label: "When", value: "2018, three months" },
+        ],
+        slides: [
+          {
+            label: "Register",
+            title: "Register online",
+            text: "Small entrepreneurs register their business with SED through the web application.",
+            shot: sedCover,
+          },
+          {
+            label: "Stay in touch",
+            title: "Stay in touch",
+            text: "Entrepreneurs and SED officers talk to each other in the same system.",
+            shot: sedMessages,
+          },
+          {
+            label: "Run the office",
+            title: "Run the office",
+            text: "SED's own staff run their internal operations in it.",
+            shot: sedOperations,
+          },
+          {
+            label: "How I worked",
+            title: "Listening, then building",
+            text: "A team project with a client, delivered phase by phase.",
+            points: [
+              "Sat in the client meetings and listened to SED explain what they needed",
+              "Followed the waterfall model, finishing each phase before the next",
+              "Worked in the Belvantage team, under a supervisor",
+            ],
+            method: { name: "Waterfall", phases: ["Requirements", "Design", "Build", "Test", "Deliver"] },
+          },
+          {
+            label: "What I learned",
+            title: "Where my engineering started",
+            text: "What three months on this project taught me.",
+            points: [
+              "PHP as a programming language, and Laravel 5.2 in depth",
+              "SQL and MySQL, through Laravel's Eloquent ORM",
+              "Turning what a client explains into features",
+              "Working in a team, guided by a supervisor",
+            ],
+            shot: sedStack,
+          },
+        ],
+      },
     },
   ] satisfies readonly Project[],
 } as const;

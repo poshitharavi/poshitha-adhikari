@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { TransitionLink } from "./page-transition";
 import { useDeferredValue, useMemo, useState } from "react";
 import type { ProjectEntry, ProjectKind, TileImage } from "@/data/projects";
 import { TechList } from "./ui/tech-list";
@@ -151,12 +151,12 @@ function Tile({ project: p, image }: { project: ProjectEntry; image: TileImage }
 
   if (!p.href) return <div>{body}</div>;
   return (
-    <Link
+    <TransitionLink
       href={p.href}
       className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-paper"
     >
       {body}
-    </Link>
+    </TransitionLink>
   );
 }
 

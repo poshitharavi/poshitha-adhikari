@@ -203,9 +203,9 @@ export const projectIndex = {
       category: "Government",
       from: 2018,
       to: 2018,
-      summary: "Online registration for small entrepreneurs, messages with SED officers and SED's internal operations, built end to end on Laravel in three months. My first project.",
+      summary: "Online registration for small entrepreneurs, messages with SED officers and SED's internal operations, built on Laravel in three months. My first project, during my university internship.",
       stack: ["Laravel", "PHP", "MySQL", "Bootstrap", "jQuery"],
-      team: "With the Belvantage team",
+      team: "Belvantage team, under a supervisor",
       href: "/projects/sed",
     },
     {
