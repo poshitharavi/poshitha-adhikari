@@ -956,3 +956,28 @@ html.has-cursor :is(input, textarea, select, [contenteditable]) {
     transform: none;
   }
 }
+
+/* Footer objects (FooterObjects): the canvas covers the wordmark band and reaches up over the
+   links, fading in from the top so objects never cut off at a hard edge. Once the scene runs, the
+   page's wordmark hides (it stays for layout); the scene draws the name itself. */
+.footer-objects {
+  top: -16rem;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
+  opacity: 0;
+  transition: opacity 1s var(--ease-out-expo);
+}
+[data-objects] > .footer-objects {
+  opacity: 1;
+}
+[data-objects] > .footer-wordmark {
+  transform: none;
+  transition: none;
+}
+[data-objects] > .footer-wordmark svg {
+  visibility: hidden;
+}
+@media not all and (min-width: 40rem) {
+  .footer-objects {
+    top: -10rem;
+  }
+}

@@ -1,12 +1,14 @@
 import { siFacebook, siGithub, siInstagram, siX } from "simple-icons";
 import { contactHref, site } from "@/data/site";
+import { FooterObjects } from "./footer-objects";
 import { InView } from "./in-view";
 
 /**
  * The site footer, after yourcreative.com.au's: a panel with rounded top corners,
  * running from black at the top into a rich blue (globals.css, footer panel). Email, CV and Connect side by side, then
  * a "Say hello" button that opens an email; the sections and the copyright line below; and the name
- * as a pale wordmark across the full width that rises in when it comes into view. In the root
+ * as a pale wordmark across the full width that rises in when it comes into view, with clay
+ * objects drifting through it (FooterObjects). In the root
  * layout, so every page ends with it. Content in `site.footer`.
  */
 export function SiteFooter() {
@@ -22,8 +24,8 @@ export function SiteFooter() {
   const [first, ...rest] = site.name.split(" ");
   const last = rest.join(" ");
   return (
-    <footer className="footer-panel relative z-10 -mt-6 text-paper">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 pt-16 pb-12 lg:grid-cols-8 lg:gap-x-8 lg:gap-y-0 lg:px-12 lg:pt-20 lg:pb-16">
+    <footer className="footer-panel relative z-10 -mt-6 overflow-hidden text-paper">
+      <div className="relative z-10 mx-auto grid max-w-7xl gap-12 px-6 pt-16 pb-12 lg:grid-cols-8 lg:gap-x-8 lg:gap-y-0 lg:px-12 lg:pt-20 lg:pb-16">
         <ul className="body grid grid-cols-2 gap-8 lg:col-span-5 lg:flex lg:flex-row lg:flex-wrap lg:gap-x-16">
           {site.email ? (
             <li className="col-span-2 flex flex-col gap-1">
@@ -99,12 +101,12 @@ export function SiteFooter() {
         </p>
       </div>
 
-      <InView className="overflow-hidden px-4 pb-4 lg:px-8 lg:pb-6">
+      <InView className="relative px-4 pb-4 lg:px-8 lg:pb-6">
         <div className="footer-wordmark">
           {/* After yourcreative.com.au's: the full name in plain mixed case, one line across the
               width; two lines on phones so it keeps its size. */}
           {/* Sizes measured so the letters fill the width at their natural shape (Montserrat 600). */}
-          <svg viewBox="0 0 1000 392" aria-hidden className="block h-auto w-full sm:hidden">
+          <svg viewBox="0 0 1000 392" aria-hidden data-wordmark="phone" className="block h-auto w-full sm:hidden">
             <text className="font-sans" fill="currentColor" fontWeight="600" fontSize="235" letterSpacing="-9">
               <tspan x="0" y="176">
                 {first}
@@ -114,12 +116,13 @@ export function SiteFooter() {
               </tspan>
             </text>
           </svg>
-          <svg viewBox="0 0 1000 90" aria-hidden className="hidden h-auto w-full sm:block">
+          <svg viewBox="0 0 1000 90" aria-hidden data-wordmark="wide" className="hidden h-auto w-full sm:block">
             <text x="0" y="84" textLength="1000" lengthAdjust="spacingAndGlyphs" className="font-sans" fill="currentColor" fontWeight="600" fontSize="116.5" letterSpacing="-4">
               {site.name}
             </text>
           </svg>
         </div>
+        <FooterObjects lines={{ phone: [first, last], wide: [site.name] }} />
       </InView>
     </footer>
   );
