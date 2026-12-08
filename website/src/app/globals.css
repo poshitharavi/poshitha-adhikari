@@ -736,7 +736,7 @@ body {
    scroll in. Both are scroll driven: where unsupported, or under reduced motion, everything is
    simply shown. */
 .story-description p {
-  font-size: clamp(1.125rem, 0.9rem + 0.9vw, 1.75rem);
+  font-size: clamp(1.0625rem, 0.9rem + 0.55vw, 1.4375rem);
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: -0.01em;
@@ -779,6 +779,31 @@ body {
   }
   .story-flow-item:nth-child(odd) figcaption {
     flex-direction: row-reverse;
+  }
+}
+/* The special points in the description, highlighted like a marked up file: black text on a
+   white marker. Once the paragraph is in view (InView sets data-in) and the page cover is gone
+   (afterCover), so on arriving at the page, the markers all sweep in together from the left,
+   quickly (450ms after a 200ms pause); under reduced motion they are simply shown. */
+.story-mark {
+  padding: 0.02em 0.18em;
+  background: linear-gradient(#fff, #fff) no-repeat 0 0 / 100% 100%;
+  color: var(--color-ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-description .story-mark {
+    background-size: 0% 100%;
+    color: var(--color-paper);
+    transition:
+      background-size 450ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 200ms ease-out;
+    transition-delay: 200ms, 300ms;
+  }
+  .story-description[data-in] .story-mark {
+    background-size: 100% 100%;
+    color: var(--color-ink);
   }
 }
 @keyframes story-word {

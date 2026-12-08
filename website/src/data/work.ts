@@ -25,9 +25,11 @@ export type Shot = {
 
 /**
  * A project told on one page (ProjectStory): the facts, one large description, then its pictures.
- * In the description, words wrapped in *asterisks* are emphasised (the technologies).
+ * In the description, words wrapped in *asterisks* are the special points, highlighted.
  */
 export type Story = {
+  /** The setting, shown as a tag above the name (an internship, a contract). */
+  readonly context: string;
   readonly facts: readonly { readonly label: string; readonly value: string }[];
   /** Paragraphs: what the application is, the technologies, what the work gave. */
   readonly description: readonly string[];
@@ -375,6 +377,7 @@ export const work = {
       gallery: [sedCover, sedForm, sedMessages, sedOperations, sedStack],
       // DRAFT: from the owner's own account (2026-12-08).
       storyline: {
+        context: "Internship",
         facts: [
           { label: "Role", value: "Intern developer, front end and back end" },
           { label: "Program", value: "University internship" },
@@ -384,7 +387,7 @@ export const work = {
           { label: "Status", value: "Delivered" },
         ],
         description: [
-          "The SED web system is a web application for SED, the Sri Lankan government body for small enterprise development: small entrepreneurs register their businesses and stay in contact with SED through it, and SED runs its internal operations on it. I built it end to end on *Laravel 5.2*, with *Bootstrap* and *jQuery* screens, *PHP* on the server and *MySQL* through *Eloquent ORM*, in three months of my university internship. It gave me PHP, Laravel and SQL in depth, client meetings and waterfall delivery.",
+          "The SED web system is a web application for SED, the Sri Lankan government body for small enterprise development: small entrepreneurs register their businesses and stay in contact with SED through it, and SED runs its internal operations on it. I built it end to end on *Laravel 5.2*, with *Bootstrap* and *jQuery* screens, *PHP* on the server and *MySQL* through *Eloquent ORM*, in three months of my university internship. It gave me PHP, Laravel and *SQL in depth*, client meetings and *waterfall delivery*.",
         ],
         shots: [sedCover, sedForm, sedMessages, sedOperations, sedStack],
       },

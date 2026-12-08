@@ -36,7 +36,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <BackPill href="/projects" label="All projects" />
       <main id="main" className="min-h-svh bg-ink">
         {project.storyline ? (
-          <ProjectStory project={project} story={project.storyline} index={index} count={allProjects.length} next={next} />
+          <ProjectStory project={project} story={project.storyline} next={next} />
         ) : (
           <ProjectDetail project={project} index={index} count={allProjects.length} next={next} />
         )}

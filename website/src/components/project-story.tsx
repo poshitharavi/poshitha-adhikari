@@ -1,4 +1,5 @@
 import type { Project, Story } from "@/data/work";
+import { InView } from "./in-view";
 import { TransitionLink } from "./page-transition";
 import { RollText } from "./ui/roll-text";
 import { ShotImage } from "./ui/shot-image";
@@ -9,7 +10,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 /**
  * A project on one page: the name across the top, then one large description of what the
  * application is, the technologies and what the work gave (words light up as they scroll past,
- * technologies emphasised) with the summary beside it on the right (facts and stack, sticky on
+ * special points all marked at once in black on white on arriving) with the summary beside it on the right (facts and stack, sticky on
  * large screens). Below, the pictures run down the page as a flow: smaller, numbered, alternating
  * either side of a dashed line, each rising into place as it scrolls in (globals.css, project
  * story). Then the next project. Used when a project has `storyline`.
@@ -17,36 +18,33 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export function ProjectStory({
   project,
   story,
-  index,
-  count,
   next,
 }: {
   project: Project;
   story: Story;
-  index: number;
-  count: number;
   next: Project;
 }) {
   return (
     <article aria-labelledby="project-title" className="mx-auto max-w-7xl px-6 pt-32 pb-24 lg:px-12 lg:pt-44">
       <header className="flex flex-col gap-6">
-        <p className="reveal eyebrow text-paper/60">
-          {pad(index + 1)} / {pad(count)} · {project.category} · {project.year}
-        </p>
+        <div className="reveal flex flex-wrap items-center gap-4">
+          <p className="eyebrow text-paper/60">{project.year}</p>
+          <p className="eyebrow rounded-full border border-accent/70 px-3 py-1 text-accent-light">{story.context}</p>
+        </div>
         <h1 id="project-title" className="mask-reveal display-2 text-balance text-paper lg:display-1">
           <span className="[--reveal-delay:80ms]">{project.title}</span>
         </h1>
       </header>
 
       <div className="mt-16 grid gap-16 border-t border-dashed border-paper/20 pt-12 lg:mt-24 lg:grid-cols-12 lg:gap-8 lg:pt-16">
-        <div className="story-description flex flex-col gap-10 lg:col-span-8">
+        <InView afterCover className="story-description flex flex-col gap-10 lg:col-span-8">
           {story.description.map((paragraph) => (
             <p key={paragraph.slice(0, 24)} className="text-pretty text-paper">
               {paragraph.split(/(\*[^*]+\*)/).map((part, i) =>
                 part.startsWith("*") ? (
-                  <strong key={i} className="story-word font-semibold text-accent-light">
+                  <mark key={i} className="story-mark">
                     {part.slice(1, -1)}
-                  </strong>
+                  </mark>
                 ) : (
                   part
                     .split(/(\s+)/)
@@ -55,13 +53,12 @@ export function ProjectStory({
               )}
             </p>
           ))}
-        </div>
+        </InView>
 
         <aside
           aria-label="Summary"
           className="reveal flex flex-col gap-8 self-start [--reveal-delay:240ms] lg:sticky lg:top-28 lg:col-span-4 lg:border-l lg:border-dashed lg:border-paper/20 lg:pl-8"
         >
-          <p className="eyebrow text-paper/60">Summary</p>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-1">
             {story.facts.map((fact) => (
               <div key={fact.label} className="flex flex-col gap-1">
