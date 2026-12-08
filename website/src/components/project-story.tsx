@@ -74,21 +74,23 @@ export function ProjectStory({
         </aside>
       </div>
 
-      <ol aria-label="Pictures" className="story-flow relative mt-24 flex flex-col gap-16 lg:mt-36 lg:gap-6">
-        {story.shots.map((shot, i) => (
-          <li key={shot.src} className="story-flow-item relative pl-10 lg:w-1/2 lg:not-first:-mt-20 lg:pl-0 lg:odd:self-start lg:odd:pr-16 lg:even:self-end lg:even:pl-16">
-            <figure className="flex flex-col gap-4">
-              <figcaption className="flex items-baseline gap-3">
-                <span className="label text-accent-light">{pad(i + 1)}</span>
-                <span className="eyebrow text-paper/70">{shot.caption}</span>
-              </figcaption>
-              <div className={`story-shot ${shot.notes ? "max-w-xl max-lg:pr-24 lg:pr-36" : "max-w-md"}`}>
-                <ShotImage shot={shot} sizes="(min-width: 1024px) 28rem, 85vw" />
-              </div>
-            </figure>
-          </li>
-        ))}
-      </ol>
+      {story.shots.length > 0 && (
+        <ol aria-label="Pictures" className="story-flow relative mt-24 flex flex-col gap-16 lg:mt-36 lg:gap-6">
+          {story.shots.map((shot, i) => (
+            <li key={shot.src} className="story-flow-item relative pl-10 lg:w-1/2 lg:not-first:-mt-20 lg:pl-0 lg:odd:self-start lg:odd:pr-16 lg:even:self-end lg:even:pl-16">
+              <figure className="flex flex-col gap-4">
+                <figcaption className="flex items-baseline gap-3">
+                  <span className="label text-accent-light">{pad(i + 1)}</span>
+                  <span className="eyebrow text-paper/70">{shot.caption}</span>
+                </figcaption>
+                <div className={`story-shot ${shot.notes ? "max-w-xl max-lg:pr-24 lg:pr-36" : "max-w-md"}`}>
+                  <ShotImage shot={shot} sizes="(min-width: 1024px) 28rem, 85vw" />
+                </div>
+              </figure>
+            </li>
+          ))}
+        </ol>
+      )}
 
       <TransitionLink
         data-cursor="view"

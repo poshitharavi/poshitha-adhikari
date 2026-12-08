@@ -152,6 +152,62 @@ const sedStack: Shot = {
   ],
 };
 
+const seylanShot = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/seylan/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+});
+
+const seylanLogging = seylanShot(
+  "logging",
+  1528,
+  832,
+  "Illustration: a mail clerk in the mail room scans the barcode on an envelope, and the screen shows it logged.",
+  "Logging mail in the mail room",
+);
+
+const seylanRoutes = seylanShot(
+  "routes",
+  1676,
+  784,
+  "Illustration: an envelope travels from the mail room to several bank buildings, each with a status: sent, on the way, received.",
+  "Mail to departments and branches",
+);
+
+const seylanHandover = seylanShot(
+  "handover",
+  1136,
+  872,
+  "Illustration: a courier hands an envelope to a branch officer, who confirms it received on a laptop.",
+  "Received at the other end",
+);
+
+const seylanVehicles = seylanShot(
+  "vehicles",
+  1324,
+  848,
+  "Illustration: a transport officer assigns a car to an employee's work trip on a planner of office hours, with the bank's van and cars beside the screen.",
+  "Vehicles for work trips",
+);
+
+const seylanStack: Shot = {
+  ...seylanShot(
+    "stack",
+    1034,
+    704,
+    "Illustration: a laptop with code beside three stacked layers: Bootstrap screens, CodeIgniter and PHP, and a MySQL database.",
+    "Under the hood",
+  ),
+  notes: [
+    { x: 0.92, y: 0.11, text: "Bootstrap" },
+    { x: 0.92, y: 0.27, text: "CodeIgniter · PHP" },
+    { x: 0.92, y: 0.5, text: "MySQL" },
+  ],
+};
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -390,6 +446,37 @@ export const work = {
           "The SED web system is a web application for SED, the Sri Lankan government body for small enterprise development: small entrepreneurs register their businesses and stay in contact with SED through it, and SED runs its internal operations on it. I built it end to end on *Laravel 5.2*, with *Bootstrap* and *jQuery* screens, *PHP* on the server and *MySQL* through *Eloquent ORM*, in three months of my university internship. It gave me PHP, Laravel and *SQL in depth*, client meetings and *waterfall delivery*.",
         ],
         shots: [sedCover, sedForm, sedMessages, sedOperations, sedStack],
+      },
+    },
+    {
+      slug: "seylan-mail",
+      name: "Mail and transport management",
+      title: "Mail and transport",
+      category: "Banking",
+      year: "2018",
+      status: "Delivered",
+      summary:
+        "An internal system for Seylan Bank: the mail department tracks the physical mail it exchanges with departments and branches, and manages the vehicles employees use for work.",
+      story:
+        "Built alone during my internship: I gathered the requirements, planned the tasks, built it on CodeIgniter and presented the first version at a Seylan Bank staff meeting.",
+      role: "Developer, front end and back end",
+      stack: ["CodeIgniter", "PHP", "Bootstrap", "MySQL"],
+      cover: seylanLogging,
+      gallery: [seylanLogging, seylanRoutes, seylanHandover, seylanVehicles, seylanStack],
+      // DRAFT: from the owner's own account (2026-11-25 and 2026-12-08).
+      storyline: {
+        context: "Internship",
+        facts: [
+          { label: "Role", value: "Developer, front end and back end" },
+          { label: "Client", value: "Seylan Bank" },
+          { label: "Team", value: "Solo" },
+          { label: "When", value: "2018, about six months" },
+          { label: "Work", value: "Requirements to handover" },
+        ],
+        description: [
+          "The mail and transport management system is an internal web application for Seylan Bank. The bank's mail department tracks every piece of physical mail it exchanges with the other departments and the branches, and the same department runs its vehicle section on it, managing the vehicles employees use for their work during office hours. I was the only developer: I gathered the requirements, broke them into tasks, built it on *CodeIgniter* with *PHP*, *Bootstrap* screens and a *MySQL* database, and presented the first version at a Seylan Bank staff meeting. It gave me *requirements gathering* and *owning a project alone*.",
+        ],
+        shots: [seylanLogging, seylanRoutes, seylanHandover, seylanVehicles, seylanStack],
       },
     },
   ] satisfies readonly Project[],

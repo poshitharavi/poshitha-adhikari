@@ -23,8 +23,10 @@ export type ProjectEntry = {
   /** One line on what it is; left out where the owner wants only the stack shown. */
   readonly summary?: string;
   readonly stack: readonly Tech[];
-  /** How the work was done: in a team (and with whom), alone, or as an internship. */
+  /** How the work was done: in a team (and with whom), or alone. */
   readonly team?: string;
+  /** Done as an internship (shown as a chip). */
+  readonly internship?: boolean;
   /** Planned and shipped in agile sprints. */
   readonly sprints?: boolean;
   /** The project's own page on this site. */
@@ -206,10 +208,11 @@ export const projectIndex = {
       category: "Banking",
       from: 2018,
       to: 2018,
-      summary:
-        "An internal system for the bank's physical mail and transport: gathered the requirements, planned the tasks, built it and presented it to the client.",
       stack: ["CodeIgniter", "PHP", "Bootstrap", "MySQL"],
       team: "Solo",
+      internship: true,
+      hideOrg: true,
+      href: "/projects/seylan-mail",
     },
     {
       id: "sed",
@@ -220,7 +223,7 @@ export const projectIndex = {
       from: 2018,
       to: 2018,
       stack: ["Laravel", "PHP", "MySQL", "Bootstrap", "jQuery"],
-      team: "Internship",
+      internship: true,
       hideOrg: true,
       href: "/projects/sed",
     },
