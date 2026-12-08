@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TransitionLink } from "../page-transition";
 
 type Props = {
   /** No href renders the pill visibly disabled, so there are never dead links. */
@@ -10,8 +10,8 @@ type Props = {
 /**
  * Pill with a copper dot, for dark surfaces (after Lusion's "See all projects"). Hover or focus:
  * the dot swells into a circle that fills the pill (its outline clips it), running from copper to
- * cream; the label turns dark and slides into the dot's place, and an arrow comes in. Leaving
- * plays it back. Motion in globals.css (`.dot-button`); transform only, reduced motion keeps
+ * paper; the label turns dark and slides into the dot's place, and an arrow comes in. Leaving
+ * plays it back. Changes page behind the cover (`PageTransition`). Motion in globals.css (`.dot-button`); transform only, reduced motion keeps
  * just the colour change.
  */
 export function DotButton({ href, className = "", children }: Props) {
@@ -28,7 +28,7 @@ export function DotButton({ href, className = "", children }: Props) {
   }
 
   return (
-    <Link
+    <TransitionLink
       href={href}
       className={`dot-button group ${base} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper active:scale-98`}
     >
@@ -47,6 +47,6 @@ export function DotButton({ href, className = "", children }: Props) {
       >
         <path d="M5 16h22M19 8l8 8-8 8" />
       </svg>
-    </Link>
+    </TransitionLink>
   );
 }

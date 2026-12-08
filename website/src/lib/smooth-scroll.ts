@@ -15,6 +15,11 @@ export const smoothScroll = {
   pause() {
     lenis?.stop();
   },
+  /** Jumps straight to `top` (px), with or without smooth scrolling. */
+  jump(top: number) {
+    window.scrollTo({ top, behavior: "instant" });
+    lenis?.scrollTo(top, { immediate: true, force: true });
+  },
   /** Picks up from wherever the page now is. */
   resume() {
     lenis?.start();

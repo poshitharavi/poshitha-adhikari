@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { FluidTrail } from "@/components/fluid-trail";
+import { TransitionLink } from "@/components/page-transition";
 import { InView } from "@/components/in-view";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { ProjectIndex } from "@/components/project-index";
@@ -32,7 +32,7 @@ export default function ProjectsPage() {
     <>
       <SmoothScroll />
       <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between px-4 py-4 lg:px-12 lg:py-6">
-        <Link
+        <TransitionLink
           href="/#projects"
           className="group caps pointer-events-auto inline-flex items-center gap-3 rounded-full border border-paper/70 bg-ink/60 px-4 py-3 text-paper backdrop-blur-md transition duration-300 ease-out-expo hover:border-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper active:scale-98"
         >
@@ -49,7 +49,7 @@ export default function ProjectsPage() {
             <path d="M27 16H5M13 8l-8 8 8 8" />
           </svg>
           Home
-        </Link>
+        </TransitionLink>
       </header>
       <main id="main" className="relative min-h-svh overflow-x-clip bg-ink px-4 pt-32 pb-24 lg:px-12 lg:pt-40">
         <FluidTrail />

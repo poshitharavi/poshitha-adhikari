@@ -687,3 +687,45 @@ body {
     translate: none;
   }
 }
+
+/* ---------- Page cover (`PageTransition`), after the owner's reference ----------
+   Idle: the panel waits below the screen. Covering: it wipes up (the page behind dims). Covered:
+   it holds while the next page loads. Revealing: it carries on up and off. */
+.page-cover {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+.page-cover:not([data-phase="idle"]) {
+  pointer-events: auto;
+}
+.page-cover-dim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+}
+.page-cover[data-phase="covering"] .page-cover-dim {
+  opacity: 0.6;
+}
+.page-cover-panel {
+  position: absolute;
+  inset: 0;
+  background: #161616; /* a shade above ink, so the edge reads over the dark page */
+  border-top: 1px solid color-mix(in oklab, var(--color-paper) 18%, transparent);
+  translate: 0 100%;
+}
+.page-cover[data-phase="covering"] .page-cover-panel {
+  translate: 0 0;
+  transition: translate 650ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+.page-cover[data-phase="covered"] .page-cover-panel {
+  translate: 0 0;
+}
+.page-cover[data-phase="revealing"] .page-cover-panel {
+  translate: 0 -100%;
+  border-top-color: transparent;
+  transition: translate 750ms cubic-bezier(0.76, 0, 0.24, 1);
+}
