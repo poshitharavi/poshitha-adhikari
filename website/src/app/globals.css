@@ -321,7 +321,7 @@ body {
   height: 0.85em;
   margin-left: 0.06em;
   vertical-align: -0.06em;
-  background: var(--color-accent);
+  background: var(--color-ink);
 }
 .typer-caret[data-idle] {
   animation: caret-blink 1000ms step-end infinite;

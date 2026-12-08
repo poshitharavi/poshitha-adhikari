@@ -30,7 +30,7 @@ export function Display<T extends React.ElementType = "h2">({
   );
 }
 
-/** Signature accent word (script font, accent). One or two words, layered over a Display. */
+/** Signature accent word (script font, ink: the hero and About sit on cream). One or two words, layered over a Display. */
 export function Script<T extends React.ElementType = "span">({
   as,
   level = 1,
@@ -41,7 +41,7 @@ export function Script<T extends React.ElementType = "span">({
   const Tag = as ?? "span";
   return (
     <Tag
-      className={cx(level === 1 ? "script-1" : "script-2", "block text-accent", className)}
+      className={cx(level === 1 ? "script-1" : "script-2", "block text-ink", className)}
       {...rest}
     >
       {children}

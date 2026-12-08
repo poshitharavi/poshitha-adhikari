@@ -46,8 +46,8 @@ const typeScale = [
   { name: "display-2", spec: "Anton · 48 → 72px", sample: "Display two", cls: "display-2 text-espresso" },
   { name: "display-3", spec: "Anton · 36 → 48px", sample: "Display three", cls: "display-3 text-espresso" },
   { name: "display-4", spec: "Anton · 24 → 30px", sample: "Display four", cls: "display-4 text-espresso" },
-  { name: "script-1", spec: "Script · 72 → 128px", sample: "Building", cls: "script-1 text-accent" },
-  { name: "script-2", spec: "Script · 48 → 72px", sample: "Building", cls: "script-2 text-accent" },
+  { name: "script-1", spec: "Script · 72 → 128px", sample: "Building", cls: "script-1 text-ink" },
+  { name: "script-2", spec: "Script · 48 → 72px", sample: "Building", cls: "script-2 text-ink" },
   { name: "eyebrow", spec: "Montserrat 500 · 12 → 14px · tracked caps", sample: "Discipline today. Freedom tomorrow.", cls: "eyebrow text-bark" },
   { name: "body-lg", spec: "Montserrat 400 · 18 / 28", sample: "Shipping web products end to end.", cls: "body-lg text-bark" },
   { name: "body", spec: "Montserrat 400 · 16 / 24", sample: "Shipping web products end to end.", cls: "body text-bark" },
@@ -145,7 +145,7 @@ export default function StyleGuide() {
           ].map((o) => (
             <div key={o.label} className="rounded-2xl bg-sand/40 p-6">
               <Eyebrow className="mb-4 text-clay">{o.label}</Eyebrow>
-              <p className={`${o.cls} text-6xl leading-none text-accent`}>Building</p>
+              <p className={`${o.cls} text-6xl leading-none text-ink`}>Building</p>
             </div>
           ))}
         </div>

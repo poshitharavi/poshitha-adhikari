@@ -28,7 +28,7 @@ Sampled from the poster pixels. Use the Tailwind names (`bg-cream`, `text-espres
 | `cream` | `#F1CFA1` | Page background (sunlit wall) | — |
 | `sand` | `#D2AD7F` | Surfaces, cards, image fallback | — |
 | `clay` | `#8B6643` | Muted details. **Large text (24px+) or decoration only** | 3.5 : 1 |
-| `accent` | `#3D55E2` | Accent blue (after yourcreative.com.au): script word, lines, fills, dots, text on paper. On black only for large text and graphics | 3.6 : 1 on ink, 4.7 : 1 on paper |
+| `accent` | `#3D55E2` | Accent blue (after yourcreative.com.au), for the black sections and the footer: lines, fills, dots. On black only for large text and graphics. Not used on the cream hero and About: there the script word, cursor, rolling word and links are `ink` (owner's call) | 3.6 : 1 on ink, 4.7 : 1 on paper |
 | `accent-light` | `#6F82EE` | The accent for small text on black (numbers, tags) | 6.1 : 1 on ink |
 | `bark` | `#553720` | Body text, eyebrows, quote rules | 7.3 : 1 |
 | `espresso` | `#491A01` | Headlines | 9.9 : 1 |
@@ -101,7 +101,7 @@ Keep the script inside the same heading so screen readers read one sentence.
 | `Eyebrow` | `as` | Bark, tracked caps |
 | `Text` | `size` lg / md / sm, `as` | Bark, `text-pretty` |
 | `Quote` | children (use `<br />` for line breaks) | Poster quote with `“ ”` ornament rules |
-| `Greeter` (`components/greeter.tsx`, client) | `greetings`, `intro`, `lead`, `words`, `hint` | Hero: a accent cursor types the greeting and intro, then types "Scroll down" at the bottom, then cycles the greeting through languages while the last word of "turning ideas into …" rolls (`.role-roll`/`.role-in`, accent) to the next one with each greeting (data in `site.hero`). Timing in `lib/greeter.ts`. Decorative; the h1 carries the text |
+| `Greeter` (`components/greeter.tsx`, client) | `greetings`, `intro`, `lead`, `words`, `hint` | Hero: an ink cursor types the greeting and intro, then types "Scroll down" at the bottom, then cycles the greeting through languages while the last word of "turning ideas into …" rolls (`.role-roll`/`.role-in`, accent) to the next one with each greeting (data in `site.hero`). Timing in `lib/greeter.ts`. Decorative; the h1 carries the text |
 | `SiteNav` (`components/site-nav.tsx`, client) | `sections` | Section links printed on the wall: tracked caps in bark, no surface or border, underline draws in on hover. Top of the hero, scrolls away with it. Below 1024px: "Menu" text toggle and full height panel with staggered links |
 | `SectionStub` | `id`, `index`, `label` | Placeholder target for a nav link until the real section is built. On `ink`, like Work, so the page stays dark after the film |
 | `SmoothScroll` (`components/smooth-scroll.tsx`, client) | — | Lenis smooth wheel scrolling for the home page (`lerp` 0.1; touch stays native; in-page links glide). Off under reduced motion. `lib/smooth-scroll.ts` lets the story pause it while it plays |
@@ -137,7 +137,7 @@ Taken from the Lusion and GSAP style references (refero.design) the owner likes.
 
 - `caps` text style: 14px, weight 500, uppercase, -0.02em. Header, pill buttons, scroll cue.
 - `.mask-reveal`: text slides up from behind an invisible edge (900ms). Wrap the element; stagger with `--reveal-delay`.
-- `Greeter` + `.typer-caret`: typed greeting with a accent cursor (solid while typing, blinking while waiting).
+- `Greeter` + `.typer-caret`: typed greeting with an ink cursor (solid while typing, blinking while waiting).
 - Pill hover: label roll + "+" quarter turn. Links: underline draws in.
 - `menu-link`: mobile menu links arrive 60ms apart.
 - **Smooth scrolling** (Lenis, as on romancaseres.cloud and zaylamonroe.framer.website): the wheel glides with weight instead of stepping; anchor links glide to their section. Touch keeps the phone's own scrolling. The scroll story pauses it while it auto plays. Off under reduced motion (anchor links then jump).

@@ -26,7 +26,7 @@ const CELL: React.CSSProperties = { gridArea: "1 / 1", whiteSpace: "nowrap" };
 
 type Greeting = { readonly text: string; readonly lang: string; readonly label: string };
 
-/** Blinking accent text cursor. Solid while typing, blinks while waiting. */
+/** Blinking ink text cursor. Solid while typing, blinks while waiting. */
 function Caret({ idle }: { idle: boolean }) {
   return <span className="typer-caret" data-idle={idle || undefined} />;
 }
@@ -185,7 +185,7 @@ export function Greeter({
                 ))}
                 <span
                   key={turn}
-                  className={turn > 0 ? "role-in text-accent" : "text-accent"}
+                  className={turn > 0 ? "role-in font-semibold text-ink" : "font-semibold text-ink"}
                   style={CELL}
                 >
                   {words[turn % words.length]}

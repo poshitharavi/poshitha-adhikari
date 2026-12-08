@@ -55,7 +55,7 @@ export function About({ index }: { index: number }) {
                       href={part.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 transition-colors duration-300 ease-(--ease-out-expo) hover:decoration-accent"
+                      className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 transition-colors duration-300 ease-(--ease-out-expo) hover:decoration-ink"
                     >
                       {part.text}
                     </a>
