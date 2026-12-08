@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Anton, Geist_Mono, Montserrat, Mrs_Saint_Delafield, Noto_Sans_Sinhala, Noto_Sans_Tamil } from "next/font/google";
+import { Cursor } from "@/components/cursor";
 import { PageTransition } from "@/components/page-transition";
 import { site } from "@/data/site";
 import "./globals.css";
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {children}
         <PageTransition />
+        <Cursor />
       </body>
     </html>
   );

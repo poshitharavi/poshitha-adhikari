@@ -18,6 +18,7 @@ export function WorkCard({ project, delay = 0 }: { project: Project; delay?: num
   return (
     <InView>
       <TransitionLink
+        data-cursor="view"
         href={`/projects/${project.slug}`}
         aria-labelledby={`${project.slug}-card`}
         data-rise

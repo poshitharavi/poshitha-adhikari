@@ -58,6 +58,7 @@ export function ProjectFlow({
       <ProjectSlides slides={flow.slides} />
 
       <TransitionLink
+        data-cursor="view"
         href={`/projects/${next.slug}`}
         aria-labelledby="next-project"
         className="group flex items-center justify-between gap-8 border-t border-dashed border-paper/20 pt-10 text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"

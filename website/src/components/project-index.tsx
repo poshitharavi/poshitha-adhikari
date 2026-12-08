@@ -152,6 +152,7 @@ function Tile({ project: p, image }: { project: ProjectEntry; image: TileImage }
   if (!p.href) return <div>{body}</div>;
   return (
     <TransitionLink
+      data-cursor="view"
       href={p.href}
       className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-paper"
     >

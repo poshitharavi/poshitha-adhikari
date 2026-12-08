@@ -102,6 +102,7 @@ export function ProjectDetail({
           })}
 
           <TransitionLink
+            data-cursor="view"
             href={`/projects/${next.slug}`}
             aria-labelledby="next-project"
             className="gallery-panel gallery-next group justify-between rounded-xl bg-paper p-8 text-ink transition-colors duration-300 ease-out-expo hover:bg-paper/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
