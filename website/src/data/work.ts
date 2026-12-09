@@ -391,6 +391,52 @@ const huaweiRemote = huaweiShot(
   "With a remote developer in India",
 );
 
+const clShot = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/cl-express/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+});
+
+// UI designs the owner made with an AI tool to show the apps' screens (2026-12-09).
+const clDashboard = clShot(
+  "dashboard",
+  1852,
+  952,
+  "Web app design on a laptop: the dashboard with today's deliveries, delivered, in transit and pending, riders moving on a map of Colombo, and the active deliveries with their status.",
+  "Live tracking dashboard",
+);
+const clTracking = clShot(
+  "tracking",
+  1484,
+  952,
+  "Web app design on a laptop: tracking a parcel by its ID, its steps from order placed to delivered, and the rider's live location on a map.",
+  "Parcel tracking",
+);
+const clMobile = clShot(
+  "mobile",
+  890,
+  918,
+  "Mobile app design on a phone: the rider's live location and route on a map, the parcel and recipient, and Call and Mark delivered buttons.",
+  "Mobile app",
+);
+const clSms = clShot(
+  "sms",
+  1010,
+  918,
+  "Design on a phone: SMS updates for a parcel, picked up, out for delivery with a tracking link, and delivered, beside a labelled parcel.",
+  "SMS updates",
+);
+const clStack = clShot(
+  "stack",
+  1416,
+  918,
+  "Illustration: a laptop with code and a phone with the app beside stacked layers for the screens, the server and the database, under a cloud.",
+  "Under the hood",
+);
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -787,6 +833,38 @@ export const work = {
           "New Huawei phones stopped shipping with Google's services in 2019, so Android apps built on them, maps included, could not run properly on those phones. To keep YOGO working for the people using them, I ported the YOGO *Android* apps from *Google's services* to *Huawei Mobile Services*, moving the maps and the other Google services the apps relied on over to Huawei's own. I did it at Link Lanka, working with *a remote developer in India*.",
         ],
         shots: [huaweiServices, huaweiRemote],
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "cl-express",
+      name: "CL Express",
+      title: "CL Express",
+      category: "Logistics",
+      year: "2022",
+      status: "Delivered",
+      summary:
+        "A web app and a mobile app for a delivery service, with parcel tracking, SMS messages and live locations on a map.",
+      story: "Freelance work, mainly on the front ends and their design, with a little back end work, and the front ends deployed on Heroku.",
+      role: "Front end developer, some back end",
+      stack: ["React", "React Native", "MUI", "Spring Boot", "Heroku"],
+      cover: clDashboard,
+      gallery: [clDashboard, clTracking, clMobile, clSms, clStack],
+      // DRAFT: from the owner's own account (2026-11-25 and 2026-12-09).
+      storyline: {
+        context: "Freelance",
+        facts: [
+          { label: "Role", value: "Front end developer, some back end" },
+          { label: "Kind", value: "Freelance" },
+          { label: "Apps", value: "Web app and mobile app" },
+          { label: "Focus", value: "Front ends and their design" },
+          { label: "Deployed", value: "Front ends on Heroku" },
+          { label: "When", value: "2022 to 2023" },
+        ],
+        description: [
+          "CL Express is a delivery service, and its web app runs the deliveries with live tracking: parcels are tracked along the way, SMS messages go out, and live locations show on a map. The mobile app is built in *React Native* and the web front end in *React*, on a *Spring Boot* back end. I worked mainly on the front ends and their design, with a little back end work, and deployed the front ends on *Heroku*. It was a good learning curve in *delivery and logistics processes*: tracking parcels, SMS services and live locations on a map.",
+        ],
+        shots: [clDashboard, clTracking, clMobile, clSms, clStack],
         layout: "sideways",
       },
     },

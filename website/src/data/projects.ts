@@ -349,8 +349,9 @@ export const projectIndex = {
       category: "Logistics",
       from: 2022,
       to: 2023,
-      summary: "A web app for a logistics business.",
-      stack: ["React", "MUI"],
+      summary: "A web app and a mobile app for a delivery service, with parcel tracking, SMS messages and live locations on a map.",
+      stack: ["React", "React Native", "MUI", "Spring Boot", "Heroku"],
+      href: "/projects/cl-express",
     },
   ] satisfies readonly ProjectEntry[],
 };
