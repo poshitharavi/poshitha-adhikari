@@ -468,6 +468,45 @@ const tslSearch = tslShot("search", "Maths Hub search results for fractions, wit
 const tslExplore = tslShot("explore", "The explore page: links to every set of primary maths resources, by key stage and by topic and year.", "Explore page");
 const tslResources = tslShot("resources", "All primary maths resources, with categories and filters by year group, topic, category and collection.", "Primary resources");
 
+const tutorShot = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/tutor-portal/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+});
+
+// Portal designs the owner made with an AI tool, with made up names and figures (2026-12-09).
+const tutorCandidates = tutorShot(
+  "candidates",
+  1556,
+  980,
+  "Portal design on a laptop: tutor candidates with country, level, maths test score and status, and a candidate's profile with a Schedule interview button.",
+  "HR: tutor candidates",
+);
+const tutorAssessment = tutorShot(
+  "assessment",
+  1512,
+  980,
+  "Portal design on a laptop: online maths assessment results, assigned and returned automatically, with scores and pass or fail.",
+  "HR: online maths assessment",
+);
+const tutorAvailability = tutorShot(
+  "availability",
+  1472,
+  1032,
+  "Portal design on a laptop: a tutor's weekly availability with booked slots and time off, their journey steps and a Request time off button.",
+  "Tutors: availability and journey",
+);
+const tutorInvoices = tutorShot(
+  "invoices",
+  1624,
+  1032,
+  "Portal design on a laptop: tutor invoices for a month with sessions, pay tier, base pay and incentives, and one tutor's invoice presented with a total, Download PDF and Approve.",
+  "Finance: invoices",
+);
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -963,6 +1002,39 @@ export const work = {
           "Third Space Learning gives primary schools one to one online maths tutoring, and Maths Hub is its library of primary maths resources for teachers: worksheets, lessons, daily challenges and videos. I worked on it with Third Space Learning's UK team in agile sprints, in a *Next.js* and *React* app written in *TypeScript*, with its content in the *Storyblok* CMS. I built the site search, from the search bar to the results held in *Redux*, the explore pages that link off to every set of resources, the XML sitemaps and redirects for search engines, and the *Datadog* monitoring.",
         ],
         shots: [tslHome, tslSearch, tslExplore, tslResources],
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "tutor-portal",
+      name: "Tutor management portal",
+      title: "Tutor management portal",
+      category: "Edtech",
+      year: "2022",
+      status: "Delivered",
+      summary:
+        "The internal portal for Third Space Global's tutors: hiring on the HR side, the tutors' own app, and invoices worked out and presented on the finance side.",
+      story: "Front end and back end work in a fully remote agile team, from 2022 to 2024.",
+      role: "Full stack developer",
+      stack: ["React", "MUI", "NestJS", "Prisma", "MySQL", "AWS S3"],
+      cover: tutorCandidates,
+      gallery: [tutorCandidates, tutorAssessment, tutorAvailability, tutorInvoices],
+      // DRAFT: from the owner's account (2026-12-09) and their commits in ~/TSG/ERP (ERP-Application,
+      // March 2022 to March 2024; ERP-Server, May 2023 to December 2024). Owner to review.
+      storyline: {
+        context: "Third Space Global",
+        facts: [
+          { label: "Role", value: "Full stack developer" },
+          { label: "Company", value: "Third Space Global" },
+          { label: "Sides", value: "HR, tutors and finance" },
+          { label: "Team", value: "Fully remote team" },
+          { label: "Method", value: "Agile sprints" },
+          { label: "When", value: "2022 to 2024" },
+        ],
+        description: [
+          "The tutor management portal runs the people side of Third Space Global's online tutoring: the HR side that takes a tutor from application to onboarding, the tutors' own app, and the finance side that pays them. On the HR side I built candidate profiles, phone interview tracking and the online maths assessment, with exams assigned and results returned automatically through *FlexiQuiz* webhooks. In the tutors' app I built their journey, guidelines, availability calendar and time off. On the finance side I built the *invoice calculation*, with pay tiers and incentives worked out from the sessions each tutor taught, and the invoices presented to tutors as *PDFs*. It is a *React* and *MUI* front end on a *NestJS* back end with *Prisma* and *MySQL*.",
+        ],
+        shots: [tutorCandidates, tutorAssessment, tutorAvailability, tutorInvoices],
         layout: "sideways",
       },
     },

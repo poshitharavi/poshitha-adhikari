@@ -132,11 +132,11 @@ export const projectIndex = {
       category: "Edtech",
       from: 2021,
       to: 2024,
-      summary:
-        "Rebuilt the legacy PHP company portal in React and NestJS: tutor hiring, sessions and tutor payments end to end, shipped with Docker and CI/CD to AWS.",
+      hideOrg: true,
       stack: ["React", "MUI", "NestJS", "TypeScript", "Nx", "AWS S3", "Docker"],
       team: "Fully remote team",
       sprints: true,
+      href: "/projects/tutor-portal",
     },
     {
       id: "third-space-learning",
