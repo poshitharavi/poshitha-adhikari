@@ -31,6 +31,8 @@ export type ProjectEntry = {
   readonly sprints?: boolean;
   /** The project's own page on this site. */
   readonly href?: string;
+  /** The live product, linked from the tile as well as from the project's page. */
+  readonly live?: { readonly href: string; readonly label: string };
 };
 
 /** The tile's picture: the project's real cover, or a placeholder until there are screens. */
@@ -138,16 +140,18 @@ export const projectIndex = {
     },
     {
       id: "third-space-learning",
-      name: "thirdspacelearning.com",
+      name: "Maths tutoring portal",
       org: "Third Space Global",
       kind: "Company",
       category: "Edtech",
       from: 2021,
       to: 2024,
-      summary: "Features and fixes on the public site for online maths tutoring.",
-      stack: ["Next.js", "React", "TypeScript"],
+      hideOrg: true,
+      stack: ["Next.js", "React", "TypeScript", "Redux", "Storyblok", "Datadog"],
       team: "With the London team",
       sprints: true,
+      href: "/projects/third-space-learning",
+      live: { href: "https://thirdspacelearning.com/", label: "Live site" },
     },
 
     // Link Lanka (2019 to 2021).

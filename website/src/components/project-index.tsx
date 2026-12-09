@@ -154,15 +154,41 @@ function Tile({ project: p, image }: { project: ProjectEntry; image: TileImage }
     </>
   );
 
-  if (!p.href) return <div>{body}</div>;
-  return (
-    <TransitionLink
-      data-cursor="view"
-      href={p.href}
-      className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-paper"
+  // The live link is a sibling laid over the picture's top right corner (a link cannot hold
+  // another link). With a mouse it shows when the tile is hovered or the link is focused; on
+  // touch screens it is always shown.
+  const live = p.live ? (
+    <a
+      href={p.live.href}
+      target="_blank"
+      rel="noreferrer"
+      className="label absolute top-4 right-4 z-10 inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-ink shadow-lg transition-[opacity,translate] duration-300 ease-out-expo hover:bg-white focus-visible:translate-y-0 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper group-hover/tile:translate-y-0 group-hover/tile:opacity-100 motion-reduce:transition-none [@media(hover:hover)]:-translate-y-1 [@media(hover:hover)]:opacity-0"
     >
-      {body}
-    </TransitionLink>
+      {p.live.label}
+      <svg aria-hidden viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 11 11 5M6 5h5v5" />
+      </svg>
+      <span className="sr-only">(opens in a new tab)</span>
+    </a>
+  ) : null;
+  if (!p.href)
+    return (
+      <div className="group/tile relative">
+        {body}
+        {live}
+      </div>
+    );
+  return (
+    <div className="group/tile relative">
+      <TransitionLink
+        data-cursor="view"
+        href={p.href}
+        className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-paper"
+      >
+        {body}
+      </TransitionLink>
+      {live}
+    </div>
   );
 }
 

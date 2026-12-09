@@ -1,6 +1,7 @@
 import type { Project, Story } from "@/data/work";
 import { InView } from "./in-view";
 import { TransitionLink } from "./page-transition";
+import { LiveLink } from "./ui/live-link";
 import { RollText } from "./ui/roll-text";
 import { ShotImage } from "./ui/shot-image";
 import { TechList } from "./ui/tech-list";
@@ -88,6 +89,11 @@ function StoryIntro({ project, story, compact = false }: { project: Project; sto
               )}
             </p>
           ))}
+          {project.link ? (
+            <div className="relative z-10">
+              <LiveLink href={project.link.href} label={project.link.label} preview={project.cover} previewSide="above" />
+            </div>
+          ) : null}
         </InView>
 
         <aside

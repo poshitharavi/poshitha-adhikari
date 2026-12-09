@@ -454,6 +454,20 @@ const nozulEvent = nozulShot("event", 836, 1256, "App Store style screenshot: an
 const nozulPayment = nozulShot("payment", 836, 1040, "App Store style screenshot: saved payment cards and a form to add a new card.", "Payment methods");
 const nozulProfile = nozulShot("profile", 836, 1040, "App Store style screenshot: the profile with Edit profile and a menu of profile, payment methods, about us and contact us.", "Profile");
 
+const tslShot = (name: string, alt: string, caption: string): Shot => ({
+  src: `/work/third-space-learning/${name}.jpg`,
+  width: 2400,
+  height: 1500,
+  alt,
+  caption,
+});
+
+// Captured from the live Maths Hub site (mathshub.thirdspacelearning.com) on 2026-12-09.
+const tslHome = tslShot("home", "Maths Hub home page: today's daily maths challenge, primary resources and videos, the latest resources and the search bar.", "Maths Hub home");
+const tslSearch = tslShot("search", "Maths Hub search results for fractions, with a Free to me switch and resource cards by year group.", "Search results");
+const tslExplore = tslShot("explore", "The explore page: links to every set of primary maths resources, by key stage and by topic and year.", "Explore page");
+const tslResources = tslShot("resources", "All primary maths resources, with categories and filters by year group, topic, category and collection.", "Primary resources");
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -915,6 +929,40 @@ export const work = {
           "Nozul is a mobile app for going out. People find restaurants and nightlife, reserve a table or order at the table from the app, and book events such as weddings, corporate nights and seasonal specials, with their profile and saved payment cards in the same app. It is built in *React Native* with *Expo* and *TypeScript*, for iOS and Android. I worked on it freelance with another developer and built the screens for *restaurants, events and event details*, the about page, *the profile*, contact us and *payment methods*.",
         ],
         shots: [nozulHome, nozulRestaurant, nozulEvents, nozulEvent, nozulPayment, nozulProfile],
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "third-space-learning",
+      name: "Third Space Learning, Maths Hub",
+      title: "Third Space Learning",
+      category: "Edtech",
+      year: "2024",
+      status: "Live",
+      summary:
+        "Maths Hub, Third Space Learning's library of primary maths resources for teachers: search, explore pages, sitemaps and monitoring, built with the UK team.",
+      story: "Front end work in Next.js and React with Third Space Learning's UK team, in agile sprints.",
+      role: "Front end developer",
+      stack: ["Next.js", "React", "TypeScript", "Redux", "Storyblok", "Datadog"],
+      link: { href: "https://mathshub.thirdspacelearning.com", label: "Visit Maths Hub" },
+      cover: tslHome,
+      gallery: [tslHome, tslSearch, tslExplore, tslResources],
+      // DRAFT: from the owner's account (2026-12-09) and their commits in the Maths Hub app of
+      // ~/TSG/Mathshub/tsl-frontend (August 2024 to February 2025). Owner to confirm the dates.
+      storyline: {
+        context: "Third Space Learning",
+        facts: [
+          { label: "Role", value: "Front end developer" },
+          { label: "Company", value: "Third Space Learning" },
+          { label: "Product", value: "Maths Hub, primary maths resources" },
+          { label: "Team", value: "With the UK team" },
+          { label: "Method", value: "Agile sprints" },
+          { label: "When", value: "2024 to 2025" },
+        ],
+        description: [
+          "Third Space Learning gives primary schools one to one online maths tutoring, and Maths Hub is its library of primary maths resources for teachers: worksheets, lessons, daily challenges and videos. I worked on it with Third Space Learning's UK team in agile sprints, in a *Next.js* and *React* app written in *TypeScript*, with its content in the *Storyblok* CMS. I built the site search, from the search bar to the results held in *Redux*, the explore pages that link off to every set of resources, the XML sitemaps and redirects for search engines, and the *Datadog* monitoring.",
+        ],
+        shots: [tslHome, tslSearch, tslExplore, tslResources],
         layout: "sideways",
       },
     },
