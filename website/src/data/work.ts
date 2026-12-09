@@ -437,6 +437,23 @@ const clStack = clShot(
   "Under the hood",
 );
 
+const nozulShot = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/nozul/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+});
+
+// App Store style screenshots the owner made with an AI tool from the app's own screens (2026-12-09).
+const nozulHome = nozulShot("home", 836, 1372, "App Store style screenshot: the home screen with a search, featured restaurants and nightlife.", "Find your table");
+const nozulRestaurant = nozulShot("restaurant", 836, 1372, "App Store style screenshot: a restaurant with its features, its menu, and Reserve a Table and In-App Table Ordering buttons.", "Reserve a table");
+const nozulEvents = nozulShot("events", 836, 1256, "App Store style screenshot: the event list by category, weddings and corporate nights, with Book an Event buttons.", "Book an event");
+const nozulEvent = nozulShot("event", 836, 1256, "App Store style screenshot: an event's date, venue on a map, packages with prices and the number of guests.", "Event details");
+const nozulPayment = nozulShot("payment", 836, 1040, "App Store style screenshot: saved payment cards and a form to add a new card.", "Payment methods");
+const nozulProfile = nozulShot("profile", 836, 1040, "App Store style screenshot: the profile with Edit profile and a menu of profile, payment methods, about us and contact us.", "Profile");
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -865,6 +882,39 @@ export const work = {
           "CL Express is a delivery service, and its web app runs the deliveries with live tracking: parcels are tracked along the way, SMS messages go out, and live locations show on a map. The mobile app is built in *React Native* and the web front end in *React*, on a *Spring Boot* back end. I worked mainly on the front ends and their design, with a little back end work, and deployed the front ends on *Heroku*. It was a good learning curve in *delivery and logistics processes*: tracking parcels, SMS services and live locations on a map.",
         ],
         shots: [clDashboard, clTracking, clMobile, clSms, clStack],
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "nozul",
+      name: "Nozul",
+      title: "Nozul",
+      category: "Mobile",
+      year: "2023",
+      status: "Delivered",
+      summary:
+        "A mobile app for going out: find restaurants and nightlife, reserve a table or order from it, and book events, with a profile and saved cards.",
+      story: "Freelance, with another developer: I built most of the app's screens in React Native.",
+      role: "Mobile developer, app screens",
+      stack: ["React Native", "TypeScript", "Expo", "Redux"],
+      cover: nozulRestaurant,
+      gallery: [nozulHome, nozulRestaurant, nozulEvents, nozulEvent, nozulPayment, nozulProfile],
+      // DRAFT: from the app's code and the owner's commits in it (June and July 2023); owner to confirm
+      // what the app is for, the client and whether it went live.
+      storyline: {
+        context: "Freelance",
+        facts: [
+          { label: "Role", value: "Mobile developer, app screens" },
+          { label: "Kind", value: "Freelance" },
+          { label: "Team", value: "With another developer" },
+          { label: "Platforms", value: "iOS and Android" },
+          { label: "When", value: "2023" },
+          { label: "Screens", value: "Restaurants, events, profile, payments" },
+        ],
+        description: [
+          "Nozul is a mobile app for going out. People find restaurants and nightlife, reserve a table or order at the table from the app, and book events such as weddings, corporate nights and seasonal specials, with their profile and saved payment cards in the same app. It is built in *React Native* with *Expo* and *TypeScript*, for iOS and Android. I worked on it freelance with another developer and built the screens for *restaurants, events and event details*, the about page, *the profile*, contact us and *payment methods*.",
+        ],
+        shots: [nozulHome, nozulRestaurant, nozulEvents, nozulEvent, nozulPayment, nozulProfile],
         layout: "sideways",
       },
     },
