@@ -520,6 +520,34 @@ const kiddozDeals = kiddozShot("deals", "Kiddoz home page: the category menu and
 const kiddozCategory = kiddozShot("category", "A Kiddoz category page, pretend toys, with a price filter, sorting, discounted products from a vendor's store and Add to cart buttons.", "A category");
 const kiddozAccount = kiddozShot("account", "The Kiddoz sign up page, with personal and sign in details, above the store's promises: cash on delivery, island wide delivery and secure payments.", "Customer sign up");
 
+const yardonShot = (name: string, alt: string, caption: string): Shot => ({
+  src: `/work/yardon/${name}.jpg`,
+  width: 2400,
+  height: 1500,
+  alt,
+  caption,
+});
+
+// Captured from the client site's code run locally (2026-12-09): the live site was down, and
+// pages that need the API could not load, so only these two render.
+const yardonSignIn = yardonShot("sign-in", "Yardon sign in page: Continue with Google, or email and password, under the navy header with My Account and New Ad.", "Sign in");
+const yardonSignUp = yardonShot("sign-up", "Yardon sign up page: Continue with Google, or email, password and name.", "Sign up");
+
+// Designs of the screens that need the API, made by the owner with an AI tool (2026-12-09).
+const yardonDesign = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/yardon/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+});
+const yardonHome = yardonDesign("home", 1320, 1338, "Design of the Yardon home page: a search with a UK location picker, categories with ad counts and the latest ads.", "Home");
+const yardonAds = yardonDesign("ads", 1275, 1335, "Design of the ad listing: filters by category, county, town and price, and ad cards with photo, price, town and date.", "Ads with filters");
+const yardonDetails = yardonDesign("details", 1284, 1335, "Design of an ad's page: photo gallery, price, description, item details, location and the seller with Call and Message.", "Ad details");
+const yardonPost = yardonDesign("post", 1917, 879, "Design of posting a new ad in four steps, category, details, photos and location, on the category step.", "Post a new ad");
+const yardonMyAds = yardonDesign("myads", 1968, 879, "Design of My ads in My Account: the user's ads with active or expired status, expiry dates, Edit and Delete.", "My ads");
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -1082,6 +1110,39 @@ export const work = {
           "Kiddoz is an online store in Sri Lanka for baby and kids products, from feeding and bath time to grooming. I built most of the new storefront's back end in *NestJS* with *Prisma* and *PostgreSQL*: products with bulk upload and images, categories, brands and vendors, the cart and its costs, checkout with guest checkout and OTP sign in, orders and invoices, discounts and weekly deals, reviews and wishlists, product search through *Wizzy* and emails through *SendGrid*. On the *Next.js* admin panel I built the bulk upload, banners, weekly deals, and customer, vendor and admin management.",
         ],
         shots: [kiddozDeals, kiddozCategory, kiddozAccount],
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "yardon",
+      name: "Yardon",
+      title: "Yardon",
+      category: "Marketplace",
+      year: "2023",
+      status: "Delivered",
+      summary:
+        "A UK marketplace web app for classified ads: the client site, the API and the admin panel behind it.",
+      story: "Freelance: most of the client site and the API, and the admin panel, from October 2023 to January 2024.",
+      role: "Full stack developer",
+      stack: ["Next.js", "NestJS", "Prisma", "React", "MUI", "Firebase"],
+      cover: yardonPost,
+      gallery: [yardonHome, yardonAds, yardonDetails, yardonPost, yardonMyAds, yardonSignIn, yardonSignUp],
+      // DRAFT: from the owner's commits in ~/Sachith/yardon (client site, API and admin panel,
+      // October 2023 to January 2024). Owner to review.
+      storyline: {
+        context: "Freelance",
+        facts: [
+          { label: "Role", value: "Full stack developer" },
+          { label: "Kind", value: "Freelance" },
+          { label: "Market", value: "United Kingdom" },
+          { label: "Parts", value: "Client site, API, admin panel" },
+          { label: "When", value: "2023 to 2024" },
+          { label: "Team", value: "With another developer" },
+        ],
+        description: [
+          "Yardon is a marketplace web app for the United Kingdom, where people post classified ads with photos and find them by category and location. I built most of the client site in *Next.js*: posting a new ad in steps with photos uploaded to *Firebase*, My ads, filters and search, profile details and password change, and Google sign in. On the *NestJS* API with *Prisma* I built the location data, categories by country, filters, emails, a scheduled job that expires old ads and a Slack integration, and in the admin panel, built in *React* with *MUI*, the dashboard, categories and advanced search.",
+        ],
+        shots: [yardonHome, yardonAds, yardonDetails, yardonPost, yardonMyAds, yardonSignIn, yardonSignUp],
         layout: "sideways",
       },
     },

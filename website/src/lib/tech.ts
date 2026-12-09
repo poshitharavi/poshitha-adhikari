@@ -11,6 +11,7 @@ import {
   siRedux,
   siStoryblok,
   siFastify,
+  siFirebase,
   siGooglemaps,
   siHuawei,
   siKeycloak,
@@ -90,6 +91,7 @@ const marks = {
   Keycloak: siKeycloak,
   Ethereum: siEthereum,
   Fastify: siFastify,
+  Firebase: siFirebase,
   Turborepo: siTurborepo,
   Nx: siNx,
 } satisfies Record<string, SimpleIcon | string>;

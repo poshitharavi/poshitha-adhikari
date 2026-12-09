@@ -332,8 +332,9 @@ export const projectIndex = {
       category: "Web app",
       from: 2023,
       to: 2024,
-      summary: "yardon.co.uk: the client site, the admin panel and the API behind them.",
-      stack: ["Next.js", "NestJS", "Prisma"],
+      hideOrg: true,
+      stack: ["Next.js", "NestJS", "Prisma", "React", "MUI", "Firebase"],
+      href: "/projects/yardon",
     },
     {
       id: "nozul",
