@@ -91,7 +91,7 @@ function StoryIntro({ project, story, compact = false }: { project: Project; sto
           ))}
           {project.link ? (
             <div className="relative z-10">
-              <LiveLink href={project.link.href} label={project.link.label} preview={project.cover} previewSide="above" />
+              <LiveLink href={project.link.href} label={project.link.label} preview={project.cover.src.startsWith("http") ? undefined : project.cover} previewSide="above" />
             </div>
           ) : null}
         </InView>

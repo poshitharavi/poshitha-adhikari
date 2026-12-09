@@ -507,6 +507,19 @@ const tutorInvoices = tutorShot(
   "Finance: invoices",
 );
 
+const kiddozShot = (name: string, alt: string, caption: string): Shot => ({
+  src: `/work/kiddoz/${name}.jpg`,
+  width: 1904,
+  height: 950,
+  alt,
+  caption,
+});
+
+// Screenshots of the live site kiddoz.lk taken by the owner (2026-12-09).
+const kiddozDeals = kiddozShot("deals", "Kiddoz home page: the category menu and the weekly deals with discounts, official store badges and Add to cart buttons.", "Weekly deals");
+const kiddozCategory = kiddozShot("category", "A Kiddoz category page, pretend toys, with a price filter, sorting, discounted products from a vendor's store and Add to cart buttons.", "A category");
+const kiddozAccount = kiddozShot("account", "The Kiddoz sign up page, with personal and sign in details, above the store's promises: cash on delivery, island wide delivery and secure payments.", "Customer sign up");
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -1035,6 +1048,40 @@ export const work = {
           "The tutor management portal runs the people side of Third Space Global's online tutoring: the HR side that takes a tutor from application to onboarding, the tutors' own app, and the finance side that pays them. On the HR side I built candidate profiles, phone interview tracking and the online maths assessment, with exams assigned and results returned automatically through *FlexiQuiz* webhooks. In the tutors' app I built their journey, guidelines, availability calendar and time off. On the finance side I built the *invoice calculation*, with pay tiers and incentives worked out from the sessions each tutor taught, and the invoices presented to tutors as *PDFs*. It is a *React* and *MUI* front end on a *NestJS* back end with *Prisma* and *MySQL*.",
         ],
         shots: [tutorCandidates, tutorAssessment, tutorAvailability, tutorInvoices],
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "kiddoz",
+      name: "Kiddoz",
+      title: "Kiddoz",
+      category: "E-commerce",
+      year: "2024",
+      status: "Live",
+      summary:
+        "The back end of Kiddoz, an online store in Sri Lanka for baby and kids products, and parts of its admin panel.",
+      story: "Freelance, with another developer: most of the storefront back end in NestJS, and parts of the Next.js admin panel.",
+      role: "Back end developer, some admin panel",
+      stack: ["NestJS", "Prisma", "PostgreSQL", "Next.js", "MUI"],
+      link: { href: "https://kiddoz.lk", label: "Visit Kiddoz" },
+      cover: kiddozDeals,
+      gallery: [kiddozDeals, kiddozCategory, kiddozAccount],
+      // DRAFT: from the owner's commits in ~/Sachith/Kiddoz (storefront back end and admin panel,
+      // May and June 2024). Owner to review.
+      storyline: {
+        context: "Freelance",
+        facts: [
+          { label: "Role", value: "Back end developer, some admin panel" },
+          { label: "Kind", value: "Freelance" },
+          { label: "Team", value: "With another developer" },
+          { label: "Store", value: "Baby and kids products" },
+          { label: "When", value: "2024" },
+          { label: "Status", value: "Live at kiddoz.lk" },
+        ],
+        description: [
+          "Kiddoz is an online store in Sri Lanka for baby and kids products, from feeding and bath time to grooming. I built most of the new storefront's back end in *NestJS* with *Prisma* and *PostgreSQL*: products with bulk upload and images, categories, brands and vendors, the cart and its costs, checkout with guest checkout and OTP sign in, orders and invoices, discounts and weekly deals, reviews and wishlists, product search through *Wizzy* and emails through *SendGrid*. On the *Next.js* admin panel I built the bulk upload, banners, weekly deals, and customer, vendor and admin management.",
+        ],
+        shots: [kiddozDeals, kiddozCategory, kiddozAccount],
         layout: "sideways",
       },
     },

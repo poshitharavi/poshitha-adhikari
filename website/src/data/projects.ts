@@ -319,8 +319,10 @@ export const projectIndex = {
       category: "E-commerce",
       from: 2022,
       to: 2024,
-      summary: "An online store: storefront back end and the admin panel.",
-      stack: ["NestJS", "React"],
+      hideOrg: true,
+      stack: ["NestJS", "Prisma", "PostgreSQL", "Next.js", "MUI"],
+      href: "/projects/kiddoz",
+      live: { href: "https://kiddoz.lk", label: "Live site" },
     },
     {
       id: "yardon",
