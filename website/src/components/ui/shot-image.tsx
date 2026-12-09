@@ -3,7 +3,7 @@ import type { Shot } from "@/data/work";
 
 /**
  * One project picture: a framed screen (rounded, hairline border; phones get a thicker bezel), or
- * a bare cut out scene that floats on black. `notes` are pinned on top as labels with a accent
+ * a bare cut out scene that floats on black. `notes` are pinned on top as labels with a white
  * line; they repeat what the alt text says, so screen readers skip them.
  */
 export function ShotImage({
@@ -38,7 +38,7 @@ export function ShotImage({
           className="label absolute flex -translate-y-1/2 items-center gap-2 whitespace-nowrap text-paper max-lg:text-[10px] lg:gap-3"
           style={{ left: `${note.x * 100}%`, top: `${note.y * 100}%` }}
         >
-          <span className="h-px w-3 bg-accent lg:w-10" />
+          <span className="h-px w-3 bg-white lg:w-10" />
           {note.text}
         </span>
       ))}

@@ -101,37 +101,44 @@ export function ProjectDetail({
             );
           })}
 
-          <TransitionLink
-            data-cursor="view"
-            href={`/projects/${next.slug}`}
-            aria-labelledby="next-project"
-            className="gallery-panel gallery-next group justify-between rounded-xl bg-paper p-8 text-ink transition-colors duration-300 ease-out-expo hover:bg-paper/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
-          >
-            <p className="eyebrow text-ink">Next project</p>
-            <div className="flex flex-col gap-4">
-              <p id="next-project" className="display-3 text-ink lg:display-2">
-                <span className="sr-only">Next project: {next.name}</span>
-                <RollText text={next.title} />
-              </p>
-              <p className="eyebrow text-ink">
-                {next.category} · {next.status}
-              </p>
-            </div>
-            <svg
-              aria-hidden
-              viewBox="0 0 32 32"
-              className="size-10 self-end transition-transform duration-500 ease-out-expo group-hover:translate-x-2 motion-reduce:transition-none"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 16h22M19 8l8 8-8 8" />
-            </svg>
-          </TransitionLink>
+          <GalleryNext next={next} />
         </div>
       </div>
     </section>
+  );
+}
+
+/** The last panel of a sideways row: a cream card for the next project. */
+export function GalleryNext({ next }: { next: Project }) {
+  return (
+    <TransitionLink
+      data-cursor="view"
+      href={`/projects/${next.slug}`}
+      aria-labelledby="next-project"
+      className="gallery-panel gallery-next group justify-between rounded-xl bg-paper p-8 text-ink transition-colors duration-300 ease-out-expo hover:bg-paper/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
+    >
+      <p className="eyebrow text-ink">Next project</p>
+      <div className="flex flex-col gap-4">
+        <p id="next-project" className="display-3 text-ink lg:display-2">
+          <span className="sr-only">Next project: {next.name}</span>
+          <RollText text={next.title} />
+        </p>
+        <p className="eyebrow text-ink">
+          {next.category} · {next.status}
+        </p>
+      </div>
+      <svg
+        aria-hidden
+        viewBox="0 0 32 32"
+        className="size-10 self-end transition-transform duration-500 ease-out-expo group-hover:translate-x-2 motion-reduce:transition-none"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M5 16h22M19 8l8 8-8 8" />
+      </svg>
+    </TransitionLink>
   );
 }

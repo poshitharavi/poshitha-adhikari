@@ -584,6 +584,14 @@ body {
       width: min(34rem, 38vw);
       flex: none;
     }
+    .story-gallery-intro {
+      width: min(68rem, 80vw);
+    }
+    /* Room at the top for the back pill, so the intro never runs under it. */
+    .story-gallery-row {
+      padding-top: 5.5rem;
+      padding-bottom: 1.5rem;
+    }
     .gallery-shot {
       flex: none;
     }
@@ -741,7 +749,7 @@ body {
   line-height: 1.4;
   letter-spacing: -0.01em;
 }
-/* The pictures' flow: a dashed line down the left (centre from 1024px) with a dot level with each
+/* The pictures' flow: a dashed line down the left (centre from 1024px) with a white dot level with each
    caption; from 1024px the pictures alternate either side, the left ones aligned to the line. */
 .story-flow::before {
   content: "";
@@ -759,7 +767,7 @@ body {
   width: 0.6875rem;
   height: 0.6875rem;
   border-radius: 9999px;
-  background: var(--color-accent);
+  background: #fff;
   box-shadow: 0 0 0 4px var(--color-ink);
 }
 @media (min-width: 64rem) {

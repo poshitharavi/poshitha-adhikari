@@ -34,6 +34,9 @@ export type Story = {
   /** Paragraphs: what the application is, the technologies, what the work gave. */
   readonly description: readonly string[];
   readonly shots: readonly Shot[];
+  /** How the pictures are shown: down a dashed line (default), or in a row that slides sideways
+   *  as the page scrolls down. */
+  readonly layout?: "flow" | "sideways";
 };
 
 export type Project = {
@@ -263,6 +266,52 @@ const gbStack: Shot = {
     { x: 0.95, y: 0.61, text: "MySQL" },
   ],
 };
+
+const yogoShot = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/yogo-corporate/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+});
+
+// UI designs the owner made with an AI tool to show the portal's screens (2026-12-09).
+const yogoDashboard = yogoShot(
+  "dashboard",
+  1428,
+  1100,
+  "Portal design on a laptop: the company dashboard with rides this month, active employees, amount due, upcoming bookings, rides per week and recent trips.",
+  "Dashboard",
+);
+const yogoBooking = yogoShot(
+  "booking",
+  1428,
+  1100,
+  "Portal design on a laptop: booking a taxi for an employee, with pickup and drop off, date and time, vehicle type and the route on a map of Colombo.",
+  "Book a taxi",
+);
+const yogoProfile = yogoShot(
+  "profile",
+  1056,
+  876,
+  "Portal design on a laptop: the company profile with registration, address, billing contact and cost centres, and the employees allowed to book rides.",
+  "Company profile",
+);
+const yogoBilling = yogoShot(
+  "billing",
+  1008,
+  876,
+  "Portal design on a laptop: billing and payments with the outstanding balance, a Pay now button, monthly invoices and payment history.",
+  "Billing and payments",
+);
+const yogoTrips = yogoShot(
+  "trips",
+  1052,
+  876,
+  "Portal design on a laptop: trip history filtered by date, employee and cost centre, with fares, distances and drivers.",
+  "Trip history",
+);
 
 export const work = {
   script: "Selected",
@@ -565,6 +614,38 @@ export const work = {
           "The GB Garments system runs the warehouse and the management side of GB Garments, a Belgian company that makes safety wear, such as the high visibility clothing police and construction workers wear, at its factory in an investment zone in Avissawella. The office works in a *Java Spring Boot* web application with *JSP* screens. On the warehouse floor, staff scan goods and update their details on *Android* handhelds with built in scanners, through an app in Android Java and its own Spring Boot back end. I spent six months on site in a team of three, a fellow developer and me under a project lead, building the new features the client asked for, changing existing ones and fixing bugs, and visiting the factory. It gave me *Spring Boot and Android in practice* and *working on site with a client*.",
         ],
         shots: [gbWarehouse, gbScanning, gbOffice, gbTeam, gbStack],
+      },
+    },
+    {
+      slug: "yogo-corporate",
+      name: "YOGO corporate portal",
+      title: "YOGO corporate portal",
+      category: "Mobility",
+      year: "2019",
+      status: "Delivered",
+      summary:
+        "The web portal where businesses book YOGO taxis for their staff whenever they need them, keep their company profile, and see and pay their bills.",
+      story: "Built at Link Lanka in the YOGO product team, with React and Bootstrap screens on a Spring Boot back end.",
+      role: "Software engineer",
+      stack: ["React", "Spring Boot", "Bootstrap", "MySQL"],
+      cover: yogoDashboard,
+      gallery: [yogoDashboard, yogoBooking, yogoProfile, yogoBilling, yogoTrips],
+      // DRAFT: from the owner's own account (2026-11-25 and 2026-12-09). What it gave: owner to add.
+      storyline: {
+        context: "Link Lanka",
+        facts: [
+          { label: "Role", value: "Software engineer" },
+          { label: "Company", value: "Link Lanka" },
+          { label: "Product", value: "YOGO taxis, Sri Lanka" },
+          { label: "Team", value: "YOGO product team" },
+          { label: "When", value: "2019 to 2021" },
+          { label: "Users", value: "Corporate clients" },
+        ],
+        description: [
+          "The YOGO corporate portal is the web application where businesses book YOGO taxis for their staff, whenever they need one. Each company keeps its profile on the portal, and its billing and bill payments run through the portal too, so a business can book a ride, follow its trips and settle its bills in one place. I built it at Link Lanka in the YOGO product team, with *React* and *Bootstrap* screens on a *Spring Boot* back end and a *MySQL* database.",
+        ],
+        shots: [yogoDashboard, yogoBooking, yogoProfile, yogoBilling, yogoTrips],
+        layout: "sideways",
       },
     },
   ] satisfies readonly Project[],

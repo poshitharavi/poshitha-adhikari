@@ -174,6 +174,7 @@ export const projectIndex = {
       summary: "A portal where businesses book trips for their staff.",
       stack: ["React", "Spring Boot", "Bootstrap", "MySQL"],
       team: "Product team",
+      href: "/projects/yogo-corporate",
     },
     {
       id: "yogo-huawei",
@@ -198,7 +199,6 @@ export const projectIndex = {
       from: 2018,
       to: 2018,
       stack: ["Java", "Spring Boot", "JSP", "Android", "MySQL"],
-      team: "Team of three",
       internship: true,
       hideOrg: true,
       href: "/projects/gb-garments",
