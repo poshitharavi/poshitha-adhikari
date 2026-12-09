@@ -197,8 +197,11 @@ export const projectIndex = {
       category: "Logistics",
       from: 2018,
       to: 2018,
-      summary: "A Spring Boot back end and an Android app for the warehouse's handheld scanners (internship).",
-      stack: ["Java", "Spring Boot", "Android", "MySQL"],
+      stack: ["Java", "Spring Boot", "JSP", "Android", "MySQL"],
+      team: "Team of three",
+      internship: true,
+      hideOrg: true,
+      href: "/projects/gb-garments",
     },
     {
       id: "seylan-mail",

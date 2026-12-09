@@ -38,7 +38,7 @@ import {
 
 /**
  * Every technology the site names, with its logo from Simple Icons (CC0). Brands Simple Icons
- * may not carry (Amazon, Java) get a lettered tile instead (`mark`). Add a name here before
+ * may not carry (Amazon, Java, JSP) get a lettered tile instead (`mark`). Add a name here before
  * using it in `data/`; the type keeps the two in step.
  */
 const marks = {
@@ -56,6 +56,7 @@ const marks = {
   NestJS: siNestjs,
   Java: "Java",
   "Spring Boot": siSpringboot,
+  JSP: "JSP",
   Laravel: siLaravel,
   PostgreSQL: siPostgresql,
   MySQL: siMysql,

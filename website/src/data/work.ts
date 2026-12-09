@@ -208,6 +208,62 @@ const seylanStack: Shot = {
   ],
 };
 
+const gbShot = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/gb-garments/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+});
+
+const gbWarehouse = gbShot(
+  "warehouse",
+  1032,
+  952,
+  "Illustration: warehouse racks of folded high visibility jackets in yellow and orange, with cartons on a pallet and a stock card ticked.",
+  "Safety wear in the warehouse",
+);
+
+const gbScanning = gbShot(
+  "scanning",
+  1180,
+  960,
+  "Illustration: a warehouse worker in a high visibility vest scans a carton of jackets with a rugged Android handheld, and the item shows as updated.",
+  "Scanning on the warehouse floor",
+);
+
+const gbOffice = gbShot(
+  "office",
+  1132,
+  824,
+  "Illustration: an office worker at a desk works in a web dashboard of warehouse stock, with a folded high visibility jacket and a clipboard beside her.",
+  "The office web application",
+);
+
+const gbTeam = gbShot(
+  "team",
+  1636,
+  946,
+  "Illustration: a project lead and two developers around a laptop in a factory office, with the sewing floor behind the window.",
+  "A team of three, on site",
+);
+
+const gbStack: Shot = {
+  ...gbShot(
+    "stack",
+    1752,
+    826,
+    "Illustration: a laptop with code and a rugged Android handheld scanner beside three stacked layers: JSP screens, Spring Boot and Java, and a MySQL database.",
+    "Under the hood",
+  ),
+  notes: [
+    { x: 0.95, y: 0.11, text: "JSP" },
+    { x: 0.95, y: 0.37, text: "Spring Boot · Java" },
+    { x: 0.95, y: 0.61, text: "MySQL" },
+  ],
+};
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -477,6 +533,38 @@ export const work = {
           "The mail and transport management system is an internal web application for Seylan Bank. The bank's mail department tracks every piece of physical mail it exchanges with the other departments and the branches, and the same department runs its vehicle section on it, managing the vehicles employees use for their work during office hours. I was the only developer: I gathered the requirements, broke them into tasks, built it on *CodeIgniter* with *PHP*, *Bootstrap* screens and a *MySQL* database, and presented the first version at a Seylan Bank staff meeting. It gave me *requirements gathering* and *owning a project alone*.",
         ],
         shots: [seylanLogging, seylanRoutes, seylanHandover, seylanVehicles, seylanStack],
+      },
+    },
+    {
+      slug: "gb-garments",
+      name: "GB Garments warehouse and management system",
+      title: "GB Garments",
+      category: "Logistics",
+      year: "2018",
+      status: "Delivered",
+      summary:
+        "The warehouse and management system of GB Garments, a Belgian maker of safety wear: a Spring Boot web application for the office and Android handhelds with built-in scanners for the warehouse.",
+      story:
+        "Six months on site in a team of three: new features the client asked for, changes to existing ones and bug fixes, with visits to the factory in Avissawella.",
+      role: "Developer, web, back end and Android",
+      stack: ["Java", "Spring Boot", "JSP", "Android", "MySQL"],
+      cover: gbScanning,
+      gallery: [gbWarehouse, gbScanning, gbOffice, gbTeam, gbStack],
+      // DRAFT: from the owner's own account (2026-11-25 and 2026-12-09).
+      storyline: {
+        context: "Internship",
+        facts: [
+          { label: "Role", value: "Developer, web, back end and Android" },
+          { label: "Client", value: "GB Garments" },
+          { label: "Team", value: "Project lead and two developers" },
+          { label: "Where", value: "On site, with factory visits" },
+          { label: "When", value: "2018, six months" },
+          { label: "Work", value: "Features, changes and bug fixes" },
+        ],
+        description: [
+          "The GB Garments system runs the warehouse and the management side of GB Garments, a Belgian company that makes safety wear, such as the high visibility clothing police and construction workers wear, at its factory in an investment zone in Avissawella. The office works in a *Java Spring Boot* web application with *JSP* screens. On the warehouse floor, staff scan goods and update their details on *Android* handhelds with built in scanners, through an app in Android Java and its own Spring Boot back end. I spent six months on site in a team of three, a fellow developer and me under a project lead, building the new features the client asked for, changing existing ones and fixing bugs, and visiting the factory. It gave me *Spring Boot and Android in practice* and *working on site with a client*.",
+        ],
+        shots: [gbWarehouse, gbScanning, gbOffice, gbTeam, gbStack],
       },
     },
   ] satisfies readonly Project[],
