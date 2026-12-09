@@ -1,6 +1,5 @@
 import type { Project, Story } from "@/data/work";
 import { InView } from "./in-view";
-import { GalleryNext } from "./project-detail";
 import { TransitionLink } from "./page-transition";
 import { RollText } from "./ui/roll-text";
 import { ShotImage } from "./ui/shot-image";
@@ -51,36 +50,7 @@ export function ProjectStory({
         )}
       </div>
 
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
-        <TransitionLink
-          data-cursor="view"
-          href={`/projects/${next.slug}`}
-          aria-labelledby="next-project"
-          className="group mt-24 flex items-center justify-between gap-8 border-t border-dashed border-paper/20 pt-10 text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper lg:mt-32"
-        >
-          <div className="flex flex-col gap-2">
-            <p className="eyebrow text-paper/60">Next project</p>
-            <p id="next-project" className="display-3 text-paper lg:display-2">
-              <span className="sr-only">Next project: {next.name}</span>
-              <RollText text={next.title} />
-            </p>
-          </div>
-          <span className="flex size-16 shrink-0 items-center justify-center rounded-full border border-paper/40 transition-colors duration-300 ease-out-expo group-hover:border-paper group-hover:bg-paper group-hover:text-ink lg:size-20">
-            <svg
-              aria-hidden
-              viewBox="0 0 32 32"
-              className="size-7 transition-transform duration-500 ease-out-expo group-hover:translate-x-1 motion-reduce:transition-none"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 16h22M19 8l8 8-8 8" />
-            </svg>
-          </span>
-        </TransitionLink>
-      </div>
+      <StoryNext next={next} />
     </article>
   );
 }
@@ -142,44 +112,88 @@ function StoryIntro({ project, story, compact = false }: { project: Project; sto
   );
 }
 
-/** Panel widths in the sideways row: the intro and the next project card (globals.css). */
-const INTRO = "min(68rem, 80vw)";
-const PANEL = "min(34rem, 38vw)";
+/** The intro panel's width in the sideways row with the space after it: the first screen
+ *  (globals.css, `.story-gallery-intro`). */
+const INTRO = "100vw - 2rem";
 /** Picture height in the row, the gap between items and the row's side padding (globals.css, project gallery). */
 const SHOT_SVH = 68;
 const GAP = 2;
 const PAD = 3;
+/** A wide picture is at most the screen's width less this, in rem. */
+const MAX_SHOT_INSET = 8;
 
 /**
  * `layout: "sideways"`, after the gallery project pages (ProjectDetail): the whole page is one row
  * that pins and slides sideways as you scroll down, on landscape screens from 1024px: first the
- * intro as on the other story pages (name, description, summary), then the pictures, numbered,
- * then the next project. Elsewhere it is one column. The row's width is worked out from the
+ * intro as on the other story pages (name, description, summary), filling the first screen on its
+ * own, then the pictures, numbered, sliding in after it.
+ * Then the next project below, as on the other story pages. Elsewhere it is one column. The row's width is worked out from the
  * pictures' sizes so the section is exactly as tall as the row is wide.
  */
 function StoryGallery({ project, story, next }: { project: Project; story: Story; next: Project }) {
-  const ratios = story.shots.reduce((sum, s) => sum + s.width / s.height, 0);
-  const items = story.shots.length + 2;
-  const rowWidth = `calc(${INTRO} + ${PANEL} + ${(ratios * SHOT_SVH).toFixed(2)}svh + ${(items - 1) * GAP + 2 * PAD}rem)`;
+  // Each picture is 68svh tall, but never wider than the screen less some room (wide scenes).
+  const widths = story.shots.map((shot) => `min(${((shot.width / shot.height) * SHOT_SVH).toFixed(2)}svh, 100vw - ${MAX_SHOT_INSET}rem)`);
+  const items = story.shots.length + 1;
+  const rowWidth = `calc(${INTRO} + ${widths.join(" + ")} + ${(items - 1) * GAP + 2 * PAD}rem)`;
   return (
-    <section aria-labelledby="project-title" className="gallery" style={{ "--row-w": rowWidth } as React.CSSProperties}>
-      <div className="gallery-pin">
-        <div className="gallery-row story-gallery-row">
-          <div className="gallery-panel story-gallery-intro">
-            <StoryIntro project={project} story={story} compact />
+    <article aria-labelledby="project-title" className="pb-24">
+      <section className="gallery" style={{ "--row-w": rowWidth } as React.CSSProperties}>
+        <div className="gallery-pin">
+          <div className="gallery-row story-gallery-row">
+            <div className="gallery-panel story-gallery-intro">
+              <div>
+                <StoryIntro project={project} story={story} compact />
+              </div>
+            </div>
+            {story.shots.map((shot, i) => (
+              <figure key={shot.src} className="gallery-shot" style={{ "--shot-w": `calc(${widths[i]})` } as React.CSSProperties}>
+                <ShotImage shot={shot} preload={i === 0} sizes="(min-width: 1024px) 70vw, 100vw" />
+                <figcaption className="eyebrow flex gap-3 pt-3 text-paper/60">
+                  <span className="text-white">{pad(i + 1)}</span>
+                  {shot.caption}
+                </figcaption>
+              </figure>
+            ))}
           </div>
-          {story.shots.map((shot, i) => (
-            <figure key={shot.src} className="gallery-shot">
-              <ShotImage shot={shot} preload={i === 0} sizes="(min-width: 1024px) 70vw, 100vw" />
-              <figcaption className="eyebrow flex gap-3 pt-3 text-paper/60">
-                <span className="text-white">{pad(i + 1)}</span>
-                {shot.caption}
-              </figcaption>
-            </figure>
-          ))}
-          <GalleryNext next={next} />
         </div>
-      </div>
-    </section>
+      </section>
+      <StoryNext next={next} />
+    </article>
+  );
+}
+
+/** The next project, on a dashed rule after the page's content. */
+function StoryNext({ next }: { next: Project }) {
+  return (
+    <div className="mx-auto max-w-7xl px-6 lg:px-12">
+      <TransitionLink
+        data-cursor="view"
+        href={`/projects/${next.slug}`}
+        aria-labelledby="next-project"
+        className="group mt-24 flex items-center justify-between gap-8 border-t border-dashed border-paper/20 pt-10 text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper lg:mt-32"
+      >
+        <div className="flex flex-col gap-2">
+          <p className="eyebrow text-paper/60">Next project</p>
+          <p id="next-project" className="display-3 text-paper lg:display-2">
+            <span className="sr-only">Next project: {next.name}</span>
+            <RollText text={next.title} />
+          </p>
+        </div>
+        <span className="flex size-16 shrink-0 items-center justify-center rounded-full border border-paper/40 transition-colors duration-300 ease-out-expo group-hover:border-paper group-hover:bg-paper group-hover:text-ink lg:size-20">
+          <svg
+            aria-hidden
+            viewBox="0 0 32 32"
+            className="size-7 transition-transform duration-500 ease-out-expo group-hover:translate-x-1 motion-reduce:transition-none"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M5 16h22M19 8l8 8-8 8" />
+          </svg>
+        </span>
+      </TransitionLink>
+    </div>
   );
 }

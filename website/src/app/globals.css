@@ -584,13 +584,28 @@ body {
       width: min(34rem, 38vw);
       flex: none;
     }
+    /* The story intro fills the first screen on its own; the pictures slide in after it. */
     .story-gallery-intro {
-      width: min(68rem, 80vw);
+      width: calc(100vw - 6rem);
+      margin-right: 4rem;
+    }
+    .story-gallery-intro > * {
+      width: 100%;
+      max-width: 74rem;
+      margin-inline: auto;
     }
     /* Room at the top for the back pill, so the intro never runs under it. */
     .story-gallery-row {
       padding-top: 5.5rem;
       padding-bottom: 1.5rem;
+    }
+    /* Story pictures take the width worked out in the component (68svh tall, capped for wide scenes). */
+    .story-gallery-row .gallery-shot {
+      width: var(--shot-w);
+    }
+    .story-gallery-row .gallery-shot img {
+      width: 100%;
+      height: auto;
     }
     .gallery-shot {
       flex: none;

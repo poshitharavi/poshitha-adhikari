@@ -313,6 +313,84 @@ const yogoTrips = yogoShot(
   "Trip history",
 );
 
+const yogoAppShot = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/yogo-apps/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+});
+
+// App designs the owner made with an AI tool to show the apps' screens (2026-12-09).
+const yogoAppRider = yogoAppShot(
+  "rider",
+  640,
+  1092,
+  "App design on a phone: the rider app's map of Colombo with nearby taxis, a Where to search, vehicle types with fares and a Book now button.",
+  "Rider app: booking",
+);
+const yogoAppTrip = yogoAppShot(
+  "trip",
+  616,
+  1092,
+  "App design on a phone: the rider app during a trip, the route on the map and the driver's card with arrival time, call and cancel.",
+  "Rider app: on the way",
+);
+const yogoAppDriver = yogoAppShot(
+  "driver",
+  624,
+  1092,
+  "App design on a phone: the driver app with an online switch, a new trip request with pickup, drop off, distance and fare, accept and decline, and today's earnings.",
+  "Driver app: a new trip",
+);
+const yogoAppKiosk = yogoAppShot(
+  "kiosk",
+  740,
+  1420,
+  "App design on a standing kiosk: choose a destination, pick a vehicle type with its fare and book the taxi.",
+  "Kiosk: book a taxi",
+);
+const yogoAppConfirmed = yogoAppShot(
+  "confirmed",
+  616,
+  904,
+  "App design: the booking confirmed, with the taxi number, a QR code and the estimated arrival.",
+  "Booking confirmed",
+);
+const yogoAppStack = yogoAppShot(
+  "stack",
+  1920,
+  840,
+  "Illustration: the rider, trip and driver screens on three phones beside three stacked layers: Android and Java, Spring Boot and MySQL.",
+  "Under the hood",
+);
+
+const huaweiShot = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/yogo-huawei/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+});
+
+// Illustrations the owner made with an AI tool (2026-12-09).
+const huaweiServices = huaweiShot(
+  "services",
+  2036,
+  908,
+  "Illustration: two phones with the same YOGO app, and the app's services (maps, location, notifications, sign in) moving along an arrow from one phone to the other.",
+  "Moving the app's services over",
+);
+const huaweiRemote = huaweiShot(
+  "remote",
+  2260,
+  904,
+  "Illustration: a developer on a video call with a remote developer, code beside him on the screen, two phones being tested with the YOGO app and a map linking India and Sri Lanka.",
+  "With a remote developer in India",
+);
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -645,6 +723,70 @@ export const work = {
           "The YOGO corporate portal is the web application where businesses book YOGO taxis for their staff, whenever they need one. Each company keeps its profile on the portal, and its billing and bill payments run through the portal too, so a business can book a ride, follow its trips and settle its bills in one place. I built it at Link Lanka in the YOGO product team, with *React* and *Bootstrap* screens on a *Spring Boot* back end and a *MySQL* database.",
         ],
         shots: [yogoDashboard, yogoBooking, yogoProfile, yogoBilling, yogoTrips],
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "yogo-apps",
+      name: "YOGO taxi apps",
+      title: "YOGO taxi apps",
+      category: "Mobility",
+      year: "2019",
+      status: "Delivered",
+      summary:
+        "The Android apps behind YOGO taxis in Sri Lanka: the rider app and the driver app, where I fixed bugs and built new features, and separate apps for the kiosk machines, which I developed.",
+      story: "Built at Link Lanka in the YOGO product team, on a Spring Boot back end with Google Maps.",
+      role: "Software engineer",
+      stack: ["Android", "Java", "Spring Boot", "Google Maps", "MySQL"],
+      cover: yogoAppStack,
+      gallery: [yogoAppRider, yogoAppTrip, yogoAppDriver, yogoAppKiosk, yogoAppConfirmed, yogoAppStack],
+      // DRAFT: from the owner's own account (2026-11-25 and 2026-12-09). What it gave: owner to add.
+      storyline: {
+        context: "Link Lanka",
+        facts: [
+          { label: "Role", value: "Software engineer" },
+          { label: "Company", value: "Link Lanka" },
+          { label: "Apps", value: "Rider, driver and kiosk" },
+          { label: "Team", value: "YOGO product team" },
+          { label: "When", value: "2019 to 2021" },
+          { label: "Work", value: "New features, bug fixes, kiosk apps" },
+        ],
+        description: [
+          "YOGO is a taxi service in Sri Lanka, and its apps are how people book a ride and how drivers take it. On the rider app and the driver app, both *Android* apps written in *Java*, I fixed bugs and built new features. For YOGO's kiosk machines I developed separate Android apps, so a taxi can be booked right at the kiosk. All of them run on a *Spring Boot* back end, with *Google Maps* for places and routes. I did this at Link Lanka in the YOGO product team.",
+        ],
+        shots: [yogoAppRider, yogoAppTrip, yogoAppDriver, yogoAppKiosk, yogoAppConfirmed, yogoAppStack],
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "yogo-huawei",
+      name: "YOGO on Huawei",
+      title: "YOGO on Huawei",
+      category: "Mobility",
+      year: "2020",
+      status: "Delivered",
+      summary:
+        "Porting the YOGO Android apps from Google's services to Huawei's, so they keep working on Huawei phones that ship without Google services.",
+      story: "At Link Lanka, working with a remote developer in India.",
+      role: "Software engineer",
+      stack: ["Android", "Java", "Google Maps", "Huawei HMS"],
+      cover: huaweiServices,
+      gallery: [huaweiServices, huaweiRemote],
+      // DRAFT: from the owner's own account (2026-11-25 and 2026-12-09). What it gave: owner to add.
+      storyline: {
+        context: "Link Lanka",
+        facts: [
+          { label: "Role", value: "Software engineer" },
+          { label: "Company", value: "Link Lanka" },
+          { label: "Apps", value: "YOGO Android apps" },
+          { label: "Team", value: "With a remote developer in India" },
+          { label: "When", value: "2020 to 2021" },
+          { label: "Work", value: "Google services to Huawei services" },
+        ],
+        description: [
+          "New Huawei phones stopped shipping with Google's services in 2019, so Android apps built on them, maps included, could not run properly on those phones. To keep YOGO working for the people using them, I ported the YOGO *Android* apps from *Google's services* to *Huawei Mobile Services*, moving the maps and the other Google services the apps relied on over to Huawei's own. I did it at Link Lanka, working with *a remote developer in India*.",
+        ],
+        shots: [huaweiServices, huaweiRemote],
         layout: "sideways",
       },
     },

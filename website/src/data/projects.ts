@@ -162,6 +162,7 @@ export const projectIndex = {
       summary: "The Android rider app and an Android kiosk for booking taxis in Sri Lanka, on a Spring Boot back end with Google Maps.",
       stack: ["Android", "Java", "Spring Boot", "Google Maps", "MySQL"],
       team: "Product team",
+      href: "/projects/yogo-apps",
     },
     {
       id: "yogo-corporate",
@@ -185,8 +186,9 @@ export const projectIndex = {
       from: 2020,
       to: 2021,
       summary: "Moved the rider app to Huawei Mobile Services and maps, working with a remote developer in India.",
-      stack: ["Android", "Huawei HMS"],
+      stack: ["Android", "Java", "Google Maps", "Huawei HMS"],
       team: "With a remote developer",
+      href: "/projects/yogo-huawei",
     },
 
     // Early years (2018).
