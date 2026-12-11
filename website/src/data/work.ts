@@ -745,43 +745,23 @@ const TOKEN_SHOTS: readonly Shot[] = [
   tokenShot("earnings", 1458, 1101, "Design of the client portal: upcoming coupon payments and withdrawals with their payout IDs.", "Client: earnings and withdrawals"),
 ];
 
+// Designs the owner made with an AI tool in the mockup's look (2026-12-11), before the mockup's
+// own screens.
+const inviteDesign = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/invitations/designs/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+});
 const INVITE_SHOTS: readonly Shot[] = [
-  inviteCover,
-  {
-    src: "/work/invitations/themes.jpg",
-    width: 2400,
-    height: 1500,
-    alt: "The host's home: two draft invitations to pick up and a gallery of themes by occasion.",
-    caption: "Start with a theme",
-  },
-  {
-    src: "/work/invitations/checklist.jpg",
-    width: 2400,
-    height: 1500,
-    alt: "A draft wedding invitation with the four steps before publishing: theme, card, guests, publish.",
-    caption: "Four steps to publish",
-  },
-  {
-    src: "/work/invitations/phone.jpg",
-    width: 780,
-    height: 1688,
-    alt: "The sign in screen on a phone.",
-    caption: "On a phone",
-  },
-  {
-    src: "/work/invitations/editor.jpg",
-    width: 2400,
-    height: 1500,
-    alt: "The card editor: sections on the left, a live preview of the invitation card on the right.",
-    caption: "The card editor, with a live preview",
-  },
-  {
-    src: "/work/invitations/sinhala.jpg",
-    width: 2400,
-    height: 1500,
-    alt: "The sign in screen in Sinhala.",
-    caption: "In Sinhala",
-  },
+  inviteDesign("themes", 818, 1058, "Design: start with a theme, with drafts to pick up and finished themes such as watercolour florals, a gold Poruwa wedding, a monogram, a beach sunset and tropical leaves.", "Start with a theme"),
+  inviteDesign("editor", 820, 668, "Design: the card editor, with the couple's names open on the left and a live preview of the card on the right.", "Edit the card"),
+  inviteDesign("guests", 819, 676, "Design: the guest list with mobile numbers from several countries, where each guest unlocks their own card.", "The guest list"),
+  inviteDesign("publish", 820, 583, "Design: publishing to the invitation's own address with an expiry date, and how the link looks when shared on WhatsApp.", "Publish"),
+  inviteDesign("unlock", 370, 698, "Design on a phone: the guest enters their mobile number to unlock the invitation.", "A guest unlocks it"),
+  inviteDesign("card", 370, 698, "Design on a phone: the invitation addressed to the guest by name, with the venue on a map and an RSVP button.", "Their own card"),
 ];
 
 export const work = {
