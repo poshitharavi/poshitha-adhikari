@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { work } from "@/data/work";
 import { FluidTrail } from "../fluid-trail";
 import { InView } from "../in-view";
@@ -10,12 +11,14 @@ import { DotButton } from "../ui/dot-button";
  * dissolves, widening to full width as it covers (the "cover", globals.css). The page starts
  * with 100svh of overlap so the cover has room (`-mt-[100svh]`, matched by the story's cover room).
  * Each card opens its project page. Moving the mouse stirs a warm smoke trail behind the grid
- * (FluidTrail, after lusion.co/projects). Copy and projects in `data/work.ts`.
+ * (FluidTrail, after lusion.co/projects). `children` (Experience) follow inside the same black
+ * sheet, so the page flows on without a seam and the one trail runs behind both. Copy and
+ * projects in `data/work.ts`.
  *
  * Plain elements with the text style utilities, not the typography components: those carry
  * colours for light surfaces, and this section is dark.
  */
-export function Work({ index }: { index: number }) {
+export function Work({ index, children }: { index: number; children?: ReactNode }) {
   const count = String(work.projects.length).padStart(2, "0");
   return (
     <section
@@ -65,6 +68,7 @@ export function Work({ index }: { index: number }) {
           <DotButton href={work.all.href}>{work.all.label}</DotButton>
         </div>
       </div>
+      {children}
     </section>
   );
 }

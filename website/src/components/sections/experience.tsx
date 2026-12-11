@@ -1,6 +1,5 @@
 import { experience } from "@/data/experience";
 import { projectIndex } from "@/data/projects";
-import { FluidTrail } from "../fluid-trail";
 import { InView } from "../in-view";
 import { ExperienceRecord, type RecordRow } from "../experience-record";
 
@@ -10,8 +9,8 @@ import { ExperienceRecord, type RecordRow } from "../experience-record";
  * the company in Anton, the years, the role, the field and how many of its projects are on the
  * site. Hover: a white marker sweeps across the row (the same marker as About's key phrases) and
  * the workplace's photo follows the pointer, tilting as it moves. A row opens the Projects page
- * on that workplace's projects. Moving the mouse stirs the same liquid trail as Projects
- * (FluidTrail) behind the rows. Data in `data/experience.ts`.
+ * on that workplace's projects. It sits inside the Projects sheet (`<Work>` children), so the
+ * black runs on without a seam and Projects' liquid trail stirs behind the rows too. Data in `data/experience.ts`.
  */
 export function Experience({ index }: { index: number }) {
   const rows: RecordRow[] = experience.workplaces.map((w) => {
@@ -26,10 +25,9 @@ export function Experience({ index }: { index: number }) {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="relative scroll-mt-24 overflow-x-clip bg-ink px-4 pt-16 pb-24 lg:px-12 lg:pt-24 lg:pb-32"
+      className="relative mx-auto max-w-7xl scroll-mt-24 pt-32 lg:pt-48 lg:pb-8"
     >
-      <FluidTrail />
-      <div className="relative mx-auto max-w-7xl">
+      <div className="relative">
         <InView className="grid gap-8 border-b border-dashed border-paper/20 pb-12 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12 lg:pb-16">
           <div data-rise data-blur className="flex flex-col gap-4">
             <p className="eyebrow text-paper/60">

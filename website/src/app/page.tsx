@@ -25,8 +25,10 @@ export default function Home() {
           <Hero />
         </Story>
         {/* The film ends here: Projects rises over About as a layer while About dissolves (the cover). */}
-        <Work index={numberOf("projects")} />
-        <Experience index={numberOf("experience")} />
+        {/* Experience flows on inside the Projects sheet: one black page, one liquid trail. */}
+        <Work index={numberOf("projects")}>
+          <Experience index={numberOf("experience")} />
+        </Work>
         {/* Placeholders until each section is built (docs/sections.md). */}
         {stubs.map((s) => (
           <SectionStub key={s.id} id={s.id} index={numberOf(s.id)} label={s.label} />
