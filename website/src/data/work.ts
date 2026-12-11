@@ -548,6 +548,26 @@ const yardonDetails = yardonDesign("details", 1284, 1335, "Design of an ad's pag
 const yardonPost = yardonDesign("post", 1917, 879, "Design of posting a new ad in four steps, category, details, photos and location, on the category step.", "Post a new ad");
 const yardonMyAds = yardonDesign("myads", 1968, 879, "Design of My ads in My Account: the user's ads with active or expired status, expiry dates, Edit and Delete.", "My ads");
 
+const moShot = (name: string, alt: string, caption: string): Shot => ({
+  src: `/work/mo/${name}.jpg`,
+  width: 783,
+  height: 1392,
+  alt,
+  caption,
+  bare: true,
+});
+
+// The MO Marketplace app's own App Store screenshots (downloaded with the owner's go ahead,
+// 2026-12-11). The app runs on the back end the owner built.
+const moSell = moShot("sell", "App Store screenshot: sell your new and pre-loved items, over the app's home with categories and a Sell now button.", "Sell new and pre-loved items");
+const moUpload = moShot("upload", "App Store screenshot: the Add product form with photos, name, description, brand and price.", "List an item in minutes");
+const moCategories = moShot("categories", "App Store screenshot: browsing the top categories, fashion, toys, healthcare, accessories and furniture.", "Browse categories");
+const moNegotiate = moShot("negotiate", "App Store screenshot: making an offer below the original price with one tap.", "Negotiate the price");
+const moPay = moShot("pay", "App Store screenshot: the order summary with item price, distance and delivery charges, paid online.", "Shop and pay online");
+const moChat = moShot("chat", "App Store screenshot: the inbox, chatting with sellers.", "Chat with the seller");
+const moDelivery = moShot("delivery", "App Store screenshot: MO Delivery tracking an order from placed to handed over and on the way.", "MO Delivery tracking");
+const moCommunity = moShot("community", "App Store screenshot: followers and following in the MO community, sharing listings on social media.", "Follow and share");
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -1143,6 +1163,40 @@ export const work = {
           "Yardon is a marketplace web app for the United Kingdom, where people post classified ads with photos and find them by category and location. I built most of the client site in *Next.js*: posting a new ad in steps with photos uploaded to *Firebase*, My ads, filters and search, profile details and password change, and Google sign in. On the *NestJS* API with *Prisma* I built the location data, categories by country, filters, emails, a scheduled job that expires old ads and a Slack integration, and in the admin panel, built in *React* with *MUI*, the dashboard, categories and advanced search.",
         ],
         shots: [yardonHome, yardonAds, yardonDetails, yardonPost, yardonMyAds, yardonSignIn, yardonSignUp],
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "mo",
+      name: "MO Marketplace",
+      title: "MO Marketplace",
+      category: "Marketplace",
+      year: "2024",
+      status: "Live",
+      summary:
+        "The back end of MO Marketplace, a Sri Lankan app to buy and sell new and pre-loved items, with offers, chat, delivery and payments.",
+      story: "Freelance, with another developer: the back end in NestJS from January to June 2024, behind the app released in April 2024.",
+      role: "Back end developer",
+      stack: ["NestJS", "Prisma", "PostgreSQL", "Firebase", "AWS S3"],
+      link: { href: "https://apps.apple.com/lk/app/mo-marketplace/id6479510350", label: "MO Marketplace on the App Store" },
+      cover: moSell,
+      gallery: [moSell, moUpload, moCategories, moNegotiate, moPay, moChat, moDelivery, moCommunity],
+      // DRAFT: from the owner's commits in ~/Sachith/MO/mo-be (January to June 2024) and the app's
+      // App Store listing. Owner to review.
+      storyline: {
+        context: "Freelance",
+        facts: [
+          { label: "Role", value: "Back end developer" },
+          { label: "Kind", value: "Freelance" },
+          { label: "Team", value: "With another developer" },
+          { label: "Market", value: "Sri Lanka" },
+          { label: "When", value: "2024" },
+          { label: "Status", value: "Live on iOS and Android" },
+        ],
+        description: [
+          "MO Marketplace is a Sri Lankan app where people buy and sell new and pre-loved items: they list an item, negotiate the price with an offer, chat with the seller, follow friends, and pay online with MO Delivery or meet up. I built a large part of its back end in *NestJS* with *Prisma* and *PostgreSQL*: sign up with email and mobile verification, products with images on *AWS S3*, categories and filters, offers, favourites, followers, reviews and reports, the cart, orders and delivery addresses, delivery partners with zones and rates, payments, refunds, finance and sales reports, subscription packages, in-app chat, and push notifications through *Firebase*.",
+        ],
+        shots: [moSell, moUpload, moCategories, moNegotiate, moPay, moChat, moDelivery, moCommunity],
         layout: "sideways",
       },
     },
