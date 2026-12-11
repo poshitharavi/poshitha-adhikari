@@ -685,6 +685,26 @@ const DONATION_SHOTS: readonly Shot[] = [
   donationShot("history", 1593, 1056, "Design of My donations: past donations with amount, method, status and certificate, and the donor's profile and total.", "My donations"),
 ];
 
+// Screen designs the owner made with an AI tool, Canton Coin and Canton tokens only (2026-12-11).
+// Cut from one image, so shown at a modest size to stay sharp.
+const cantonShot = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/canton-wallet/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+  displaySvh: 56,
+});
+const CANTON_SHOTS: readonly Shot[] = [
+  cantonShot("keys", 1437, 1251, "Design: generating a key pair in the browser, the first of three steps, then create topology and allocate party.", "Keys in the browser"),
+  cantonShot("party", 1404, 1251, "Design: the party allocated on the Canton Network, with its party ID and validator node.", "Party allocated"),
+  cantonShot("portfolio", 1470, 1251, "Design: the portfolio with the total and spendable balance in Canton Coin and the holdings of Canton tokens.", "Portfolio"),
+  cantonShot("send", 1305, 1206, "Design: sending Canton Coin to a party that has pre-approved transfers.", "Send with pre-approval"),
+  cantonShot("requests", 1554, 1200, "Design: incoming pending transfer requests with Accept and Reject.", "Pending requests"),
+  cantonShot("history", 1470, 1200, "Design: the transaction history from the ledger, with type, counterparty, amount, status and update ID.", "History"),
+];
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -1396,6 +1416,39 @@ export const work = {
           "The crypto donation platform lets people give to a public media organisation in a few steps: choose an amount, then pay in *USDC* from a wallet or by a bank transfer with ACH instructions, and finish with a thank you and a donation certificate. I built almost all of its web app at ZeroBeta, in *Next.js* and *TypeScript*: sign up and sign in with email verification and password reset, the step by step donation flow, approving and sending the USDC payment on chain with *wagmi* and *Ethers* through a managed wallet, cancelling a pending transfer, the donation history and the profile, tested with *Jest* and deployed on AWS Amplify.",
         ],
         shots: DONATION_SHOTS,
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "canton-wallet",
+      name: "Canton Network wallet",
+      title: "Canton Network wallet",
+      category: "Blockchain",
+      year: "2026",
+      status: "Delivered",
+      summary:
+        "Research at ZeroBeta into a self custodial wallet on the Canton Network: keys in the browser, the party set up on the network, balances, transfers, pending requests and history.",
+      story: "A web app and its wallet service, built alone at ZeroBeta in January and February 2026.",
+      role: "Full stack developer",
+      stack: ["Next.js", "TypeScript", "Node.js", "Express"],
+      cover: CANTON_SHOTS[2],
+      gallery: CANTON_SHOTS,
+      // DRAFT: from the owner's commits in ~/ZeroBeta/Canton (webapp: all 30 commits; canton-service:
+      // all 16; January 17 to February 11, 2026). Tagged research (owner, 2026-12-11).
+      storyline: {
+        context: "Research",
+        facts: [
+          { label: "Role", value: "Full stack developer" },
+          { label: "Company", value: "ZeroBeta" },
+          { label: "Kind", value: "Research" },
+          { label: "Network", value: "Canton Network" },
+          { label: "When", value: "2026" },
+          { label: "Parts", value: "Web app and wallet service" },
+        ],
+        description: [
+          "This was research at ZeroBeta into a self custodial wallet on the Canton Network, the privacy enabled blockchain built for financial institutions, where users hold their own keys. I built the web app in *Next.js* and the wallet service in *Node.js* with *Express*, talking to a Canton validator node: generating the user's key pair in the browser, creating the party's *topology* and allocating it on the network, showing the balance, holdings and spendable amount, sending tokens through *pre-approved transfers*, answering *pending requests* and receiving, and reading the transaction history from the ledger's updates.",
+        ],
+        shots: CANTON_SHOTS,
         layout: "sideways",
       },
     },
