@@ -292,7 +292,7 @@ export const projectIndex = {
       category: "Weddings",
       from: 2026,
       to: null,
-      summary: "Online invitation cards for weddings and events, in design.",
+      hideOrg: true,
       stack: ["Next.js", "NestJS", "MongoDB", "Redis"],
       team: "Solo",
       href: "/projects/invitation-portal",

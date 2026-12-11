@@ -745,6 +745,45 @@ const TOKEN_SHOTS: readonly Shot[] = [
   tokenShot("earnings", 1458, 1101, "Design of the client portal: upcoming coupon payments and withdrawals with their payout IDs.", "Client: earnings and withdrawals"),
 ];
 
+const INVITE_SHOTS: readonly Shot[] = [
+  inviteCover,
+  {
+    src: "/work/invitations/themes.jpg",
+    width: 2400,
+    height: 1500,
+    alt: "The host's home: two draft invitations to pick up and a gallery of themes by occasion.",
+    caption: "Start with a theme",
+  },
+  {
+    src: "/work/invitations/checklist.jpg",
+    width: 2400,
+    height: 1500,
+    alt: "A draft wedding invitation with the four steps before publishing: theme, card, guests, publish.",
+    caption: "Four steps to publish",
+  },
+  {
+    src: "/work/invitations/phone.jpg",
+    width: 780,
+    height: 1688,
+    alt: "The sign in screen on a phone.",
+    caption: "On a phone",
+  },
+  {
+    src: "/work/invitations/editor.jpg",
+    width: 2400,
+    height: 1500,
+    alt: "The card editor: sections on the left, a live preview of the invitation card on the right.",
+    caption: "The card editor, with a live preview",
+  },
+  {
+    src: "/work/invitations/sinhala.jpg",
+    width: 2400,
+    height: 1500,
+    alt: "The sign in screen in Sinhala.",
+    caption: "In Sinhala",
+  },
+];
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -888,44 +927,25 @@ export const work = {
       role: "Architecture and product design",
       stack: ["Next.js", "NestJS", "MongoDB", "Redis"],
       cover: inviteCover,
-      gallery: [
-        inviteCover,
-        {
-          src: "/work/invitations/themes.jpg",
-          width: 2400,
-          height: 1500,
-          alt: "The host's home: two draft invitations to pick up and a gallery of themes by occasion.",
-          caption: "Start with a theme",
-        },
-        {
-          src: "/work/invitations/checklist.jpg",
-          width: 2400,
-          height: 1500,
-          alt: "A draft wedding invitation with the four steps before publishing: theme, card, guests, publish.",
-          caption: "Four steps to publish",
-        },
-        {
-          src: "/work/invitations/phone.jpg",
-          width: 780,
-          height: 1688,
-          alt: "The sign in screen on a phone.",
-          caption: "On a phone",
-        },
-        {
-          src: "/work/invitations/editor.jpg",
-          width: 2400,
-          height: 1500,
-          alt: "The card editor: sections on the left, a live preview of the invitation card on the right.",
-          caption: "The card editor, with a live preview",
-        },
-        {
-          src: "/work/invitations/sinhala.jpg",
-          width: 2400,
-          height: 1500,
-          alt: "The sign in screen in Sinhala.",
-          caption: "In Sinhala",
-        },
-      ],
+      gallery: INVITE_SHOTS,
+      // DRAFT: from the owner's design in ~/Poshitha/Invitation Card Portal (architecture and design
+      // document v3.0 and the interactive mockup, August 2026). Pictures: screens of that mockup.
+      storyline: {
+        context: "Side project",
+        facts: [
+          { label: "Role", value: "Architecture and product design" },
+          { label: "Kind", value: "Own product" },
+          { label: "Team", value: "Solo" },
+          { label: "Languages", value: "English, Sinhala, Tamil" },
+          { label: "When", value: "2026" },
+          { label: "Status", value: "In design" },
+        ],
+        description: [
+          "The Event Invitation Portal lets anyone make a personal digital invitation for their event, starting with weddings. The host signs in with Google, in English, Sinhala or Tamil, picks a theme, fills in the card, uploads the guest list with mobile numbers and publishes it. Each guest unlocks a card addressed to them by entering their own mobile number, from any country, and one card shared in a group chat can personalise for up to seven numbers. I designed it alone: the architecture, with *Next.js* as the only public tier in front of a *NestJS* API and worker, *MongoDB* and *Redis*, sized for *5,000 guests* opening it within an hour and written up with its design decisions, and an *interactive mockup* of every screen to test the flows before any code.",
+        ],
+        shots: INVITE_SHOTS,
+        layout: "sideways",
+      },
     },
   ] satisfies readonly Project[],
 
