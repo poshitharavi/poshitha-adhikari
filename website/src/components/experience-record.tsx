@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { years, type Workplace } from "@/data/experience";
+import { BodyPortal } from "./body-portal";
 import { TransitionLink } from "./page-transition";
 
 export type RecordRow = Workplace & { readonly count: number; readonly href: string };
@@ -23,10 +24,14 @@ export function ExperienceRecord({ rows }: { rows: readonly RecordRow[] }) {
   const raf = useRef(0);
 
   useEffect(() => {
-    const el = frame.current;
-    if (!el) return;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const tick = () => {
+      // Looked up each frame: the frame is portalled to <body>, so it mounts after this effect.
+      const el = frame.current;
+      if (!el) {
+        raf.current = 0;
+        return;
+      }
       const p = pos.current;
       const t = target.current;
       const k = still ? 1 : 0.16;
@@ -124,23 +129,25 @@ export function ExperienceRecord({ rows }: { rows: readonly RecordRow[] }) {
         ))}
       </ul>
 
-      {/* With a mouse: the hovered workplace's photo, following the pointer. */}
-      <div
-        ref={frame}
-        aria-hidden
-        className="pointer-events-none fixed top-0 left-0 z-30 hidden [@media(hover:hover)_and_(pointer:fine)]:block"
-      >
+      {/* With a mouse: the hovered workplace's photo, following the pointer (on <body>, see BodyPortal). */}
+      <BodyPortal>
         <div
-          data-show={active !== null ? "" : undefined}
-          className="xp-frame relative h-72 w-56 overflow-hidden rounded-lg bg-ink-raised shadow-2xl lg:h-80 lg:w-64"
+          ref={frame}
+          aria-hidden
+          className="pointer-events-none fixed top-0 left-0 z-30 hidden [@media(hover:hover)_and_(pointer:fine)]:block"
         >
-          {rows.map((w, i) => (
-            <div key={w.id} data-on={active === i ? "" : undefined} className="xp-photo absolute inset-0">
-              <Image src={w.image.src} alt="" fill sizes="256px" loading="eager" className="object-cover" />
-            </div>
-          ))}
+          <div
+            data-show={active !== null ? "" : undefined}
+            className="xp-frame relative h-72 w-56 overflow-hidden rounded-lg bg-ink-raised shadow-2xl lg:h-80 lg:w-64"
+          >
+            {rows.map((w, i) => (
+              <div key={w.id} data-on={active === i ? "" : undefined} className="xp-photo absolute inset-0">
+                <Image src={w.image.src} alt="" fill sizes="256px" loading="eager" className="object-cover" />
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      </BodyPortal>
     </div>
   );
 }
