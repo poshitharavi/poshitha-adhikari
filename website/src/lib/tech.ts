@@ -25,6 +25,7 @@ import {
   siOpenzeppelin,
   siPhp,
   siTurborepo,
+  siZod,
   siDocker,
   siDrizzle,
   siGit,
@@ -108,6 +109,7 @@ const marks = {
   Fastify: siFastify,
   Firebase: siFirebase,
   Turborepo: siTurborepo,
+  Zod: siZod,
   Nx: siNx,
 } satisfies Record<string, SimpleIcon | string>;
 

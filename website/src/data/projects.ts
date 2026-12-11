@@ -58,18 +58,18 @@ export const projectIndex = {
   entries: [
     // ZeroBeta (2024 to now): fintech and blockchain.
     {
-      id: "blueshift",
-      name: "Blueshift trading platform",
+      id: "assets-tokenization",
+      name: "Assets tokenization platform",
       org: "ZeroBeta",
       kind: "Company",
-      category: "Fintech",
-      from: 2024,
+      category: "Tokenization",
+      from: 2026,
       to: null,
-      summary:
-        "A trading platform with admin and client portals in a Next.js monorepo, signing people in through a pluggable framework for Keycloak, Auth0, Microsoft Entra and Amazon Cognito.",
-      stack: ["Next.js", "TypeScript", "Keycloak", "Java", "Spring Boot", "AWS"],
+      hideOrg: true,
+      stack: ["Next.js", "TypeScript", "Turborepo", "MUI", "Spring Boot"],
       team: "Engineering team",
       sprints: true,
+      href: "/projects/assets-tokenization",
     },
     {
       id: "innovo-markets",

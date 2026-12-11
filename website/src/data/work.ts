@@ -725,6 +725,26 @@ const INNOVO_SHOTS: readonly Shot[] = [
   innovoShot("fund", 1464, 1254, "Design: funding an opportunity from the USDC balance or by bank transfer through an on-ramp, with a pending transfer.", "Fund in USDC"),
 ];
 
+// Screen designs the owner made with an AI tool, with made up bonds and people (2026-12-11).
+// Cut from one image, so shown at a modest size to stay sharp.
+const tokenShot = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/assets-tokenization/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+  displaySvh: 56,
+});
+const TOKEN_SHOTS: readonly Shot[] = [
+  tokenShot("tokenize", 1455, 1350, "Design of the admin portal: a bond's details, tokenizing it with a symbol, name and decimals, and its status from draft to tokenized.", "Admin: tokenize an asset"),
+  tokenShot("market", 1458, 1350, "Design of the admin portal: adding a market price for an asset and its price history.", "Admin: market data"),
+  tokenShot("audit", 1458, 1350, "Design of the admin portal: the audit trail with filters, and one entry's changed fields in a side panel.", "Admin: audit trail"),
+  tokenShot("subscriptions", 1461, 1101, "Design of the client portal: an investor's subscriptions, and one subscription's outcome with amount applied, units received and amount debited.", "Client: subscriptions"),
+  tokenShot("portfolio", 1458, 1101, "Design of the client portal: the portfolio's value, its mix, and holdings with accrued interest.", "Client: portfolio"),
+  tokenShot("earnings", 1458, 1101, "Design of the client portal: upcoming coupon payments and withdrawals with their payout IDs.", "Client: earnings and withdrawals"),
+];
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -1505,6 +1525,39 @@ export const work = {
           "Innovo Markets is a marketplace where carbon certificates are bought and sold on the *Ethereum* blockchain. Each certificate is defined in a smart contract, and its whole life runs on chain: it is *minted* when it is issued, *transferred* from seller to buyer when it is sold, and *burned* when it is retired. The smart contracts are written in *Solidity* with *Hardhat* and *OpenZeppelin*, and the platform reaches them through *Ethers*. I worked on it at ZeroBeta, on the web app in Next.js and the API in NestJS with Prisma.",
         ],
         shots: INNOVO_SHOTS,
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "assets-tokenization",
+      name: "Assets tokenization platform",
+      title: "Assets tokenization platform",
+      category: "Tokenization",
+      year: "2026",
+      status: "In build",
+      summary:
+        "A platform that turns assets such as bonds into tokens, with an admin portal for the issuer and a client portal for investors.",
+      story: "Both portals at ZeroBeta, from September 2026, with a little work on the client API.",
+      role: "Front end developer",
+      stack: ["Next.js", "TypeScript", "Turborepo", "MUI", "Zod", "Spring Boot"],
+      cover: TOKEN_SHOTS[0],
+      gallery: TOKEN_SHOTS,
+      // DRAFT: from the owner's commits in ~/ZeroBeta/Omnistack/Bond Tokenizing (Bond Frontend: 304 commits,
+      // September 2 to December 3, 2026; client API and schemas: a few) and their work log.
+      storyline: {
+        context: "ZeroBeta",
+        facts: [
+          { label: "Role", value: "Front end developer" },
+          { label: "Company", value: "ZeroBeta" },
+          { label: "Users", value: "Issuers and investors" },
+          { label: "Parts", value: "Admin and client portals" },
+          { label: "When", value: "2026, ongoing" },
+          { label: "Team", value: "Engineering team" },
+        ],
+        description: [
+          "The assets tokenization platform turns real world assets such as bonds into tokens on a blockchain, so they can be issued, subscribed to, held and paid out digitally. It has two portals: an admin portal where the issuer tokenizes assets, runs issuance and cash operations, keeps market prices and reviews the audit trail, and a client portal where investors subscribe to new issues, see the outcome of each subscription, follow their portfolio with accrued interest, track their coupon earnings and withdraw cash. I build both portals at ZeroBeta in *Next.js* and *TypeScript*, in a *Turborepo* monorepo with *MUI*, *TanStack Query* and forms checked with *Zod*, and work on the *Spring Boot* client API behind them.",
+        ],
+        shots: TOKEN_SHOTS,
         layout: "sideways",
       },
     },
