@@ -21,7 +21,7 @@ const KINDS: { value: ProjectKind | "all"; label: string }[] = [
 const NOW = 9999; // "now" sorts as the latest year
 const years = (p: ProjectEntry) => (p.from === p.to ? `${p.from}` : `${p.from} to ${p.to ?? "now"}`);
 const haystack = (p: ProjectEntry) =>
-  [p.name, p.org, p.category, p.summary ?? "", p.team ?? "", p.internship ? "internship" : "", p.sprints ? "agile sprints scrum" : "", ...p.stack]
+  [p.name, p.org, p.category, p.summary ?? "", p.team ?? "", p.internship ? "internship" : "", ...(p.chips ?? []), p.sprints ? "agile sprints scrum" : "", ...p.stack]
     .join(" ")
     .toLowerCase();
 
@@ -142,8 +142,13 @@ function Tile({ project: p, image }: { project: ProjectEntry; image: TileImage }
         )}
         <h2 className="display-4 text-paper">{p.name}</h2>
         {p.summary && <p className="body text-pretty text-paper/70">{p.summary}</p>}
-        {(p.team || p.internship || p.sprints) && (
+        {(p.team || p.internship || p.sprints || (p.chips?.length ?? 0) > 0) && (
           <ul className="flex flex-wrap gap-2" aria-label="How it was built">
+            {p.chips?.map((chip) => (
+              <Badge key={chip} strong>
+                {chip}
+              </Badge>
+            ))}
             {p.internship && <Badge strong>Internship</Badge>}
             {p.team && <Badge strong={p.team !== "Solo"}>{p.team}</Badge>}
             {p.sprints && <Badge strong>Agile sprints</Badge>}

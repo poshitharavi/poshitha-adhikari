@@ -27,6 +27,8 @@ export type ProjectEntry = {
   readonly team?: string;
   /** Done as an internship (shown as a chip). */
   readonly internship?: boolean;
+  /** Other chips about the product itself, such as "AI based". */
+  readonly chips?: readonly string[];
   /** Planned and shipped in agile sprints. */
   readonly sprints?: boolean;
   /** The project's own page on this site. */
@@ -299,6 +301,7 @@ export const projectIndex = {
       from: 2025,
       to: 2026,
       hideOrg: true,
+      chips: ["AI based"],
       stack: ["Next.js", "React", "TypeScript", "MUI"],
       href: "/projects/ai-agent-workflow-studio",
     },
