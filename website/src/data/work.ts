@@ -705,6 +705,26 @@ const CANTON_SHOTS: readonly Shot[] = [
   cantonShot("history", 1470, 1200, "Design: the transaction history from the ledger, with type, counterparty, amount, status and update ID.", "History"),
 ];
 
+// Screen designs the owner made with an AI tool, with made up opportunities (2026-12-11).
+// Cut from one image, so shown at a modest size to stay sharp.
+const innovoShot = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/innovo-markets/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+  displaySvh: 56,
+});
+const INNOVO_SHOTS: readonly Shot[] = [
+  innovoShot("signup", 1461, 1272, "Design: creating an account, and the email to verify it.", "Sign up and verify"),
+  innovoShot("welcome", 1449, 1269, "Design: the welcome page with three steps, verify your email, complete KYC and accept the terms.", "Welcome"),
+  innovoShot("kyc", 1467, 1269, "Design: KYC verification with personal, employment and financial details.", "KYC"),
+  innovoShot("terms", 1461, 1254, "Design: the terms of service to read and accept.", "Terms agreement"),
+  innovoShot("explore", 1449, 1254, "Design: exploring investment opportunities by sector and country, with targets and amounts raised.", "Explore opportunities"),
+  innovoShot("fund", 1464, 1254, "Design: funding an opportunity from the USDC balance or by bank transfer through an on-ramp, with a pending transfer.", "Fund in USDC"),
+];
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -1449,6 +1469,42 @@ export const work = {
           "This was research at ZeroBeta into a self custodial wallet on the Canton Network, the privacy enabled blockchain built for financial institutions, where users hold their own keys. I built the web app in *Next.js* and the wallet service in *Node.js* with *Express*, talking to a Canton validator node: generating the user's key pair in the browser, creating the party's *topology* and allocating it on the network, showing the balance, holdings and spendable amount, sending tokens through *pre-approved transfers*, answering *pending requests* and receiving, and reading the transaction history from the ledger's updates.",
         ],
         shots: CANTON_SHOTS,
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "innovo-markets",
+      name: "Innovo Markets",
+      title: "Innovo Markets",
+      category: "Climate",
+      year: "2025",
+      status: "Delivered",
+      summary:
+        "A marketplace to buy and sell carbon certificates on the Ethereum blockchain, where each certificate is minted, transferred and burned through smart contracts.",
+      story: "At ZeroBeta, on the platform's web app and API, with its smart contracts in Solidity.",
+      role: "Full stack developer",
+      stack: ["Ethereum", "Solidity", "Hardhat", "OpenZeppelin", "Ethers", "Next.js", "NestJS", "Prisma"],
+      link: { href: "https://www.innovomarkets.com", label: "Visit Innovo Markets" },
+      cover: INNOVO_SHOTS[4],
+      gallery: INNOVO_SHOTS,
+      // DRAFT: from the owner's commits in ~/ZeroBeta/Projects/parity access platform (frontend: all 66
+      // commits, June and July 2025; backend: 59 of 165, June to October 2025), repositories of the
+      // innovo-markets-platform organisation. Description from the owner (2026-12-11): a carbon
+      // certificate marketplace on Ethereum; smart contract tools from the platform's Hardhat project.
+      storyline: {
+        context: "ZeroBeta",
+        facts: [
+          { label: "Role", value: "Full stack developer" },
+          { label: "Company", value: "ZeroBeta" },
+          { label: "Client", value: "Innovo Markets" },
+          { label: "Market", value: "Carbon certificates" },
+          { label: "When", value: "2025" },
+          { label: "Chain", value: "Ethereum" },
+        ],
+        description: [
+          "Innovo Markets is a marketplace where carbon certificates are bought and sold on the *Ethereum* blockchain. Each certificate is defined in a smart contract, and its whole life runs on chain: it is *minted* when it is issued, *transferred* from seller to buyer when it is sold, and *burned* when it is retired. The smart contracts are written in *Solidity* with *Hardhat* and *OpenZeppelin*, and the platform reaches them through *Ethers*. I worked on it at ZeroBeta, on the web app in Next.js and the API in NestJS with Prisma.",
+        ],
+        shots: INNOVO_SHOTS,
         layout: "sideways",
       },
     },
