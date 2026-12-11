@@ -271,10 +271,11 @@ export const projectIndex = {
       category: "Community",
       from: 2026,
       to: 2026,
-      summary: "A Sri Lankan social platform: posts, profiles, groups, messages, a marketplace and notifications.",
+      hideOrg: true,
       stack: ["Next.js", "NestJS", "Prisma", "PostgreSQL", "AWS S3"],
       team: "Solo",
       href: "/projects/panchikawaththa",
+      live: { href: "https://pnchikawatta.com", label: "Live site" },
     },
     {
       id: "invitations",

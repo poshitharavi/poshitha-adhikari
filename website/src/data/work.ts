@@ -19,6 +19,9 @@ export type Shot = {
   readonly caption: string;
   /** A cut out scene on black (illustrations): no frame, so it floats on the page, with a step number. */
   readonly bare?: boolean;
+  /** In a sideways story row, show the picture this tall (svh) instead of 68: for low resolution
+   *  pictures, which look soft when enlarged. */
+  readonly displaySvh?: number;
   /** Labels pinned on the picture, at x and y as fractions of its size (left edge, vertical centre). */
   readonly notes?: readonly { readonly x: number; readonly y: number; readonly text: string }[];
 };
@@ -585,6 +588,53 @@ const awCases = awShot("cases", 1578, 951, "Design detail: the cases list with f
 const awDetails = awShot("details", 1137, 951, "Design detail: a case's progress through its steps, its information and its activity timeline.", "Case details");
 const awRuns = awShot("runs", 975, 951, "Design detail: a case's run history with start and end times, duration and outcome.", "Run history");
 
+const PANCHI_SHOTS: readonly Shot[] = [
+  panchiCover,
+  {
+    src: "/work/panchikawaththa/feed.jpg",
+    width: 2400,
+    height: 1500,
+    alt: "The feed on a desktop, with For you and Marketplace tabs. Names are blurred.",
+    caption: "The feed on a desktop",
+  },
+  {
+    src: "/work/panchikawaththa/groups.jpg",
+    width: 2400,
+    height: 1500,
+    alt: "The groups page, with a search and a car enthusiasts group to join.",
+    caption: "Groups",
+  },
+  {
+    src: "/work/panchikawaththa/about.jpg",
+    width: 2400,
+    height: 1500,
+    alt: "The about page: the mission and what you can do, from posts to the vehicle marketplace.",
+    caption: "What it is for",
+  },
+];
+
+const panchiDesign = (name: string, width: number, height: number, alt: string, caption: string, displaySvh = 46): Shot => ({
+  src: `/work/panchikawaththa/designs/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+  // Cut from one collage, so each screen is small: shown at a modest size to stay sharp.
+  displaySvh,
+});
+
+// Designs the owner made with an AI tool in Panchikawaththa's own look (cream, saffron, maroon),
+// with made up people (2026-12-11). Cut from one image, so shown at a modest size to stay sharp.
+const PANCHI_DESIGNS: readonly Shot[] = [
+  panchiDesign("v2-home", 1461, 1437, "Design of the home page: trending hashtags, a hero post of Galle Fort and a masonry grid of posts, a quote and a vehicle listing.", "Home", 56),
+  panchiDesign("v2-explore", 1452, 1443, "Design of the explore page: a search, hashtag tiles with photos and popular creators to follow.", "Explore", 56),
+  panchiDesign("v2-groups", 1449, 1443, "Design of the groups page: a featured travel community with its next event, and groups to join.", "Groups", 56),
+  panchiDesign("v2-market", 1587, 1164, "Design of the vehicle market: filters by make, model, year, price and town, and listings with prices in rupees.", "Vehicle market", 56),
+  panchiDesign("v2-messages", 1866, 1176, "Design of messages: conversations, and a chat about a vehicle listing shown as a card in the chat.", "Messages", 56),
+  panchiDesign("v2-profile", 687, 1350, "Design of a profile on a phone in the dark theme: cover photo, followers, Follow and Message, and posts.", "Profile, dark theme", 56),
+];
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -705,31 +755,26 @@ export const work = {
       role: "Sole engineer",
       stack: ["Next.js", "NestJS", "Prisma", "PostgreSQL", "AWS S3"],
       link: { href: "https://pnchikawatta.com", label: "Visit site" },
-      cover: panchiCover,
-      gallery: [
-        panchiCover,
-        {
-          src: "/work/panchikawaththa/feed.jpg",
-          width: 2400,
-          height: 1500,
-          alt: "The feed on a desktop, with For you and Marketplace tabs. Names are blurred.",
-          caption: "The feed on a desktop",
-        },
-        {
-          src: "/work/panchikawaththa/groups.jpg",
-          width: 2400,
-          height: 1500,
-          alt: "The groups page, with a search and a car enthusiasts group to join.",
-          caption: "Groups",
-        },
-        {
-          src: "/work/panchikawaththa/about.jpg",
-          width: 2400,
-          height: 1500,
-          alt: "The about page: the mission and what you can do, from posts to the vehicle marketplace.",
-          caption: "What it is for",
-        },
-      ],
+      cover: PANCHI_DESIGNS[0],
+      gallery: PANCHI_SHOTS,
+      // DRAFT: from the owner's own build (frontend and backend in ~/Poshitha/panchichikawaththaLK,
+      // March to November 2026). Pictures: the owner's designs of the screens, the home feed as cover.
+      storyline: {
+        context: "Side project",
+        facts: [
+          { label: "Role", value: "Sole engineer" },
+          { label: "Kind", value: "Own product" },
+          { label: "Market", value: "Sri Lanka" },
+          { label: "Parts", value: "Web app and API" },
+          { label: "When", value: "2026" },
+          { label: "Status", value: "Live" },
+        ],
+        description: [
+          "Panchikawaththa is a social platform for Sri Lanka: people post anything, comment and bookmark, join groups for every interest, message each other, buy and sell vehicles in the marketplace, and follow trending hashtags on the explore page, in light and dark themes on any screen. I built it alone, from the design system to the live site: the web app in *Next.js* with server rendering and meta data for every post, a sitemap and ads, and the API in *NestJS* with *Prisma* and *PostgreSQL*, storing photos on *AWS S3*.",
+        ],
+        shots: PANCHI_DESIGNS,
+        layout: "sideways",
+      },
     },
     {
       slug: "invitation-portal",

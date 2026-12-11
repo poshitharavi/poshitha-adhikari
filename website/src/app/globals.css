@@ -602,6 +602,7 @@ body {
     /* Story pictures take the width worked out in the component (68svh tall, capped for wide scenes). */
     .story-gallery-row .gallery-shot {
       width: var(--shot-w);
+      align-self: center;
     }
     .story-gallery-row .gallery-shot img {
       width: 100%;

@@ -137,8 +137,8 @@ const MAX_SHOT_INSET = 8;
  * pictures' sizes so the section is exactly as tall as the row is wide.
  */
 function StoryGallery({ project, story, next }: { project: Project; story: Story; next: Project }) {
-  // Each picture is 68svh tall, but never wider than the screen less some room (wide scenes).
-  const widths = story.shots.map((shot) => `min(${((shot.width / shot.height) * SHOT_SVH).toFixed(2)}svh, 100vw - ${MAX_SHOT_INSET}rem)`);
+  // Each picture is 68svh tall (or its own displaySvh), never wider than the screen less some room.
+  const widths = story.shots.map((shot) => `min(${((shot.width / shot.height) * (shot.displaySvh ?? SHOT_SVH)).toFixed(2)}svh, 100vw - ${MAX_SHOT_INSET}rem)`);
   const items = story.shots.length + 1;
   const rowWidth = `calc(${INTRO} + ${widths.join(" + ")} + ${(items - 1) * GAP + 2 * PAD}rem)`;
   return (
