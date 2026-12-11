@@ -854,6 +854,69 @@ body {
     color: var(--color-paper);
   }
 }
+/* Experience's record (ExperienceRecord): on hover or focus a white marker sweeps across the row
+   from the left and the text turns ink; the photo that follows the pointer pops in and out
+   (.xp-frame), and each row's photo wipes up over the last (.xp-photo). Reduced motion: no sweep,
+   no wipe, only the colour changes. */
+.xp-row {
+  position: relative;
+  isolation: isolate;
+}
+.xp-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xp-row:is(:hover, :focus-visible)::before {
+  transform: scaleX(1);
+}
+.xp-frame {
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 250ms ease-out,
+    scale 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xp-frame[data-show] {
+  opacity: 1;
+  scale: 1;
+}
+.xp-photo {
+  clip-path: inset(100% 0 0 0);
+  /* Leaving: stays whole until the next photo has wiped over it, then hides at once. */
+  transition: clip-path 0s 550ms;
+}
+.xp-photo[data-on] {
+  clip-path: inset(0 0 0 0);
+  z-index: 1;
+  transition: clip-path 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.xp-photo[data-on] img {
+  animation: xp-settle 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes xp-settle {
+  from {
+    scale: 1.25;
+  }
+  to {
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xp-row::before,
+  .xp-photo,
+  .xp-frame {
+    transition: none;
+  }
+  .xp-photo[data-on] img {
+    animation: none;
+  }
+}
 @keyframes story-word {
   from {
     opacity: 0.16;

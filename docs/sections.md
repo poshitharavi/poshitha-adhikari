@@ -56,7 +56,7 @@ The landing page is one scrolling page. This doc lists every section, in order, 
 ### 4. Experience
 - **Job:** show career progression and the companies behind it.
 - **Content:** timeline of roles: company, title, dates, one or two results per role.
-- **Status:** not started. **Needs from owner:** work history.
+- **Status:** built (2026-12-11) as a record after landonorris.com's results table: `components/sections/experience.tsx`, `components/experience-record.tsx`, data `data/experience.ts`. **Needs from owner:** a photo per workplace (placeholders now), the ZeroBeta title, years to confirm.
 
 ### 5. Skills
 - **Job:** let a recruiter match Poshitha to a job spec at a glance.

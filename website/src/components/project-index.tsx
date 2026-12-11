@@ -32,7 +32,8 @@ const haystack = (p: ProjectEntry) =>
  * blur and rise in, phone screens stand on a blurred copy of themselves, the kind of work and the
  * status sit under the picture, and the name rolls letter by letter on hover. On top of that: search by name,
  * company, kind of product or technology; filter company work or side projects; sort by year or
- * name. `?tech=React` (About's stack links) shows only the projects built with that tool, until
+ * name. `?q=` and `?kind=` (Experience's rows) start with a search or a filter; `?tech=React`
+ * (About's stack links) shows only the projects built with that tool, until
  * cleared. Each tile shows who it was built with ("Team", "Agile sprints") and the stack as logos.
  * Tiles with a page link to it.
  */
@@ -52,11 +53,18 @@ export function ProjectIndex({
   const [tech, setTech] = useState<string | null>(null);
   const search = useDeferredValue(query.trim().toLowerCase());
 
-  // The tool from About's stack links, read once on arrival (the page itself is static).
+  // Filters from links on the home page, read once on arrival (the page itself is static):
+  // `tech` from About's stack, `q` (a search) and `kind` from Experience's rows.
   useEffect(() => {
-    const t = new URLSearchParams(window.location.search).get("tech");
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL is only known in the browser
+    const params = new URLSearchParams(window.location.search);
+    const t = params.get("tech");
+    const q = params.get("q");
+    const k = params.get("kind");
+    /* eslint-disable react-hooks/set-state-in-effect -- the URL is only known in the browser */
     if (t) setTech(t);
+    if (q) setQuery(q);
+    if (k === "Company" || k === "Side project") setKind(k);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
   const clearTech = () => {
     setTech(null);

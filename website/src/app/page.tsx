@@ -1,5 +1,6 @@
 import { Hero, StoryStart } from "@/components/hero";
 import { About } from "@/components/sections/about";
+import { Experience } from "@/components/sections/experience";
 import { Work } from "@/components/sections/work";
 import { SectionStub } from "@/components/section-stub";
 import { SiteNav } from "@/components/site-nav";
@@ -11,7 +12,8 @@ import { site } from "@/data/site";
 const numberOf = (id: string) => site.sections.findIndex((s) => s.id === id) + 1;
 
 export default function Home() {
-  const stubs = site.sections.filter((s) => s.id !== "about" && s.id !== "projects");
+  const built = ["about", "projects", "experience"];
+  const stubs = site.sections.filter((s) => !built.includes(s.id));
 
   return (
     <>
@@ -24,6 +26,7 @@ export default function Home() {
         </Story>
         {/* The film ends here: Projects rises over About as a layer while About dissolves (the cover). */}
         <Work index={numberOf("projects")} />
+        <Experience index={numberOf("experience")} />
         {/* Placeholders until each section is built (docs/sections.md). */}
         {stubs.map((s) => (
           <SectionStub key={s.id} id={s.id} index={numberOf(s.id)} label={s.label} />
