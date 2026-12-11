@@ -59,9 +59,10 @@ The landing page is one scrolling page. This doc lists every section, in order, 
 - **Status:** built (2026-12-11) as a record after landonorris.com's results table: `components/sections/experience.tsx`, `components/experience-record.tsx`, data `data/experience.ts`. **Needs from owner:** a photo per workplace (placeholders now), the ZeroBeta title, years to confirm.
 
 ### 5. Skills
-- **Job:** let a recruiter match Poshitha to a job spec at a glance.
-- **Content:** stack grouped by area (frontend, backend, cloud / DevOps, data, tooling), not a wall of logos.
-- **Status:** not started. **Needs from owner:** skill list.
+- **Job:** market Poshitha beyond programming (owner, 2026-12-11): the skills a recruiter looks for, each proven in real work.
+- **Content:** fourteen skills (Full stack, Communication, Requirements, Problem solving, System design, Product thinking, UI and UX, Teamwork, Remote work, Mentoring, Ownership, DevOps, Business sense, Fast learner), each with a kind, a few words, a picture from the project pages and one short example linking to its project (owner: keep it short, too many words distract). Heading: "More than code" in script over "Skills". The tool stack lives in About.
+- **Layout:** a word wall (owner's pick over a sideways strip, a poster per skill or an orbit): every skill in Anton filling the screen, lighting up as it scrolls in; pointing at a word sweeps the white marker across it and a card with its examples follows the pointer; clicking or tapping pins the card at the bottom of the screen with links. Inside the Projects sheet like Experience.
+- **Status:** draft built (`components/sections/skills.tsx`, `components/skill-wall.tsx`, data `data/skills.ts`). **Needs from owner:** review every line; a real example for Mentoring (only the senior title is known, marked TODO).
 
 ### 6. Beyond the code
 - **Job:** the lifestyle side: who Poshitha is outside development.

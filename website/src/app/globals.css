@@ -854,6 +854,67 @@ body {
     color: var(--color-paper);
   }
 }
+/* Skills (SkillWall): each word starts faint and lights up as it scrolls into view (data-lit,
+   staggered by --lit-delay); pointed at, clicked or tapped (data-on), the site's white marker
+   sweeps across it and it turns ink. The hover card pops in (.sw-float), the pinned card rises
+   (.sw-pinned). Reduced motion: no sweep or rise, colours only. */
+.sw-word {
+  isolation: isolate;
+  color: color-mix(in oklab, var(--color-paper) 16%, transparent);
+  transition: color 700ms var(--ease-out-expo);
+  transition-delay: var(--lit-delay, 0ms);
+}
+.sw-word[data-lit] {
+  color: var(--color-paper);
+}
+.sw-word::before {
+  content: "";
+  position: absolute;
+  inset: 0.04em 0 0.02em;
+  z-index: -1;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms var(--ease-out-expo);
+}
+.sw-word[data-on] {
+  color: var(--color-ink);
+  transition-delay: 0ms;
+  transition-duration: 200ms;
+}
+.sw-word[data-on]::before {
+  transform: scaleX(1);
+}
+.sw-float {
+  opacity: 0;
+  scale: 0.85;
+  transform-origin: 0 50%;
+  transition:
+    opacity 200ms ease-out,
+    scale 400ms var(--ease-out-expo);
+}
+.sw-float[data-show] {
+  opacity: 1;
+  scale: 1;
+}
+.sw-pinned {
+  animation: sw-rise 500ms var(--ease-out-expo) both;
+}
+@keyframes sw-rise {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw-word::before {
+    transition: none;
+  }
+  .sw-pinned {
+    animation: none;
+  }
+}
+
 /* Experience's record (ExperienceRecord): on hover or focus a white marker sweeps across the row
    from the left and the text turns ink; the photo that follows the pointer pops in and out
    (.xp-frame), and each row's photo wipes up over the last (.xp-photo). Reduced motion: no sweep,
