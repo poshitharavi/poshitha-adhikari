@@ -37,6 +37,13 @@ export type ProjectEntry = {
   readonly live?: { readonly href: string; readonly label: string };
 };
 
+/** Tools that also count other stack entries: "AWS" covers "AWS S3", "Three.js" its React renderer. */
+const ALSO: Record<string, readonly string[]> = { AWS: ["AWS S3"], "Three.js": ["React Three Fiber"] };
+
+/** Whether a project's stack used a tool (About's stack links to the projects that did). */
+export const usesTech = (stack: readonly string[], tech: string) =>
+  stack.includes(tech) || (ALSO[tech] ?? []).some((t) => stack.includes(t));
+
 /** The tile's picture: the project's real cover, or a placeholder until there are screens. */
 export type TileImage = { readonly src: string; readonly width: number; readonly height: number; readonly placeholder: boolean };
 

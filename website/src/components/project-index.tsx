@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { TransitionLink } from "./page-transition";
-import { useDeferredValue, useMemo, useState } from "react";
-import type { ProjectEntry, ProjectKind, TileImage } from "@/data/projects";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { usesTech, type ProjectEntry, type ProjectKind, type TileImage } from "@/data/projects";
 import { InView } from "./in-view";
 import { RollText } from "./ui/roll-text";
 import { TechList } from "./ui/tech-list";
@@ -32,7 +32,8 @@ const haystack = (p: ProjectEntry) =>
  * blur and rise in, phone screens stand on a blurred copy of themselves, the kind of work and the
  * status sit under the picture, and the name rolls letter by letter on hover. On top of that: search by name,
  * company, kind of product or technology; filter company work or side projects; sort by year or
- * name. Each tile shows who it was built with ("Team", "Agile sprints") and the stack as logos.
+ * name. `?tech=React` (About's stack links) shows only the projects built with that tool, until
+ * cleared. Each tile shows who it was built with ("Team", "Agile sprints") and the stack as logos.
  * Tiles with a page link to it.
  */
 export function ProjectIndex({
@@ -48,12 +49,27 @@ export function ProjectIndex({
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("newest");
   const [kind, setKind] = useState<ProjectKind | "all">("all");
+  const [tech, setTech] = useState<string | null>(null);
   const search = useDeferredValue(query.trim().toLowerCase());
+
+  // The tool from About's stack links, read once on arrival (the page itself is static).
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("tech");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL is only known in the browser
+    if (t) setTech(t);
+  }, []);
+  const clearTech = () => {
+    setTech(null);
+    window.history.replaceState(window.history.state, "", window.location.pathname);
+  };
 
   const shown = useMemo(() => {
     const words = search.split(/\s+/).filter(Boolean);
     const list = entries.filter(
-      (p) => (kind === "all" || p.kind === kind) && words.every((w) => haystack(p).includes(w)),
+      (p) =>
+        (kind === "all" || p.kind === kind) &&
+        (!tech || usesTech(p.stack, tech)) &&
+        words.every((w) => haystack(p).includes(w)),
     );
     const end = (p: ProjectEntry) => p.to ?? NOW;
     // Same years: the order in the data (newest first), reversed for oldest first.
@@ -63,7 +79,7 @@ export function ProjectIndex({
       const byYear = end(b) - end(a) || b.from - a.from || order(a) - order(b);
       return sort === "newest" ? byYear : -byYear;
     });
-  }, [entries, search, sort, kind]);
+  }, [entries, search, sort, kind, tech]);
 
   return (
     <div>
@@ -97,9 +113,25 @@ export function ProjectIndex({
         </div>
       </div>
 
-      <p aria-live="polite" className="eyebrow pt-6 text-paper/60">
-        {shown.length} {shown.length === 1 ? "project" : "projects"}
-      </p>
+      <div className="flex flex-wrap items-center gap-3 pt-6">
+        <p aria-live="polite" className="eyebrow text-paper/60">
+          {shown.length} {shown.length === 1 ? "project" : "projects"}
+          {tech && <span className="sr-only">, built with {tech}</span>}
+        </p>
+        {tech && (
+          <button
+            type="button"
+            onClick={clearTech}
+            aria-label={`Built with ${tech}: show every project`}
+            className="tech-label inline-flex items-center gap-2 rounded-full bg-paper py-1.5 pr-2.5 pl-3 text-ink transition duration-300 ease-out-expo hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper active:scale-98"
+          >
+            Built with {tech}
+            <svg aria-hidden viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+              <path d="M4 4l8 8M12 4l-8 8" />
+            </svg>
+          </button>
+        )}
+      </div>
 
       {shown.length === 0 ? (
         <div className="flex flex-col items-start gap-4 py-16">
@@ -109,6 +141,7 @@ export function ProjectIndex({
             onClick={() => {
               setQuery("");
               setKind("all");
+              clearTech();
             }}
             className="caps rounded-full border border-paper/70 px-4 py-3 text-paper transition duration-300 ease-out-expo hover:border-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper active:scale-98"
           >

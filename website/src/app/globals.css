@@ -493,7 +493,7 @@ body {
   [data-seq] {
     opacity: 0.25;
     transition: opacity 600ms var(--ease-out-expo);
-    transition-delay: calc(500ms + var(--seq) * 45ms);
+    transition-delay: calc(500ms + var(--seq) * 28ms);
   }
   [data-seq] svg {
     filter: grayscale(1);
@@ -501,7 +501,7 @@ body {
     transition:
       filter 600ms var(--ease-out-expo),
       scale 600ms var(--ease-out-expo);
-    transition-delay: calc(500ms + var(--seq) * 45ms);
+    transition-delay: calc(500ms + var(--seq) * 28ms);
   }
   [data-in] [data-seq] {
     opacity: 1;

@@ -75,15 +75,17 @@ export const site = {
         ", a Sri Lankan social platform that is live today.",
       ],
     ],
-    // DRAFT, from the owner's career history (2026-11-25): owner to confirm the tools. Logos in
-    // lib/tech.ts. Laid out like the system they build: the client side (Frontend, Mobile) on the
-    // left, the server side (Backend, Data) on the right, and the last group across the bottom.
+    // DRAFT, from the owner's career history (2026-11-25) and, since 2026-12-11, every tool in the
+    // stacks of their projects (data/projects.ts). Logos in lib/tech.ts. Laid out like the system
+    // they build: client side (Frontend, Mobile) left, server side (Backend, Data) right, then
+    // Web3 and the tools across the bottom. Each tool links to the projects that used it.
     skills: [
-      { group: "Frontend", items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Three.js"] },
-      { group: "Backend", items: ["Node.js", "NestJS", "Java", "Spring Boot", "Laravel"] },
-      { group: "Mobile", items: ["Android", "React Native"] },
-      { group: "Data", items: ["PostgreSQL", "MySQL", "Redis", "Prisma"] },
-      { group: "Cloud and tools", items: ["AWS", "Docker", "Vercel", "Git"] },
+      { group: "Frontend", items: ["TypeScript", "React", "Next.js", "Redux", "MUI", "Tailwind CSS", "Bootstrap", "Three.js"] },
+      { group: "Backend", items: ["Node.js", "NestJS", "Express", "Java", "Spring Boot", "Kafka", "PHP", "Laravel"] },
+      { group: "Mobile", items: ["Android", "React Native", "Firebase", "Huawei HMS"] },
+      { group: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Prisma", "Drizzle"] },
+      { group: "Web3", items: ["Ethereum", "Solidity", "Hardhat", "OpenZeppelin", "Ethers", "wagmi"] },
+      { group: "Cloud and tools", items: ["AWS", "Docker", "Vercel", "Heroku", "Turborepo", "Git", "Jest", "Datadog"] },
     ],
   },
 

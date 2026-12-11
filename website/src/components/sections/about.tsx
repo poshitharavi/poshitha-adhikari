@@ -1,14 +1,18 @@
 import { site } from "@/data/site";
 import { InView } from "../in-view";
-import { TechList } from "../ui/tech-list";
+import { projectIndex, usesTech } from "@/data/projects";
+import type { Tech } from "@/lib/tech";
+import { TransitionLink } from "../page-transition";
+import { TechLogo } from "../ui/tech-logo";
 import { Display, Eyebrow, Script } from "../ui/typography";
 
 /**
  * About: printed straight on the wall over the story's typing loop, no panel, laid out after
  * romancaseres.cloud's about. Desktop: heading, a lead paragraph and smaller supporting ones on
  * the left; on the right the stack by group, laid out like a full stack system: client side
- * (Frontend, Mobile) left, server side (Backend, Data) right, the last group across the bottom,
- * each tool a logo and a mono label lighting up in turn; the middle kept clear for the person.
+ * (Frontend, Mobile) left, server side (Backend, Data) right, then Web3 and Cloud and tools,
+ * each tool a logo and a mono label lighting up in turn, with how many projects used it; a tool
+ * that was used links to the Projects page filtered to it. The middle is kept clear for the person.
  * Phones: only the heading sits on the wall (above the person); the text and the stack follow on
  * a cream sheet that slides up over the picture, so text never covers them.
  * Copy in `site.about`. Work then covers this section as a layer (the cover, globals.css).
@@ -70,15 +74,18 @@ export function About({ index }: { index: number }) {
             className="[--rise-delay:240ms] lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:self-center"
           >
             <h3 className="sr-only">Stack</h3>
-            <dl className="grid grid-cols-2 gap-x-8 gap-y-10">
+            <dl className="grid grid-cols-2 gap-x-8 gap-y-6 [@media(min-width:64rem)_and_(max-height:50rem)]:gap-y-4">
               {about.skills.map((g, i) => {
-                const last = i === about.skills.length - 1;
                 const sequence = about.skills.slice(0, i).reduce((n, p) => n + p.items.length, 0);
                 return (
-                  <div key={g.group} className={`flex flex-col gap-4 ${last ? "col-span-2" : ""}`}>
-                    <dt className="display-4 border-b border-dashed border-ink/30 pb-3 text-ink">{g.group}</dt>
+                  <div key={g.group} className="flex flex-col gap-2">
+                    <dt className="border-b border-dashed border-ink/30 pb-1.5 font-display text-2xl leading-none text-ink uppercase">{g.group}</dt>
                     <dd>
-                      <TechList items={g.items} surface="light" size="lg" columns={last ? 4 : 1} sequence={sequence} />
+                      <ul className="grid grid-cols-1">
+                        {g.items.map((name, j) => (
+                          <StackItem key={name} name={name} seq={sequence + j} />
+                        ))}
+                      </ul>
                     </dd>
                   </div>
                 );
@@ -88,5 +95,45 @@ export function About({ index }: { index: number }) {
         </div>
       </InView>
     </section>
+  );
+}
+
+/** How many of the projects (the Projects page) used each tool. */
+const used = (tech: string) => projectIndex.entries.filter((p) => usesTech(p.stack, tech)).length;
+
+/**
+ * One tool: logo, name and, when projects used it, their number; then it links to the Projects
+ * page filtered to that tool. Hover: the row tints and an arrow slides in.
+ */
+function StackItem({ name, seq }: { name: Tech; seq: number }) {
+  const count = used(name);
+  const inner = (
+    <>
+      <TechLogo name={name} surface="light" className="size-4" />
+      <span className="tech-label whitespace-nowrap text-ink/80">{name}</span>
+      {count > 0 && (
+        <span className="tech-label text-ink/45 tabular-nums" aria-label={`, ${count} ${count === 1 ? "project" : "projects"}`}>
+          {String(count).padStart(2, "0")}
+        </span>
+      )}
+    </>
+  );
+  return (
+    <li data-seq="" style={{ "--seq": seq } as React.CSSProperties}>
+      {count > 0 ? (
+        <TransitionLink
+          href={`/projects?tech=${encodeURIComponent(name)}`}
+          title={`See the projects built with ${name}`}
+          className="group -mx-2 flex items-center gap-2.5 rounded-md px-2 py-[3px] [@media(min-width:64rem)_and_(max-height:50rem)]:py-px transition-colors duration-300 ease-(--ease-out-expo) hover:bg-ink/8 focus-visible:outline-2 focus-visible:outline-ink"
+        >
+          {inner}
+          <svg aria-hidden viewBox="0 0 16 16" className="ml-auto size-3 -translate-x-1 text-ink opacity-0 transition duration-300 ease-(--ease-out-expo) group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:opacity-100" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
+        </TransitionLink>
+      ) : (
+        <span className="-mx-2 flex items-center gap-2.5 px-2 py-[3px] [@media(min-width:64rem)_and_(max-height:50rem)]:py-px">{inner}</span>
+      )}
+    </li>
   );
 }
