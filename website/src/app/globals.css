@@ -830,6 +830,30 @@ body {
     color: var(--color-ink);
   }
 }
+/* About's key phrases, the same marker on the light wall: paper text on an ink marker. Once About
+   is in view they sweep in from the left one after another, in reading order (--mark), after the
+   text has risen in; under reduced motion they are simply shown. */
+.about-mark {
+  padding: 0.02em 0.2em;
+  background: linear-gradient(var(--color-ink), var(--color-ink)) no-repeat 0 0 / 100% 100%;
+  color: var(--color-paper);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about-mark {
+    background-size: 0% 100%;
+    color: inherit;
+    transition:
+      background-size 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 220ms ease-out;
+    transition-delay: calc(700ms + var(--mark) * 180ms), calc(980ms + var(--mark) * 180ms);
+  }
+  [data-in] .about-mark {
+    background-size: 100% 100%;
+    color: var(--color-paper);
+  }
+}
 @keyframes story-word {
   from {
     opacity: 0.16;

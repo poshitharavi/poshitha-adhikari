@@ -64,15 +64,19 @@ export const site = {
     heading: "Poshitha",
     // Third person. A lead paragraph, then smaller supporting ones (after romancaseres.cloud).
     // In the supporting paragraphs plain strings are text; { text, href } is a highlighted link.
-    lead: "Poshitha is a senior full stack engineer based in Sri Lanka, building software since 2018 with a knack for owning a product end to end: from the first requirements call and the data model to the interface and the pipeline that puts it live on AWS.",
+    // *Starred* phrases get an ink marker that sweeps in as About arrives (owner, 2026-12-11), so
+    // a skimming reader takes in only those.
+    lead: "Poshitha is a *senior full stack engineer* in Sri Lanka, building software *since 2018* and owning products *end to end*: from the first requirements call and the data model to the interface and the pipeline that puts it *live on AWS*.",
     paragraphs: [
       [
-        "That path runs through taxi booking apps, warehouse scanners and an edtech platform built with a team in London. Today, at Zerobeta, it means fintech and blockchain: trading platforms, digital wallets and Innovo Markets, where renewable energy certificates are minted as NFTs and sold by bidding.",
+        "Eight years across taxi booking apps, warehouse scanners and a London edtech platform. Today, at Zerobeta, it means fintech and blockchain: asset tokenization, a Canton Network wallet and Innovo Markets, a carbon certificate marketplace on Ethereum.",
       ],
       [
         "Away from the day job, Poshitha built ",
         { text: "Panchikawaththa", href: "https://pnchikawatta.com" },
-        ", a Sri Lankan social platform that is live today.",
+        ", a Sri Lankan social platform that is *live today*, the ",
+        { text: "Saranga Nanayakkara Photography", href: "https://www.sarangananayakkara.com" },
+        " website and a point of sale system for up to fifty stores. Happiest when *trying something new*, Poshitha is glad to take on any kind of business.",
       ],
     ],
     // DRAFT, from the owner's career history (2026-11-25) and, since 2026-12-11, every tool in the

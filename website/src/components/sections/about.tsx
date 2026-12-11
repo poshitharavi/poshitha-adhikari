@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { site } from "@/data/site";
 import { InView } from "../in-view";
 import { projectIndex, usesTech } from "@/data/projects";
@@ -47,12 +48,12 @@ export function About({ index }: { index: number }) {
             data-rise
             className="flex flex-col gap-4 [--rise-delay:120ms] lg:col-start-1 lg:row-start-2 lg:self-start lg:border-t lg:border-ink/20 lg:pt-6"
           >
-            <p className="body-lg text-pretty text-ink">{about.lead}</p>
+            <p className="body-lg text-pretty text-ink">{marked(about.lead, 0)}</p>
             {about.paragraphs.map((parts, i) => (
               <p key={i} className="body-sm text-pretty text-ink/70">
-                {parts.map((part) =>
+                {parts.map((part, j) =>
                   typeof part === "string" ? (
-                    part
+                    <Fragment key={j}>{marked(part, marksBefore(i, j))}</Fragment>
                   ) : (
                     <a
                       key={part.href}
@@ -135,5 +136,32 @@ function StackItem({ name, seq }: { name: Tech; seq: number }) {
         <span className="-mx-2 flex items-center gap-2.5 px-2 py-[3px] [@media(min-width:64rem)_and_(max-height:50rem)]:py-px">{inner}</span>
       )}
     </li>
+  );
+}
+
+const MARK = /(\*[^*]+\*)/;
+const marks = (text: string) => text.split(MARK).filter((t) => t.startsWith("*")).length;
+
+/** How many marked phrases come before part `j` of paragraph `i` (the lead first), for the stagger. */
+function marksBefore(i: number, j: number) {
+  const { about } = site;
+  const before: readonly unknown[] = [...about.paragraphs.slice(0, i).flat(), ...about.paragraphs[i].slice(0, j)];
+  return before.reduce<number>((n, part) => n + (typeof part === "string" ? marks(part) : 0), marks(about.lead));
+}
+
+/**
+ * Text with its *starred* phrases set in an ink marker (`.about-mark`, globals.css): they sweep in
+ * one after another, in reading order (`--mark`), once About is in view.
+ */
+function marked(text: string, first: number) {
+  let n = first;
+  return text.split(MARK).map((part, i) =>
+    part.startsWith("*") ? (
+      <mark key={i} className="about-mark" style={{ "--mark": n++ } as React.CSSProperties}>
+        {part.slice(1, -1)}
+      </mark>
+    ) : (
+      part
+    ),
   );
 }
