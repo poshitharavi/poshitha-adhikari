@@ -4,6 +4,8 @@ import Image from "next/image";
 import { TransitionLink } from "./page-transition";
 import { useDeferredValue, useMemo, useState } from "react";
 import type { ProjectEntry, ProjectKind, TileImage } from "@/data/projects";
+import { InView } from "./in-view";
+import { RollText } from "./ui/roll-text";
 import { TechList } from "./ui/tech-list";
 
 type Sort = "newest" | "oldest" | "name";
@@ -26,7 +28,9 @@ const haystack = (p: ProjectEntry) =>
     .toLowerCase();
 
 /**
- * All projects as tiles (the /projects page), like the home page's cards: search by name,
+ * All projects as tiles (the /projects page), built like the home page's cards (WorkCard): they
+ * blur and rise in, phone screens stand on a blurred copy of themselves, the kind of work and the
+ * status sit under the picture, and the name rolls letter by letter on hover. On top of that: search by name,
  * company, kind of product or technology; filter company work or side projects; sort by year or
  * name. Each tile shows who it was built with ("Team", "Agile sprints") and the stack as logos.
  * Tiles with a page link to it.
@@ -34,9 +38,12 @@ const haystack = (p: ProjectEntry) =>
 export function ProjectIndex({
   entries,
   images,
+  statuses = {},
 }: {
   entries: readonly ProjectEntry[];
   images: Record<string, TileImage>;
+  /** The status of the projects with a page ("Delivered", "Live"), as on the home page's cards. */
+  statuses?: Record<string, string>;
 }) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("newest");
@@ -110,9 +117,9 @@ export function ProjectIndex({
         </div>
       ) : (
         <ul className="grid gap-x-8 gap-y-16 pt-8 md:grid-cols-2 lg:gap-y-20">
-          {shown.map((p) => (
+          {shown.map((p, i) => (
             <li key={p.id}>
-              <Tile project={p} image={images[p.id]} />
+              <Tile project={p} image={images[p.id]} status={statuses[p.id]} delay={(i % 2) * 120} />
             </li>
           ))}
         </ul>
@@ -121,26 +128,50 @@ export function ProjectIndex({
   );
 }
 
-function Tile({ project: p, image }: { project: ProjectEntry; image: TileImage }) {
+function Tile({ project: p, image, status, delay }: { project: ProjectEntry; image: TileImage; status?: string; delay: number }) {
+  const phone = image.height > image.width;
+  const alt = image.placeholder ? "" : `${p.name}, a screen from the project`;
+  const nameId = `${p.id}-tile`;
   const body = (
     <>
       <div className="card-glow relative aspect-[16/10] overflow-hidden rounded-xl border border-paper/10 bg-ink-raised">
-        <Image
-          src={image.src}
-          alt={image.placeholder ? "" : `${p.name}, a screen from the project`}
-          fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className={`object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105 motion-reduce:transition-none`}
-        />
+        {phone ? (
+          <>
+            <Image src={image.src} alt="" aria-hidden fill sizes="(min-width: 768px) 50vw, 100vw" className="scale-125 object-cover opacity-40 blur-2xl" />
+            <Image
+              src={image.src}
+              alt={alt}
+              width={image.width}
+              height={image.height}
+              sizes="(min-width: 768px) 15vw, 40vw"
+              className="absolute top-[8%] left-1/2 h-[84%] w-auto -translate-x-1/2 rounded-2xl ring-4 ring-ink transition-transform duration-700 ease-out-expo group-hover:scale-[1.04] motion-reduce:transition-none"
+            />
+          </>
+        ) : (
+          <Image
+            src={image.src}
+            alt={alt}
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.04] motion-reduce:transition-none"
+          />
+        )}
         <p className="tech-label absolute top-4 left-4 rounded-full bg-ink/70 px-3 py-1 text-paper backdrop-blur-md">{years(p)}</p>
       </div>
-      <div className="flex flex-col gap-4 pt-6">
-        {!p.hideOrg && (
-          <p className="eyebrow text-paper/60">
-            {p.org} · {p.category}
+      <div className="flex items-center justify-between gap-4 pt-4">
+        <p className="eyebrow truncate text-paper/50">{p.hideOrg ? (p.kind === "Company" ? "Company work" : "Side project") : `${p.org} · ${p.category}`}</p>
+        {status && (
+          <p className="eyebrow inline-flex shrink-0 items-center gap-2 text-paper/60">
+            <span aria-hidden className="size-1.5 rounded-full bg-current" />
+            {status}
           </p>
         )}
-        <h2 className="display-4 text-paper">{p.name}</h2>
+      </div>
+      <h2 id={nameId} className="display-3 pt-2 text-paper">
+        <span className="sr-only">{p.name}</span>
+        <RollText text={p.name} />
+      </h2>
+      <div className="flex flex-col gap-4 pt-4">
         {p.summary && <p className="body text-pretty text-paper/70">{p.summary}</p>}
         {(p.team || p.internship || p.sprints || (p.chips?.length ?? 0) > 0) && (
           <ul className="flex flex-wrap gap-2" aria-label="How it was built">
@@ -158,6 +189,7 @@ function Tile({ project: p, image }: { project: ProjectEntry; image: TileImage }
       </div>
     </>
   );
+  const rise = { "--rise-delay": `${delay}ms` } as React.CSSProperties;
 
   // The live link is a sibling laid over the picture's top right corner (a link cannot hold
   // another link). With a mouse it shows when the tile is hovered or the link is focused; on
@@ -178,22 +210,27 @@ function Tile({ project: p, image }: { project: ProjectEntry; image: TileImage }
   ) : null;
   if (!p.href)
     return (
-      <div className="group/tile relative">
-        {body}
-        {live}
-      </div>
+      <InView>
+        <div data-rise data-blur style={rise} className="group group/tile relative">
+          {body}
+          {live}
+        </div>
+      </InView>
     );
   return (
-    <div className="group/tile relative">
-      <TransitionLink
-        data-cursor="view"
-        href={p.href}
-        className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-paper"
-      >
-        {body}
-      </TransitionLink>
-      {live}
-    </div>
+    <InView>
+      <div data-rise data-blur style={rise} className="group/tile relative">
+        <TransitionLink
+          data-cursor="view"
+          href={p.href}
+          aria-labelledby={nameId}
+          className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-paper"
+        >
+          {body}
+        </TransitionLink>
+        {live}
+      </div>
+    </InView>
   );
 }
 

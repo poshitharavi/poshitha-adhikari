@@ -28,6 +28,12 @@ export default function ProjectsPage() {
       return [p.id, image];
     }),
   );
+  const statuses = Object.fromEntries(
+    projectIndex.entries.flatMap((p) => {
+      const status = allProjects.find((w) => p.href === `/projects/${w.slug}`)?.status;
+      return status ? [[p.id, status]] : [];
+    }),
+  );
   return (
     <>
       <SmoothScroll />
@@ -52,7 +58,7 @@ export default function ProjectsPage() {
           </InView>
 
           <div className="pt-12 lg:pt-16">
-            <ProjectIndex entries={projectIndex.entries} images={images} />
+            <ProjectIndex entries={projectIndex.entries} images={images} statuses={statuses} />
           </div>
         </div>
       </main>
