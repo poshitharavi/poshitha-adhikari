@@ -854,6 +854,51 @@ body {
     color: var(--color-paper);
   }
 }
+/* Beyond the code (AfkDeck): the hobby cards sit in one stack and fan open once the section is in
+   view (--fan, a registered number so it can transition); the pointed, focused or tapped card
+   lifts out (--lift). Reduced motion: open from the start, no lift animation. */
+@property --fan {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --lift {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.afk-fan {
+  --spread: 56%;
+  --fan: 0;
+  transition: --fan 1400ms var(--ease-out-expo) 150ms;
+}
+[data-in] .afk-fan {
+  --fan: 1;
+}
+@media (min-width: 64rem) {
+  .afk-fan {
+    --spread: 64%;
+  }
+}
+.afk-card {
+  transform-origin: 50% 150%;
+  transform: translateX(calc(var(--o) * var(--fan) * var(--spread))) translateY(calc(var(--o2) * var(--fan) * 2.5% - var(--lift) * 16%))
+    rotate(calc(var(--o) * var(--fan) * 5deg * (1 - var(--lift)))) scale(calc(1 + var(--lift) * 0.08));
+  transition: --lift 450ms var(--ease-out-expo);
+}
+.afk-card[data-on] {
+  --lift: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .afk-fan {
+    --fan: 1;
+    transition: none;
+  }
+  .afk-card {
+    transition: none;
+  }
+}
+
 /* Skills (SkillWall): each word starts faint and lights up as it scrolls into view (data-lit,
    staggered by --lit-delay); pointed at, clicked or tapped (data-on), the site's white marker
    sweeps across it and it turns ink. The hover card pops in (.sw-float), the pinned card rises

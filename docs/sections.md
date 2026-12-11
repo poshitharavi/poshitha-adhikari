@@ -67,7 +67,9 @@ The landing page is one scrolling page. This doc lists every section, in order, 
 ### 6. Beyond the code
 - **Job:** the lifestyle side: who Poshitha is outside development.
 - **Content:** hobbies and activities, each with a short line and ideally a photo.
-- **Status:** not started. **Needs from owner:** activities and photos.
+- **Layout:** "Off the desk" in script over "AFK" (owner's titles). The hobby line icons flick one after another above the heading (after landonorris.com's personal projects heading, owner's screen recording), and the hobbies sit in a deck of photo cards that fans open as the section comes in; pointing at, focusing or tapping a card lifts it and shows its line below. Phones: a two column grid with the lines under the photos. Inside the Projects sheet like Experience and Skills.
+- **Content:** the owner's hobbies (2026-12-11): football, badminton, gym, travel and hiking, bikes, dogs, gaming, Marvel's Multiverse Saga (named in words only, no logos or characters).
+- **Status:** draft built (`components/sections/beyond.tsx`, `components/afk-deck.tsx`, `components/afk-icons.tsx`, data `data/beyond.ts`). **Needs from owner:** a photo per hobby (placeholders now), the lines, and any personal facts (club, places, bike, dog's name, games, favourite film).
 
 ### 7. Principles
 - **Job:** give the page character and carry the poster theme. Also serves as the large tagline moment required by the design rules (words light up one by one on scroll).
