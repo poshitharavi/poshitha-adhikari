@@ -867,7 +867,7 @@ body {
 
 /* Cursor (Cursor, after yourcreative.com.au). The native arrow is hidden only once the custom one
    is running (html.has-cursor), and never over text fields. States: idle (frosted grey circle),
-   link (small white dot in a thin ring), view (accent blue circle, twice the size, with an
+   link (small white dot in a thin ring), view (white circle, twice the size, with a dark
    arrow), away (hidden: off the page or over a text field). */
 .site-cursor {
   position: fixed;
@@ -917,8 +917,16 @@ body {
   box-shadow: 0 0 10px rgb(0 0 0 / 0.4);
 }
 .site-cursor[data-state="view"] .site-cursor-fill {
-  background: var(--color-accent);
+  background: #fff;
   scale: 2;
+  /* A soft dark edge keeps the white circle visible over light pictures too. */
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.18),
+    0 4px 14px rgb(0 0 0 / 0.3),
+    0 0 22px rgb(255 255 255 / 0.25);
+}
+.site-cursor[data-state="view"] .site-cursor-arrow {
+  color: var(--color-ink);
 }
 .site-cursor[data-state="view"] .site-cursor-arrow {
   opacity: 1;
@@ -926,6 +934,63 @@ body {
 }
 .site-cursor[data-state="away"] {
   opacity: 0;
+}
+/* Project cards (data-cursor="view") light up as a whole on hover: the picture lifts a little,
+   gains a white edge and glow, a soft light follows the pointer across it (--mx, --my, set by
+   Cursor) and a sheen sweeps over it once. Reduced motion keeps the edge and glow only. */
+.card-glow {
+  position: relative;
+  transition:
+    translate 600ms var(--ease-out-expo),
+    border-color 400ms,
+    box-shadow 600ms var(--ease-out-expo);
+}
+.card-glow::before,
+.card-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 400ms;
+}
+.card-glow::before {
+  background: radial-gradient(28rem circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.16), transparent 60%);
+}
+.card-glow::after {
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.22) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 120% 0;
+}
+.group:hover .card-glow,
+.group:focus-visible .card-glow {
+  border-color: rgb(255 255 255 / 0.45);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 28px 70px -24px rgb(255 255 255 / 0.28),
+    0 0 90px -20px rgb(255 255 255 / 0.18);
+}
+.group:hover .card-glow::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .group:hover .card-glow {
+    translate: 0 -6px;
+  }
+  .group:hover .card-glow::after {
+    opacity: 1;
+    animation: card-sheen 1100ms var(--ease-out-expo) both;
+  }
+}
+@keyframes card-sheen {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -20% 0;
+  }
 }
 html.has-cursor,
 html.has-cursor * {

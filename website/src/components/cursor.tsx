@@ -8,7 +8,8 @@ const FOLLOW = 0.3;
 /**
  * The site's cursor, after yourcreative.com.au: a small frosted grey circle in place of the
  * arrow. Over a link or button it becomes a small white dot in a thin ring; over a project
- * (`data-cursor="view"`) it grows into an accent blue circle with an arrow. Text fields keep the
+ * (`data-cursor="view"`) it grows into a white circle with a dark arrow, and the card lights up
+ * (globals.css, card glow; the light follows the pointer through --mx and --my). Text fields keep the
  * native text cursor. Mouse only, from 1024px (globals.css, cursor); elsewhere nothing renders
  * and the native cursor stays. It follows a touch behind the pointer, or exactly under reduced
  * motion.
@@ -44,6 +45,13 @@ export function Cursor() {
         y = ty;
       }
       const target = e.target instanceof Element ? e.target : null;
+      // A project card's light follows the pointer across its picture.
+      const glow = target?.closest('[data-cursor="view"]')?.querySelector<HTMLElement>(".card-glow");
+      if (glow) {
+        const r = glow.getBoundingClientRect();
+        glow.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        glow.style.setProperty("--my", `${e.clientY - r.top}px`);
+      }
       el.dataset.state = target?.closest("input, textarea, select, [contenteditable]")
         ? "away"
         : target?.closest('[data-cursor="view"]')

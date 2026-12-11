@@ -10,17 +10,17 @@
  */
 
 const CONFIG = {
-  simResolution: 128, // velocity and pressure grid, short side
-  dyeResolution: 512, // smoke grid, short side
-  pressureIterations: 16,
+  simResolution: 160, // velocity and pressure grid, short side
+  dyeResolution: 768, // liquid grid, short side: finer edges and highlights
+  pressureIterations: 24, // a stiffer, less springy liquid
   pressure: 0.8, // share of last frame's pressure kept as the solver's first guess
-  curl: 2, // swirl strength: low, so it flows like liquid rather than curling like smoke
-  velocityDissipation: 1.4, // settles soon after the pointer stops: calm
-  densityDissipation: 1.4, // the trail fades in about a second and a half
-  splatRadius: 0.3, // percent of the screen
-  splatForce: 2400, // a gentle push
-  splatAmount: 0.1,
-  intensity: 0.6, // overall strength on screen: soft highlights
+  curl: 4, // a little swirl, so the ribbon curls at its edges like gel
+  velocityDissipation: 1.0, // keeps drifting a moment after the pointer stops
+  densityDissipation: 1.0, // the ribbon lingers about two seconds
+  splatRadius: 0.55, // percent of the screen: a broad ribbon, after lusion.co
+  splatForce: 2200, // a gentle push
+  splatAmount: 0.035, // thin per splat; a stroke builds the ribbon up
+  intensity: 1, // overall strength on screen
 };
 
 type Fbo = {
@@ -172,29 +172,36 @@ void main () {
   fragColor = vec4(velocity, 0.0, 1.0);
 }`,
 
-  // The liquid on screen, drawn as clear glass: the trail's thickness is a height field, lit from
-  // the top left. Almost no fill; white specular highlights where it curves towards the light, a
-  // bright rim where it thins out at its edges, and a faint shadow on the far side of each ridge.
+  // The liquid on screen, after lusion.co: a ribbon of clear gel. Its thickness is a height field;
+  // the inside stays almost clear (a faint frost), and where the surface curves down at the edges
+  // it shows thin film colours, a soft rainbow that shifts with the slope, with a white glint
+  // where it faces the light from the top left. Premultiplied alpha.
   display: `${HEAD}
 uniform sampler2D uTexture;
 uniform vec2 texelSize;
 uniform float uIntensity;
+float height (vec2 uv) {
+  return 1.0 - exp(-texture(uTexture, uv).r * 1.1);
+}
 void main () {
-  vec2 o = texelSize * 2.0; // a little wider than one texel: smoother, rounder surface
-  float d = texture(uTexture, vUv).r;
-  float dx = texture(uTexture, vUv + vec2(o.x, 0.0)).r - texture(uTexture, vUv - vec2(o.x, 0.0)).r;
-  float dy = texture(uTexture, vUv + vec2(0.0, o.y)).r - texture(uTexture, vUv - vec2(0.0, o.y)).r;
-  float thick = 1.0 - exp(-d * 2.5);
-  vec3 n = normalize(vec3(-dx * 18.0, -dy * 18.0, 1.0));
+  vec2 o = texelSize * 2.5;
+  float c = height(vUv);
+  float hx = height(vUv + vec2(o.x, 0.0)) - height(vUv - vec2(o.x, 0.0));
+  float hy = height(vUv + vec2(0.0, o.y)) - height(vUv - vec2(0.0, o.y));
+  vec3 n = normalize(vec3(-hx * 3.5, -hy * 3.5, 1.0));
+  float slope = 1.0 - n.z;
+  // Thin film: the hue turns with the slope, the thickness and the side the edge faces.
+  float t = slope * 2.4 + c * 0.8 + (n.x - n.y) * 0.4;
+  vec3 film = 0.5 + 0.5 * cos(6.2832 * (t + vec3(0.0, 0.33, 0.67)));
+  film = mix(film, vec3(1.0), 0.5); // pastel, as on lusion.co
+  float rim = smoothstep(0.004, 0.22, slope);
   vec3 l = normalize(vec3(-0.45, 0.6, 0.65));
   vec3 h = normalize(l + vec3(0.0, 0.0, 1.0));
-  float spec = pow(max(dot(n, h), 0.0), 48.0) * 1.1 + pow(max(dot(n, h), 0.0), 8.0) * 0.18;
-  float rim = (1.0 - n.z) * 1.0; // steep slope: the liquid's edge catches the light
-  float shade = max(dot(n.xy, -l.xy), 0.0) * 0.35;
-  float white = clamp((spec + rim + thick * 0.06) * thick * uIntensity, 0.0, 1.0);
-  float dark = clamp(shade * thick * uIntensity, 0.0, 0.4);
-  // Premultiplied: white light on top, a little darkening under it.
-  fragColor = vec4(vec3(white), clamp(white + dark, 0.0, 1.0));
+  float spec = pow(max(dot(n, h), 0.0), 60.0) * rim;
+  float frost = c * 0.08;
+  vec3 color = (film * rim * 0.38 + vec3(spec) * 0.7 + vec3(frost)) * uIntensity;
+  float alpha = clamp(max(max(color.r, color.g), color.b), 0.0, 1.0);
+  fragColor = vec4(min(color, vec3(alpha)), alpha);
 }`,
 };
 

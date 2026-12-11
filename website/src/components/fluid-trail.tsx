@@ -5,11 +5,15 @@ import { createFluid } from "@/lib/fluid";
 
 /** The loop stops this long after the pointer last moved: by then the trail has faded. */
 const IDLE_MS = 3000;
+/** A stroke is splatted every this many pixels along its path, at most this many times a frame. */
+const STEP_PX = 8;
+const FRAME_SPLATS = 28;
 
 /**
- * Smoke trail behind the Work grid, after lusion.co/projects: moving the mouse stirs a warm
- * cream smoke with accent and sand fringes that swirls and fades in about a second
- * (simulation in lib/fluid.ts). Place it first inside a `relative` section and give the content
+ * Liquid trail behind the Projects grid, after lusion.co/projects: moving the mouse stirs clear
+ * liquid glass that flows and fades in about a second and a half (simulation in lib/fluid.ts).
+ * Every pointer sample is splatted along the path in the next frame, so fast strokes stay one
+ * ribbon, and the liquid advances in fixed steps so slow frames don't slow it down. Place it first inside a `relative` section and give the content
  * after it `relative`, so cards and text sit on top. The canvas is one screen tall and sticks
  * to the top of the screen while the section scrolls past.
  *
@@ -38,11 +42,49 @@ export function FluidTrail() {
     let prev: { x: number; y: number } | null = null;
     let lost = false;
 
+    // Pointer samples since the last frame, splatted along the path in the frame (not in the event),
+    // so a fast stroke is one continuous ribbon rather than a row of dots.
+    let queue: { x: number; y: number }[] = [];
+    const flush = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      // Each splat redraws the whole liquid, so a frame gets a budget: on a very fast stroke the
+      // splats spread out a little instead of slowing the page.
+      let path = 0;
+      let from = prev;
+      for (const p of queue) {
+        if (from) path += Math.hypot((p.x - from.x) * w, (p.y - from.y) * h);
+        from = p;
+      }
+      const spacing = Math.max(STEP_PX, path / FRAME_SPLATS);
+      for (const p of queue) {
+        if (prev) {
+          const dist = Math.hypot((p.x - prev.x) * w, (p.y - prev.y) * h);
+          const steps = Math.max(Math.ceil(dist / spacing), 1);
+          for (let i = 1; i <= steps; i++) {
+            const t = i / steps;
+            const x = prev.x + (p.x - prev.x) * t;
+            const y = prev.y + (p.y - prev.y) * t;
+            fluid.splat(x, y, (p.x - prev.x) / steps, (p.y - prev.y) / steps);
+          }
+        }
+        prev = p;
+      }
+      queue = [];
+    };
+
     const frame = (now: number) => {
       raf = 0;
       if (lost) return;
-      fluid.step(Math.min(Math.max((now - last) / 1000, 0), 1 / 60)); // a frame time may precede `last`
+      flush();
+      // Fixed sub steps: a slow frame advances the liquid the same distance, not slower.
+      let dt = Math.min(Math.max((now - last) / 1000, 0), 1 / 20); // a frame time may precede `last`
       last = now;
+      while (dt > 0) {
+        const h = Math.min(dt, 1 / 60);
+        fluid.step(h);
+        dt -= h;
+      }
       fluid.render();
       if (inView && now - lastMove < IDLE_MS) raf = requestAnimationFrame(frame);
       else fluid.clear();
@@ -56,21 +98,28 @@ export function FluidTrail() {
     const onMove = (e: PointerEvent) => {
       if (!inView || e.pointerType === "touch") return;
       const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      const y = 1 - (e.clientY - r.top) / r.height;
-      if (x < 0 || x > 1 || y < 0 || y > 1) {
-        prev = null;
-        return;
+      // Every sample the browser saw since the last event (often several per frame).
+      const samples = e.getCoalescedEvents?.() ?? [];
+      for (const s of samples.length ? samples : [e]) {
+        const x = (s.clientX - r.left) / r.width;
+        const y = 1 - (s.clientY - r.top) / r.height;
+        if (x < 0 || x > 1 || y < 0 || y > 1) {
+          queue = [];
+          prev = null;
+          continue;
+        }
+        queue.push({ x, y });
       }
-      if (prev) fluid.splat(x, y, x - prev.x, y - prev.y);
-      prev = { x, y };
       lastMove = performance.now();
       wake();
     };
 
     const io = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
-      if (!inView) prev = null;
+      if (!inView) {
+        prev = null;
+        queue = [];
+      }
     });
     io.observe(area);
     const ro = new ResizeObserver(() => {

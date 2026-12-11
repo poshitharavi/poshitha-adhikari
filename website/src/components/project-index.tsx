@@ -124,7 +124,7 @@ export function ProjectIndex({
 function Tile({ project: p, image }: { project: ProjectEntry; image: TileImage }) {
   const body = (
     <>
-      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-paper/10 bg-ink-raised">
+      <div className="card-glow relative aspect-[16/10] overflow-hidden rounded-xl border border-paper/10 bg-ink-raised">
         <Image
           src={image.src}
           alt={image.placeholder ? "" : `${p.name}, a screen from the project`}

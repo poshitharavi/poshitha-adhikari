@@ -26,7 +26,7 @@ export function WorkCard({ project, delay = 0 }: { project: Project; delay?: num
         style={{ "--rise-delay": `${delay}ms` } as React.CSSProperties}
         className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-paper"
       >
-        <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-paper/10 bg-ink-raised">
+        <div className="card-glow relative aspect-[16/10] overflow-hidden rounded-xl border border-paper/10 bg-ink-raised">
           {phone ? (
             <>
               <Image
