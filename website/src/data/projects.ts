@@ -244,17 +244,17 @@ export const projectIndex = {
 
     // Side projects.
     {
-      id: "flexpos",
-      name: "FlexPOS",
+      id: "pos-application",
+      name: "POS Application",
       org: "Side project",
       kind: "Side project",
       category: "Retail",
       from: 2026,
       to: null,
-      summary: "An offline first point of sale for shops with several stores, from the till to the back office.",
+      hideOrg: true,
       stack: ["React", "NestJS", "PostgreSQL", "Drizzle", "PWA"],
       team: "Solo",
-      href: "/projects/flexpos",
+      href: "/projects/pos-application",
     },
     {
       id: "saranga",

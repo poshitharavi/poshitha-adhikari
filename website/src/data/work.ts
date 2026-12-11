@@ -69,14 +69,6 @@ export type Project = {
   readonly storyline?: Story;
 };
 
-const flexposCover: Shot = {
-  src: "/work/flexpos.jpg",
-  width: 2400,
-  height: 1500,
-  alt: "FlexPOS back office dashboard: today's sales across three stores, the terminals selling and the latest bills.",
-  caption: "Back office: today across every store",
-};
-
 const panchiCover: Shot = {
   src: "/work/panchikawaththa.jpg",
   width: 780,
@@ -764,6 +756,24 @@ const INVITE_SHOTS: readonly Shot[] = [
   inviteDesign("card", 370, 698, "Design on a phone: the invitation addressed to the guest by name, with the venue on a map and an RSVP button.", "Their own card"),
 ];
 
+// Designs the owner made with an AI tool in the app's own blue (2026-12-11).
+const flexDesign = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/flexpos-designs/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+});
+const FLEX_SHOTS: readonly Shot[] = [
+  flexDesign("till", 1264, 912, "Design of the till on a tablet: product tiles by category, the cart with a discount, a Charge button, and a note that it is offline and will sync.", "The till, working offline"),
+  flexDesign("payment", 874, 918, "Design of paying on a tablet: the total split between cash and card, a keypad and the change to give.", "Split payment"),
+  flexDesign("receipt", 836, 880, "Design of a printed receipt in Sinhala beside a receipt printer.", "A receipt in Sinhala"),
+  flexDesign("grn", 1316, 926, "Design of the back office: a goods received note typed in like a spreadsheet, one new item held until it is received.", "Goods received, like a spreadsheet"),
+  flexDesign("zreport", 440, 920, "Design on a phone: the end of shift Z report with sales by payment method and cash expected against counted.", "Closing a shift"),
+  flexDesign("dashboard", 1202, 934, "Design of the owner's dashboard: today's sales in Colombo, Kandy and Galle, sales by hour, top products and tills online.", "All stores today"),
+];
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -772,9 +782,9 @@ export const work = {
 
   projects: [
     {
-      slug: "flexpos",
-      name: "FlexPOS",
-      title: "FlexPOS",
+      slug: "pos-application",
+      name: "POS Application",
+      title: "POS Application",
       category: "Retail",
       year: "2026",
       status: "In build",
@@ -783,46 +793,27 @@ export const work = {
       story:
         "The till works on a desktop, a tablet or a phone. The back office covers products, stock received from suppliers, stores, staff roles and the Z report that closes every shift.",
       role: "Sole engineer: spec, design and build",
-      stack: ["React", "NestJS", "PostgreSQL", "Drizzle", "PWA"],
-      cover: flexposCover,
-      gallery: [
-        flexposCover,
-        {
-          src: "/work/flexpos/sell.jpg",
-          width: 2048,
-          height: 1536,
-          alt: "The FlexPOS till on a tablet: five items in the bill, a total of LKR 4,418.60 and a take payment button.",
-          caption: "The till on a tablet",
-        },
-        {
-          src: "/work/flexpos/payment.jpg",
-          width: 2400,
-          height: 1500,
-          alt: "Taking a payment split between cash and card, with the change worked out.",
-          caption: "Split payments, cash and card",
-        },
-        {
-          src: "/work/flexpos/phone.jpg",
-          width: 780,
-          height: 1688,
-          alt: "The same till on a phone, with the bill and a take payment button.",
-          caption: "The till on a phone",
-        },
-        {
-          src: "/work/flexpos/zreport.jpg",
-          width: 2400,
-          height: 1500,
-          alt: "A Z report closing a shift: sales by tender, cash in the drawer and a short variance with a reason.",
-          caption: "Closing a shift: the Z report",
-        },
-        {
-          src: "/work/flexpos/products.jpg",
-          width: 2400,
-          height: 1500,
-          alt: "The products list in the back office, with filters for category, brand, supplier, type and status.",
-          caption: "Catalogue in the back office",
-        },
-      ],
+      stack: ["React", "NestJS", "PostgreSQL", "Drizzle", "PWA", "Turborepo"],
+      cover: FLEX_SHOTS[0],
+      gallery: FLEX_SHOTS,
+      // DRAFT: from the owner's own build in ~/Poshitha/POS Application (405 commits, August to
+      // December 2026: api, portal and terminal apps in a Turborepo).
+      storyline: {
+        context: "Side project",
+        facts: [
+          { label: "Role", value: "Sole engineer: spec, design and build" },
+          { label: "Kind", value: "Own product" },
+          { label: "Team", value: "Solo" },
+          { label: "Stores", value: "Up to fifty" },
+          { label: "Languages", value: "English, Sinhala, Tamil" },
+          { label: "Status", value: "In build" },
+        ],
+        description: [
+          "The POS Application is a point of sale and back office for a business with up to fifty stores, built to keep selling with no internet, in English, Sinhala and Tamil down to the printed receipt. The till is an *offline first* app that works on a desktop, a tablet or a phone, and the back office covers products and their variants, stock received from suppliers on goods received notes typed in like a spreadsheet, stores, staff roles and the Z report that closes every shift. I am building it alone, from the spec to the code: a *Turborepo* monorepo with the till and the back office in *React*, and a *NestJS* API with *Drizzle* and *PostgreSQL*.",
+        ],
+        shots: FLEX_SHOTS,
+        layout: "sideways",
+      },
     },
     {
       slug: "saranga",
