@@ -77,14 +77,6 @@ const flexposCover: Shot = {
   caption: "Back office: today across every store",
 };
 
-const sarangaCover: Shot = {
-  src: "/work/saranga.jpg",
-  width: 2400,
-  height: 1500,
-  alt: "The albums page of Saranga Nanayakkara's site: “The keepers.” beside a sunset portrait and magazine covers.",
-  caption: "Albums",
-};
-
 const panchiCover: Shot = {
   src: "/work/panchikawaththa.jpg",
   width: 780,
@@ -635,6 +627,64 @@ const PANCHI_DESIGNS: readonly Shot[] = [
   panchiDesign("v2-profile", 687, 1350, "Design of a profile on a phone in the dark theme: cover photo, followers, Follow and Message, and posts.", "Profile, dark theme", 56),
 ];
 
+const SARANGA_SHOTS: readonly Shot[] = [
+  {
+    src: "/work/saranga/home.jpg",
+    width: 1500,
+    height: 784,
+    alt: "The home page of Saranga Nanayakkara's site: prints of his photos scattered across a wooden table with frangipani flowers, and Pick a print, or scroll.",
+    caption: "The home, a table of prints",
+  },
+  {
+    src: "/work/saranga/album.jpg",
+    width: 2400,
+    height: 1500,
+    alt: "The Last light album: a fashion shoot on the shore at sunset, with a book a fashion shoot button.",
+    caption: "An album: Last light",
+  },
+  {
+    src: "/work/saranga/booking.jpg",
+    width: 2400,
+    height: 1500,
+    alt: "The booking form: name, email, phone, what the shoot is, the date and the scene.",
+    caption: "Booking a shoot",
+  },
+];
+
+// Two screen designs the owner made with an AI tool (2026-12-11).
+const marketDesign = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/market-data/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+});
+const MARKET_SHOTS: readonly Shot[] = [
+  marketDesign("latest", 1516, 940, "Design on a laptop: the latest market data by symbol, with its source, bid, ask, mid, last price, volatility, version and time, and a Push market data button.", "Latest market data"),
+  marketDesign("consolidated", 1508, 940, "Design on a laptop: consolidated prices for EURUSD, AAPL, XAU and US10Y, with bid, mid and ask, the sources behind each, accrued interest and a theoretical price.", "Consolidated market data"),
+];
+
+// Screen designs the owner made with an AI tool, with a generic "Public Media" name and made up
+// donors (2026-12-11). Cut from one image, so shown at a modest size to stay sharp.
+const donationShot = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/crypto-donations/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+  displaySvh: 56,
+});
+const DONATION_SHOTS: readonly Shot[] = [
+  donationShot("welcome", 1590, 1281, "Design of the welcome page: support independent public media, a story video, and sign up with email, Google or Apple.", "Welcome and sign up"),
+  donationShot("amount", 1593, 1278, "Design of the first step: choose a donation amount or a custom one, one time or monthly.", "Choose an amount"),
+  donationShot("method", 1590, 1278, "Design of the second step: pay with USDC from a wallet, or by bank transfer (ACH).", "Choose how to pay"),
+  donationShot("payment", 1590, 1056, "Design of paying in USDC: the donation summary, the wallet's USDC balance, approve then send, and the transaction being confirmed.", "Approve and send USDC"),
+  donationShot("thanks", 1593, 1059, "Design of the thank you step with the donation certificate and a Download certificate button.", "Thank you and certificate"),
+  donationShot("history", 1593, 1056, "Design of My donations: past donations with amount, method, status and certificate, and the donor's profile and total.", "My donations"),
+];
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -707,40 +757,28 @@ export const work = {
       story:
         "Every shoot gets its own album page, from fashion and lifestyle to portraits and newborns, and the booking form asks what, when and where in one short step.",
       role: "Freelance: design and build",
-      stack: ["Next.js", "React Three Fiber", "GSAP", "Vercel"],
+      stack: ["Next.js", "React Three Fiber", "Three.js", "GSAP", "Vercel"],
       link: { href: "https://www.sarangananayakkara.com", label: "Visit site" },
-      cover: sarangaCover,
-      gallery: [
-        sarangaCover,
-        {
-          src: "/work/saranga/album.jpg",
-          width: 2400,
-          height: 1500,
-          alt: "The Last light album: a fashion shoot on the shore at sunset, with a book a fashion shoot button.",
-          caption: "An album: Last light",
-        },
-        {
-          src: "/work/saranga/phone.jpg",
-          width: 780,
-          height: 1688,
-          alt: "The albums page on a phone: “The keepers.” over a sunset photo.",
-          caption: "Albums on a phone",
-        },
-        {
-          src: "/work/saranga/album2.jpg",
-          width: 2400,
-          height: 1500,
-          alt: "The Vespa days album: a lifestyle shoot with a grey Vespa in old Colombo.",
-          caption: "An album: Vespa days",
-        },
-        {
-          src: "/work/saranga/booking.jpg",
-          width: 2400,
-          height: 1500,
-          alt: "The booking form: name, email, phone, what the shoot is, the date and the scene.",
-          caption: "Booking a shoot",
-        },
-      ],
+      cover: SARANGA_SHOTS[0],
+      gallery: SARANGA_SHOTS,
+      // DRAFT: from the owner's own build (~/Poshitha/Saranga Nanayakara Photography, October and
+      // November 2026). Home captured from the live site in the owner's Chrome (2026-12-11).
+      storyline: {
+        context: "Freelance",
+        facts: [
+          { label: "Role", value: "Design and build" },
+          { label: "Kind", value: "Freelance" },
+          { label: "Client", value: "Commercial photographer" },
+          { label: "Team", value: "Solo" },
+          { label: "When", value: "2026" },
+          { label: "Status", value: "Live" },
+        ],
+        description: [
+          "Saranga Nanayakkara is a commercial photographer working in Italy and Sri Lanka, and his site is told as a 3D scroll story. It opens on prints scattered across a wooden table under frangipani flowers: pick a print up, or scroll, and the photos go into a camera that flicks through them before you meet the photographer. Every shoot has its own album, the roll pulled across a light table, and a Book a shoot button anywhere on the site opens the booking form. I designed and built it alone in *Next.js* with *React Three Fiber* and *Three.js*, animated with *GSAP* and smooth scrolling, and made every page readable for search engines.",
+        ],
+        shots: SARANGA_SHOTS,
+        layout: "sideways",
+      },
     },
     {
       slug: "panchikawaththa",
@@ -1292,6 +1330,72 @@ export const work = {
           "AI Agent Workflow Studio is an AI based platform where AI agents run workflows, and the people overseeing them can follow every case they work through. I worked on its web app in *Next.js* and *React* with *TypeScript* and *MUI*, alongside a small team building the services behind it. I built the workflow views, with each workflow drawn as a *state diagram*, the cases list with its filters, each case's details with its flow and *activity timeline*, and the *run history*, as well as the routing after sign in, a shared theme for the whole app and faster loading.",
         ],
         shots: [awOverview, awWorkflows, awDiagram, awCases, awDetails, awRuns],
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "market-data",
+      name: "Market Data Management System",
+      title: "Market data management system",
+      category: "Fintech",
+      year: "2025",
+      status: "Delivered",
+      summary:
+        "Event driven Spring Boot microservices that bring in market data from several sources, consolidate it per symbol and work out derived fields, with Kafka, Redis and MySQL.",
+      story: "Built alone at ZeroBeta as training in event driven microservices, October and November 2025.",
+      role: "Full stack developer",
+      stack: ["Java", "Spring Boot", "Kafka", "Redis", "MySQL", "React", "Docker", "SonarQube"],
+      cover: MARKET_SHOTS[0],
+      gallery: MARKET_SHOTS,
+      // DRAFT: from the owner's repository in ~/ZeroBeta/Training (all 100 commits theirs, October 29
+      // to November 20, 2025) and its README. The architecture diagram is the owner's own.
+      storyline: {
+        context: "ZeroBeta",
+        facts: [
+          { label: "Role", value: "Full stack developer" },
+          { label: "Company", value: "ZeroBeta" },
+          { label: "Kind", value: "Training project" },
+          { label: "Team", value: "Solo" },
+          { label: "When", value: "2025" },
+          { label: "Domain", value: "Market data for finance" },
+        ],
+        description: [
+          "The market data management system brings in prices for the same instruments from several market data sources, such as Bloomberg, ICE and Reuters, consolidates them into one record per symbol, and works out derived fields such as a theoretical price. I designed and built it alone at ZeroBeta, as training in event driven microservices: an API component in *Spring Boot* takes the data in and serves it, *Kafka* carries each update to the core processes that consolidate it and calculate the derived fields, *Redis* caches the latest prices, *MySQL* keeps the history, and a *React* front end shows the latest and the consolidated data. I then cleared the code smells, duplication and security findings in *SonarQube* and raised the test coverage.",
+        ],
+        shots: MARKET_SHOTS,
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "crypto-donations",
+      name: "Crypto donation platform",
+      title: "Crypto donation platform",
+      category: "Fintech",
+      year: "2025",
+      status: "Delivered",
+      summary:
+        "A web app where people donate to a public media organisation in a stablecoin or by bank transfer, then follow their donations and get a certificate.",
+      story: "Built at ZeroBeta, the web app almost entirely mine, from June to October 2025.",
+      role: "Front end developer",
+      stack: ["Next.js", "TypeScript", "wagmi", "Ethers", "Jest", "AWS"],
+      cover: DONATION_SHOTS[0],
+      gallery: DONATION_SHOTS,
+      // DRAFT: from the owner's commits in ~/ZeroBeta/Projects/Donation (frontend: 207 of 208 commits,
+      // June to October 2025). The client is not named until the owner confirms it may be.
+      storyline: {
+        context: "ZeroBeta",
+        facts: [
+          { label: "Role", value: "Front end developer" },
+          { label: "Company", value: "ZeroBeta" },
+          { label: "Client", value: "A public media organisation" },
+          { label: "Payments", value: "USDC and bank transfer" },
+          { label: "When", value: "2025" },
+          { label: "Deployed", value: "AWS Amplify" },
+        ],
+        description: [
+          "The crypto donation platform lets people give to a public media organisation in a few steps: choose an amount, then pay in *USDC* from a wallet or by a bank transfer with ACH instructions, and finish with a thank you and a donation certificate. I built almost all of its web app at ZeroBeta, in *Next.js* and *TypeScript*: sign up and sign in with email verification and password reset, the step by step donation flow, approving and sending the USDC payment on chain with *wagmi* and *Ethers* through a managed wallet, cancelling a pending transfer, the donation history and the profile, tested with *Jest* and deployed on AWS Amplify.",
+        ],
+        shots: DONATION_SHOTS,
         layout: "sideways",
       },
     },
