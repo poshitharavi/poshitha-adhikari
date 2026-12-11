@@ -778,9 +778,42 @@ export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
   heading: "Projects",
-  intro: "Four recent projects, each owned end to end: two live, one in build and one in design.",
+  intro: "Recent work and products that are live today: web apps, a mobile app and platforms in build.",
 
   projects: [
+    {
+      slug: "assets-tokenization",
+      name: "Assets tokenization platform",
+      title: "Assets tokenization platform",
+      category: "Tokenization",
+      year: "2026",
+      status: "In build",
+      summary:
+        "A platform that turns assets such as bonds into tokens, with an admin portal for the issuer and a client portal for investors.",
+      story: "Both portals at ZeroBeta, from September 2026, with a little work on the client API.",
+      role: "Front end developer",
+      stack: ["Next.js", "TypeScript", "Turborepo", "MUI", "Zod", "Spring Boot"],
+      cover: TOKEN_SHOTS[0],
+      gallery: TOKEN_SHOTS,
+      // DRAFT: from the owner's commits in ~/ZeroBeta/Omnistack/Bond Tokenizing (Bond Frontend: 304 commits,
+      // September 2 to December 3, 2026; client API and schemas: a few) and their work log.
+      storyline: {
+        context: "ZeroBeta",
+        facts: [
+          { label: "Role", value: "Front end developer" },
+          { label: "Company", value: "ZeroBeta" },
+          { label: "Users", value: "Issuers and investors" },
+          { label: "Parts", value: "Admin and client portals" },
+          { label: "When", value: "2026, ongoing" },
+          { label: "Team", value: "Engineering team" },
+        ],
+        description: [
+          "The assets tokenization platform turns real world assets such as bonds into tokens on a blockchain, so they can be issued, subscribed to, held and paid out digitally. It has two portals: an admin portal where the issuer tokenizes assets, runs issuance and cash operations, keeps market prices and reviews the audit trail, and a client portal where investors subscribe to new issues, see the outcome of each subscription, follow their portfolio with accrued interest, track their coupon earnings and withdraw cash. I build both portals at ZeroBeta in *Next.js* and *TypeScript*, in a *Turborepo* monorepo with *MUI*, *TanStack Query* and forms checked with *Zod*, and work on the *Spring Boot* client API behind them.",
+        ],
+        shots: TOKEN_SHOTS,
+        layout: "sideways",
+      },
+    },
     {
       slug: "pos-application",
       name: "POS Application",
@@ -812,6 +845,144 @@ export const work = {
           "The POS Application is a point of sale and back office for a business with up to fifty stores, built to keep selling with no internet, in English, Sinhala and Tamil down to the printed receipt. The till is an *offline first* app that works on a desktop, a tablet or a phone, and the back office covers products and their variants, stock received from suppliers on goods received notes typed in like a spreadsheet, stores, staff roles and the Z report that closes every shift. I am building it alone, from the spec to the code: a *Turborepo* monorepo with the till and the back office in *React*, and a *NestJS* API with *Drizzle* and *PostgreSQL*.",
         ],
         shots: FLEX_SHOTS,
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "mo",
+      name: "MO Marketplace",
+      title: "MO Marketplace",
+      category: "Marketplace",
+      year: "2024",
+      status: "Live",
+      summary:
+        "The back end of MO Marketplace, a Sri Lankan app to buy and sell new and pre-loved items, with offers, chat, delivery and payments.",
+      story: "Freelance, with another developer: the back end in NestJS from January to June 2024, behind the app released in April 2024.",
+      role: "Back end developer",
+      stack: ["NestJS", "Prisma", "PostgreSQL", "Firebase", "AWS S3"],
+      link: { href: "https://apps.apple.com/lk/app/mo-marketplace/id6479510350", label: "MO Marketplace on the App Store" },
+      cover: moSell,
+      gallery: [moSell, moUpload, moCategories, moNegotiate, moPay, moChat, moDelivery, moCommunity],
+      // DRAFT: from the owner's commits in ~/Sachith/MO/mo-be (January to June 2024) and the app's
+      // App Store listing. Owner to review.
+      storyline: {
+        context: "Freelance",
+        facts: [
+          { label: "Role", value: "Back end developer" },
+          { label: "Kind", value: "Freelance" },
+          { label: "Team", value: "With another developer" },
+          { label: "Market", value: "Sri Lanka" },
+          { label: "When", value: "2024" },
+          { label: "Status", value: "Live on iOS and Android" },
+        ],
+        description: [
+          "MO Marketplace is a Sri Lankan app where people buy and sell new and pre-loved items: they list an item, negotiate the price with an offer, chat with the seller, follow friends, and pay online with MO Delivery or meet up. I built a large part of its back end in *NestJS* with *Prisma* and *PostgreSQL*: sign up with email and mobile verification, products with images on *AWS S3*, categories and filters, offers, favourites, followers, reviews and reports, the cart, orders and delivery addresses, delivery partners with zones and rates, payments, refunds, finance and sales reports, subscription packages, in-app chat, and push notifications through *Firebase*.",
+        ],
+        shots: [moSell, moUpload, moCategories, moNegotiate, moPay, moChat, moDelivery, moCommunity],
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "third-space-learning",
+      name: "Third Space Learning, Maths Hub",
+      title: "Third Space Learning",
+      category: "Edtech",
+      year: "2024",
+      status: "Live",
+      summary:
+        "Maths Hub, Third Space Learning's library of primary maths resources for teachers: search, explore pages, sitemaps and monitoring, built with the UK team.",
+      story: "Front end work in Next.js and React with Third Space Learning's UK team, in agile sprints.",
+      role: "Front end developer",
+      stack: ["Next.js", "React", "TypeScript", "Redux", "Storyblok", "Datadog"],
+      link: { href: "https://mathshub.thirdspacelearning.com", label: "Visit Maths Hub" },
+      cover: tslHome,
+      gallery: [tslHome, tslSearch, tslExplore, tslResources],
+      // DRAFT: from the owner's account (2026-12-09) and their commits in the Maths Hub app of
+      // ~/TSG/Mathshub/tsl-frontend (August 2024 to February 2025). Owner to confirm the dates.
+      storyline: {
+        context: "Third Space Learning",
+        facts: [
+          { label: "Role", value: "Front end developer" },
+          { label: "Company", value: "Third Space Learning" },
+          { label: "Product", value: "Maths Hub, primary maths resources" },
+          { label: "Team", value: "With the UK team" },
+          { label: "Method", value: "Agile sprints" },
+          { label: "When", value: "2024 to 2025" },
+        ],
+        description: [
+          "Third Space Learning gives primary schools one to one online maths tutoring, and Maths Hub is its library of primary maths resources for teachers: worksheets, lessons, daily challenges and videos. I worked on it with Third Space Learning's UK team in agile sprints, in a *Next.js* and *React* app written in *TypeScript*, with its content in the *Storyblok* CMS. I built the site search, from the search bar to the results held in *Redux*, the explore pages that link off to every set of resources, the XML sitemaps and redirects for search engines, and the *Datadog* monitoring.",
+        ],
+        shots: [tslHome, tslSearch, tslExplore, tslResources],
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "innovo-markets",
+      name: "Innovo Markets",
+      title: "Innovo Markets",
+      category: "Climate",
+      year: "2025",
+      status: "Delivered",
+      summary:
+        "A marketplace to buy and sell carbon certificates on the Ethereum blockchain, where each certificate is minted, transferred and burned through smart contracts.",
+      story: "At ZeroBeta, on the platform's web app and API, with its smart contracts in Solidity.",
+      role: "Full stack developer",
+      stack: ["Ethereum", "Solidity", "Hardhat", "OpenZeppelin", "Ethers", "Next.js", "NestJS", "Prisma"],
+      link: { href: "https://www.innovomarkets.com", label: "Visit Innovo Markets" },
+      cover: INNOVO_SHOTS[4],
+      gallery: INNOVO_SHOTS,
+      // DRAFT: from the owner's commits in ~/ZeroBeta/Projects/parity access platform (frontend: all 66
+      // commits, June and July 2025; backend: 59 of 165, June to October 2025), repositories of the
+      // innovo-markets-platform organisation. Description from the owner (2026-12-11): a carbon
+      // certificate marketplace on Ethereum; smart contract tools from the platform's Hardhat project.
+      storyline: {
+        context: "ZeroBeta",
+        facts: [
+          { label: "Role", value: "Full stack developer" },
+          { label: "Company", value: "ZeroBeta" },
+          { label: "Client", value: "Innovo Markets" },
+          { label: "Market", value: "Carbon certificates" },
+          { label: "When", value: "2025" },
+          { label: "Chain", value: "Ethereum" },
+        ],
+        description: [
+          "Innovo Markets is a marketplace where carbon certificates are bought and sold on the *Ethereum* blockchain. Each certificate is defined in a smart contract, and its whole life runs on chain: it is *minted* when it is issued, *transferred* from seller to buyer when it is sold, and *burned* when it is retired. The smart contracts are written in *Solidity* with *Hardhat* and *OpenZeppelin*, and the platform reaches them through *Ethers*. I worked on it at ZeroBeta, on the web app in Next.js and the API in NestJS with Prisma.",
+        ],
+        shots: INNOVO_SHOTS,
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "kiddoz",
+      name: "Kiddoz",
+      title: "Kiddoz",
+      category: "E-commerce",
+      year: "2024",
+      status: "Live",
+      summary:
+        "The back end of Kiddoz, an online store in Sri Lanka for baby and kids products, and parts of its admin panel.",
+      story: "Freelance, with another developer: most of the storefront back end in NestJS, and parts of the Next.js admin panel.",
+      role: "Back end developer, some admin panel",
+      stack: ["NestJS", "Prisma", "PostgreSQL", "Next.js", "MUI"],
+      link: { href: "https://kiddoz.lk", label: "Visit Kiddoz" },
+      cover: kiddozDeals,
+      gallery: [kiddozDeals, kiddozCategory, kiddozAccount],
+      // DRAFT: from the owner's commits in ~/Sachith/Kiddoz (storefront back end and admin panel,
+      // May and June 2024). Owner to review.
+      storyline: {
+        context: "Freelance",
+        facts: [
+          { label: "Role", value: "Back end developer, some admin panel" },
+          { label: "Kind", value: "Freelance" },
+          { label: "Team", value: "With another developer" },
+          { label: "Store", value: "Baby and kids products" },
+          { label: "When", value: "2024" },
+          { label: "Status", value: "Live at kiddoz.lk" },
+        ],
+        description: [
+          "Kiddoz is an online store in Sri Lanka for baby and kids products, from feeding and bath time to grooming. I built most of the new storefront's back end in *NestJS* with *Prisma* and *PostgreSQL*: products with bulk upload and images, categories, brands and vendors, the cart and its costs, checkout with guest checkout and OTP sign in, orders and invoices, discounts and weekly deals, reviews and wishlists, product search through *Wizzy* and emails through *SendGrid*. On the *Next.js* admin panel I built the bulk upload, banners, weekly deals, and customer, vendor and admin management.",
+        ],
+        shots: [kiddozDeals, kiddozCategory, kiddozAccount],
         layout: "sideways",
       },
     },
@@ -884,6 +1055,15 @@ export const work = {
         layout: "sideways",
       },
     },
+  ] satisfies readonly Project[],
+
+  all: { label: "See all projects", href: "/projects" },
+
+  /**
+   * Company projects told as a story, one page each, not shown on the home page. DRAFT: from the
+   * owner's own account (2026-12-08). Pictures are illustrations still to be made.
+   */
+  archive: [
     {
       slug: "invitation-portal",
       name: "Event Invitation Portal",
@@ -918,15 +1098,6 @@ export const work = {
         layout: "sideways",
       },
     },
-  ] satisfies readonly Project[],
-
-  all: { label: "See all projects", href: "/projects" },
-
-  /**
-   * Company projects told as a story, one page each, not shown on the home page. DRAFT: from the
-   * owner's own account (2026-12-08). Pictures are illustrations still to be made.
-   */
-  archive: [
     {
       slug: "sed",
       name: "SED web system",
@@ -1184,40 +1355,6 @@ export const work = {
       },
     },
     {
-      slug: "third-space-learning",
-      name: "Third Space Learning, Maths Hub",
-      title: "Third Space Learning",
-      category: "Edtech",
-      year: "2024",
-      status: "Live",
-      summary:
-        "Maths Hub, Third Space Learning's library of primary maths resources for teachers: search, explore pages, sitemaps and monitoring, built with the UK team.",
-      story: "Front end work in Next.js and React with Third Space Learning's UK team, in agile sprints.",
-      role: "Front end developer",
-      stack: ["Next.js", "React", "TypeScript", "Redux", "Storyblok", "Datadog"],
-      link: { href: "https://mathshub.thirdspacelearning.com", label: "Visit Maths Hub" },
-      cover: tslHome,
-      gallery: [tslHome, tslSearch, tslExplore, tslResources],
-      // DRAFT: from the owner's account (2026-12-09) and their commits in the Maths Hub app of
-      // ~/TSG/Mathshub/tsl-frontend (August 2024 to February 2025). Owner to confirm the dates.
-      storyline: {
-        context: "Third Space Learning",
-        facts: [
-          { label: "Role", value: "Front end developer" },
-          { label: "Company", value: "Third Space Learning" },
-          { label: "Product", value: "Maths Hub, primary maths resources" },
-          { label: "Team", value: "With the UK team" },
-          { label: "Method", value: "Agile sprints" },
-          { label: "When", value: "2024 to 2025" },
-        ],
-        description: [
-          "Third Space Learning gives primary schools one to one online maths tutoring, and Maths Hub is its library of primary maths resources for teachers: worksheets, lessons, daily challenges and videos. I worked on it with Third Space Learning's UK team in agile sprints, in a *Next.js* and *React* app written in *TypeScript*, with its content in the *Storyblok* CMS. I built the site search, from the search bar to the results held in *Redux*, the explore pages that link off to every set of resources, the XML sitemaps and redirects for search engines, and the *Datadog* monitoring.",
-        ],
-        shots: [tslHome, tslSearch, tslExplore, tslResources],
-        layout: "sideways",
-      },
-    },
-    {
       slug: "tutor-portal",
       name: "Tutor management portal",
       title: "Tutor management portal",
@@ -1251,40 +1388,6 @@ export const work = {
       },
     },
     {
-      slug: "kiddoz",
-      name: "Kiddoz",
-      title: "Kiddoz",
-      category: "E-commerce",
-      year: "2024",
-      status: "Live",
-      summary:
-        "The back end of Kiddoz, an online store in Sri Lanka for baby and kids products, and parts of its admin panel.",
-      story: "Freelance, with another developer: most of the storefront back end in NestJS, and parts of the Next.js admin panel.",
-      role: "Back end developer, some admin panel",
-      stack: ["NestJS", "Prisma", "PostgreSQL", "Next.js", "MUI"],
-      link: { href: "https://kiddoz.lk", label: "Visit Kiddoz" },
-      cover: kiddozDeals,
-      gallery: [kiddozDeals, kiddozCategory, kiddozAccount],
-      // DRAFT: from the owner's commits in ~/Sachith/Kiddoz (storefront back end and admin panel,
-      // May and June 2024). Owner to review.
-      storyline: {
-        context: "Freelance",
-        facts: [
-          { label: "Role", value: "Back end developer, some admin panel" },
-          { label: "Kind", value: "Freelance" },
-          { label: "Team", value: "With another developer" },
-          { label: "Store", value: "Baby and kids products" },
-          { label: "When", value: "2024" },
-          { label: "Status", value: "Live at kiddoz.lk" },
-        ],
-        description: [
-          "Kiddoz is an online store in Sri Lanka for baby and kids products, from feeding and bath time to grooming. I built most of the new storefront's back end in *NestJS* with *Prisma* and *PostgreSQL*: products with bulk upload and images, categories, brands and vendors, the cart and its costs, checkout with guest checkout and OTP sign in, orders and invoices, discounts and weekly deals, reviews and wishlists, product search through *Wizzy* and emails through *SendGrid*. On the *Next.js* admin panel I built the bulk upload, banners, weekly deals, and customer, vendor and admin management.",
-        ],
-        shots: [kiddozDeals, kiddozCategory, kiddozAccount],
-        layout: "sideways",
-      },
-    },
-    {
       slug: "yardon",
       name: "Yardon",
       title: "Yardon",
@@ -1314,40 +1417,6 @@ export const work = {
           "Yardon is a marketplace web app for the United Kingdom, where people post classified ads with photos and find them by category and location. I built most of the client site in *Next.js*: posting a new ad in steps with photos uploaded to *Firebase*, My ads, filters and search, profile details and password change, and Google sign in. On the *NestJS* API with *Prisma* I built the location data, categories by country, filters, emails, a scheduled job that expires old ads and a Slack integration, and in the admin panel, built in *React* with *MUI*, the dashboard, categories and advanced search.",
         ],
         shots: [yardonHome, yardonAds, yardonDetails, yardonPost, yardonMyAds, yardonSignIn, yardonSignUp],
-        layout: "sideways",
-      },
-    },
-    {
-      slug: "mo",
-      name: "MO Marketplace",
-      title: "MO Marketplace",
-      category: "Marketplace",
-      year: "2024",
-      status: "Live",
-      summary:
-        "The back end of MO Marketplace, a Sri Lankan app to buy and sell new and pre-loved items, with offers, chat, delivery and payments.",
-      story: "Freelance, with another developer: the back end in NestJS from January to June 2024, behind the app released in April 2024.",
-      role: "Back end developer",
-      stack: ["NestJS", "Prisma", "PostgreSQL", "Firebase", "AWS S3"],
-      link: { href: "https://apps.apple.com/lk/app/mo-marketplace/id6479510350", label: "MO Marketplace on the App Store" },
-      cover: moSell,
-      gallery: [moSell, moUpload, moCategories, moNegotiate, moPay, moChat, moDelivery, moCommunity],
-      // DRAFT: from the owner's commits in ~/Sachith/MO/mo-be (January to June 2024) and the app's
-      // App Store listing. Owner to review.
-      storyline: {
-        context: "Freelance",
-        facts: [
-          { label: "Role", value: "Back end developer" },
-          { label: "Kind", value: "Freelance" },
-          { label: "Team", value: "With another developer" },
-          { label: "Market", value: "Sri Lanka" },
-          { label: "When", value: "2024" },
-          { label: "Status", value: "Live on iOS and Android" },
-        ],
-        description: [
-          "MO Marketplace is a Sri Lankan app where people buy and sell new and pre-loved items: they list an item, negotiate the price with an offer, chat with the seller, follow friends, and pay online with MO Delivery or meet up. I built a large part of its back end in *NestJS* with *Prisma* and *PostgreSQL*: sign up with email and mobile verification, products with images on *AWS S3*, categories and filters, offers, favourites, followers, reviews and reports, the cart, orders and delivery addresses, delivery partners with zones and rates, payments, refunds, finance and sales reports, subscription packages, in-app chat, and push notifications through *Firebase*.",
-        ],
-        shots: [moSell, moUpload, moCategories, moNegotiate, moPay, moChat, moDelivery, moCommunity],
         layout: "sideways",
       },
     },
@@ -1480,75 +1549,6 @@ export const work = {
           "This was research at ZeroBeta into a self custodial wallet on the Canton Network, the privacy enabled blockchain built for financial institutions, where users hold their own keys. I built the web app in *Next.js* and the wallet service in *Node.js* with *Express*, talking to a Canton validator node: generating the user's key pair in the browser, creating the party's *topology* and allocating it on the network, showing the balance, holdings and spendable amount, sending tokens through *pre-approved transfers*, answering *pending requests* and receiving, and reading the transaction history from the ledger's updates.",
         ],
         shots: CANTON_SHOTS,
-        layout: "sideways",
-      },
-    },
-    {
-      slug: "innovo-markets",
-      name: "Innovo Markets",
-      title: "Innovo Markets",
-      category: "Climate",
-      year: "2025",
-      status: "Delivered",
-      summary:
-        "A marketplace to buy and sell carbon certificates on the Ethereum blockchain, where each certificate is minted, transferred and burned through smart contracts.",
-      story: "At ZeroBeta, on the platform's web app and API, with its smart contracts in Solidity.",
-      role: "Full stack developer",
-      stack: ["Ethereum", "Solidity", "Hardhat", "OpenZeppelin", "Ethers", "Next.js", "NestJS", "Prisma"],
-      link: { href: "https://www.innovomarkets.com", label: "Visit Innovo Markets" },
-      cover: INNOVO_SHOTS[4],
-      gallery: INNOVO_SHOTS,
-      // DRAFT: from the owner's commits in ~/ZeroBeta/Projects/parity access platform (frontend: all 66
-      // commits, June and July 2025; backend: 59 of 165, June to October 2025), repositories of the
-      // innovo-markets-platform organisation. Description from the owner (2026-12-11): a carbon
-      // certificate marketplace on Ethereum; smart contract tools from the platform's Hardhat project.
-      storyline: {
-        context: "ZeroBeta",
-        facts: [
-          { label: "Role", value: "Full stack developer" },
-          { label: "Company", value: "ZeroBeta" },
-          { label: "Client", value: "Innovo Markets" },
-          { label: "Market", value: "Carbon certificates" },
-          { label: "When", value: "2025" },
-          { label: "Chain", value: "Ethereum" },
-        ],
-        description: [
-          "Innovo Markets is a marketplace where carbon certificates are bought and sold on the *Ethereum* blockchain. Each certificate is defined in a smart contract, and its whole life runs on chain: it is *minted* when it is issued, *transferred* from seller to buyer when it is sold, and *burned* when it is retired. The smart contracts are written in *Solidity* with *Hardhat* and *OpenZeppelin*, and the platform reaches them through *Ethers*. I worked on it at ZeroBeta, on the web app in Next.js and the API in NestJS with Prisma.",
-        ],
-        shots: INNOVO_SHOTS,
-        layout: "sideways",
-      },
-    },
-    {
-      slug: "assets-tokenization",
-      name: "Assets tokenization platform",
-      title: "Assets tokenization platform",
-      category: "Tokenization",
-      year: "2026",
-      status: "In build",
-      summary:
-        "A platform that turns assets such as bonds into tokens, with an admin portal for the issuer and a client portal for investors.",
-      story: "Both portals at ZeroBeta, from September 2026, with a little work on the client API.",
-      role: "Front end developer",
-      stack: ["Next.js", "TypeScript", "Turborepo", "MUI", "Zod", "Spring Boot"],
-      cover: TOKEN_SHOTS[0],
-      gallery: TOKEN_SHOTS,
-      // DRAFT: from the owner's commits in ~/ZeroBeta/Omnistack/Bond Tokenizing (Bond Frontend: 304 commits,
-      // September 2 to December 3, 2026; client API and schemas: a few) and their work log.
-      storyline: {
-        context: "ZeroBeta",
-        facts: [
-          { label: "Role", value: "Front end developer" },
-          { label: "Company", value: "ZeroBeta" },
-          { label: "Users", value: "Issuers and investors" },
-          { label: "Parts", value: "Admin and client portals" },
-          { label: "When", value: "2026, ongoing" },
-          { label: "Team", value: "Engineering team" },
-        ],
-        description: [
-          "The assets tokenization platform turns real world assets such as bonds into tokens on a blockchain, so they can be issued, subscribed to, held and paid out digitally. It has two portals: an admin portal where the issuer tokenizes assets, runs issuance and cash operations, keeps market prices and reviews the audit trail, and a client portal where investors subscribe to new issues, see the outcome of each subscription, follow their portfolio with accrued interest, track their coupon earnings and withdraw cash. I build both portals at ZeroBeta in *Next.js* and *TypeScript*, in a *Turborepo* monorepo with *MUI*, *TanStack Query* and forms checked with *Zod*, and work on the *Spring Boot* client API behind them.",
-        ],
-        shots: TOKEN_SHOTS,
         layout: "sideways",
       },
     },

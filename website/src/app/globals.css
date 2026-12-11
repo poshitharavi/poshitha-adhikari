@@ -638,7 +638,7 @@ body {
 /* ---------- Dot button (`DotButton`), after Lusion's "See all projects" ----------
    The fill is a circle twice the pill's width, centred on the dot and scaled from nothing: as it
    grows, the pill's rounded outline clips it, so its front sweeps across as a flattening arc.
-   Slow, fast, slow (like a drop spreading); the colour lags behind, accent to cream. Leaving runs
+   Slow, fast, slow (like a drop spreading); the colour lags behind, all white (owner, 2026-12-11; was accent to cream). Leaving runs
    it back a little slower, the colour turning first. Reduced motion: only the colours change. */
 .dot-button {
   --dot-ease: cubic-bezier(0.65, 0, 0.35, 1);
@@ -653,7 +653,7 @@ body {
   translate: -50% -50%;
   scale: 0;
   border-radius: 9999px;
-  background-color: var(--color-accent);
+  background-color: #fff;
   transition:
     scale 520ms var(--dot-ease),
     background-color 220ms ease-out;
@@ -679,7 +679,7 @@ body {
 }
 .dot-button:is(:hover, :focus-visible) .dot-button-fill {
   scale: 1;
-  background-color: var(--color-paper);
+  background-color: #fff;
   transition:
     scale 420ms var(--dot-ease),
     background-color 320ms ease-out 120ms;
@@ -699,7 +699,7 @@ body {
     translate 500ms var(--ease-out-expo) 180ms;
 }
 @media (hover: none) {
-  .dot-button:hover:not(:focus-visible) .dot-button-fill { scale: 0; background-color: var(--color-accent); }
+  .dot-button:hover:not(:focus-visible) .dot-button-fill { scale: 0; background-color: #fff; }
   .dot-button:hover:not(:focus-visible) .dot-button-label { color: var(--color-paper); translate: 0 0; }
   .dot-button:hover:not(:focus-visible) .dot-button-arrow { opacity: 0; }
 }

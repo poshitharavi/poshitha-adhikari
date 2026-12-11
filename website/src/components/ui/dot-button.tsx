@@ -8,15 +8,15 @@ type Props = {
 };
 
 /**
- * Pill with a accent dot, for dark surfaces (after Lusion's "See all projects"). Hover or focus:
- * the dot swells into a circle that fills the pill (its outline clips it), running from accent to
- * paper; the label turns dark and slides into the dot's place, and an arrow comes in. Leaving
+ * Pill with a white dot, for dark surfaces (after Lusion's "See all projects"). Hover or focus:
+ * the dot swells into a circle that fills the pill (its outline clips it), in white;
+ * the label turns dark and slides into the dot's place, and an arrow comes in. Leaving
  * plays it back. Changes page behind the cover (`PageTransition`). Motion in globals.css (`.dot-button`); transform only, reduced motion keeps
  * just the colour change.
  */
 export function DotButton({ href, className = "", children }: Props) {
   const base = `caps relative isolate inline-flex h-12 items-center overflow-hidden rounded-full border border-paper/70 pr-6 pl-11 whitespace-nowrap text-paper ${className}`;
-  const dot = <span aria-hidden className="absolute top-1/2 left-6 size-2 -translate-1/2 rounded-full bg-accent" />;
+  const dot = <span aria-hidden className="absolute top-1/2 left-6 size-2 -translate-1/2 rounded-full bg-white" />;
 
   if (!href) {
     return (
