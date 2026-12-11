@@ -568,6 +568,23 @@ const moChat = moShot("chat", "App Store screenshot: the inbox, chatting with se
 const moDelivery = moShot("delivery", "App Store screenshot: MO Delivery tracking an order from placed to handed over and on the way.", "MO Delivery tracking");
 const moCommunity = moShot("community", "App Store screenshot: followers and following in the MO community, sharing listings on social media.", "Follow and share");
 
+const awShot = (name: string, width: number, height: number, alt: string, caption: string): Shot => ({
+  src: `/work/ai-agent-workflow-studio/${name}.jpg`,
+  width,
+  height,
+  alt,
+  caption,
+  bare: true,
+});
+
+// A dashboard design the owner made with an AI tool (2026-12-11), shown whole, then its panels.
+const awOverview = awShot("overview", 1496, 970, "Design of the platform on a laptop: workflows, a workflow diagram, cases, a case's details and run history.", "The studio");
+const awWorkflows = awShot("workflows", 1596, 1170, "Design detail: workflow cards such as invoice approval and claim review, with their status, agents, View workflow and Preview.", "Workflows");
+const awDiagram = awShot("diagram", 1644, 1164, "Design detail: a workflow drawn as a state diagram, received, AI review, human check, then approved or rejected, with the selected step described.", "Workflow state diagram");
+const awCases = awShot("cases", 1578, 951, "Design detail: the cases list with filters by workflow, status, date and agent, each case's current step and status.", "Cases");
+const awDetails = awShot("details", 1137, 951, "Design detail: a case's progress through its steps, its information and its activity timeline.", "Case details");
+const awRuns = awShot("runs", 975, 951, "Design detail: a case's run history with start and end times, duration and outcome.", "Run history");
+
 export const work = {
   script: "Selected",
   eyebrow: "Selected projects",
@@ -1197,6 +1214,39 @@ export const work = {
           "MO Marketplace is a Sri Lankan app where people buy and sell new and pre-loved items: they list an item, negotiate the price with an offer, chat with the seller, follow friends, and pay online with MO Delivery or meet up. I built a large part of its back end in *NestJS* with *Prisma* and *PostgreSQL*: sign up with email and mobile verification, products with images on *AWS S3*, categories and filters, offers, favourites, followers, reviews and reports, the cart, orders and delivery addresses, delivery partners with zones and rates, payments, refunds, finance and sales reports, subscription packages, in-app chat, and push notifications through *Firebase*.",
         ],
         shots: [moSell, moUpload, moCategories, moNegotiate, moPay, moChat, moDelivery, moCommunity],
+        layout: "sideways",
+      },
+    },
+    {
+      slug: "ai-agent-workflow-studio",
+      name: "AI Agent Workflow Studio",
+      title: "AI Agent Workflow Studio",
+      category: "AI",
+      year: "2025",
+      status: "In build",
+      summary:
+        "The web app of an AI based platform where AI agents run workflows: workflow state diagrams, cases, their activity and run history.",
+      story: "Freelance, on the web app in Next.js with a small team building the services behind it, from November 2025 to January 2026.",
+      role: "Front end developer",
+      stack: ["Next.js", "React", "TypeScript", "MUI"],
+      cover: awOverview,
+      gallery: [awOverview, awWorkflows, awDiagram, awCases, awDetails, awRuns],
+      // DRAFT: from the owner's commits in the platform's web app (November 2025 to January 2026).
+      // The client is not named, as the owner asked (owner chose this name, 2026-12-11).
+      storyline: {
+        context: "Freelance",
+        facts: [
+          { label: "Role", value: "Front end developer" },
+          { label: "Kind", value: "Freelance" },
+          { label: "Team", value: "With a small team" },
+          { label: "Product", value: "AI based workflow platform" },
+          { label: "When", value: "2025 to 2026" },
+          { label: "Part", value: "The web app" },
+        ],
+        description: [
+          "AI Agent Workflow Studio is an AI based platform where AI agents run workflows, and the people overseeing them can follow every case they work through. I worked on its web app in *Next.js* and *React* with *TypeScript* and *MUI*, alongside a small team building the services behind it. I built the workflow views, with each workflow drawn as a *state diagram*, the cases list with its filters, each case's details with its flow and *activity timeline*, and the *run history*, as well as the routing after sign in, a shared theme for the whole app and faster loading.",
+        ],
+        shots: [awOverview, awWorkflows, awDiagram, awCases, awDetails, awRuns],
         layout: "sideways",
       },
     },

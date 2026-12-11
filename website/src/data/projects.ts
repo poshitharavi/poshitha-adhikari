@@ -291,14 +291,15 @@ export const projectIndex = {
     },
     {
       id: "deep-ai-lab",
-      name: "Deep AI Lab",
+      name: "AI Agent Workflow Studio",
       org: "Freelance",
       kind: "Side project",
       category: "AI",
       from: 2025,
       to: 2026,
-      summary: "An internal system for an AI lab: a Next.js web app over Java services.",
-      stack: ["Next.js", "Java", "Spring Boot", "Docker"],
+      hideOrg: true,
+      stack: ["Next.js", "React", "TypeScript", "MUI"],
+      href: "/projects/ai-agent-workflow-studio",
     },
     {
       id: "mo",
