@@ -597,26 +597,25 @@ const PANCHI_SHOTS: readonly Shot[] = [
   },
 ];
 
-const panchiDesign = (name: string, width: number, height: number, alt: string, caption: string, displaySvh = 46): Shot => ({
-  src: `/work/panchikawaththa/designs/${name}.jpg`,
-  width,
-  height,
+// Screens from Panchikawaththa's own design files (`~/Poshitha/panchichikawaththaLK/design`, the
+// light theme), rendered in headless Chrome at 2x (owner, 2026-12-12). They replace the earlier AI
+// collage designs (`designs/v2-*`, still used by Skills). Made up people and sample photos.
+const panchiScreen = (name: string, alt: string, caption: string, phone = false): Shot => ({
+  src: `/work/panchikawaththa/screens/${name}.jpg`,
+  width: phone ? 780 : 2400,
+  height: phone ? 1688 : 1500,
   alt,
   caption,
-  bare: true,
-  // Cut from one collage, so each screen is small: shown at a modest size to stay sharp.
-  displaySvh,
 });
-
-// Designs the owner made with an AI tool in Panchikawaththa's own look (cream, saffron, maroon),
-// with made up people (2026-12-11). Cut from one image, so shown at a modest size to stay sharp.
 const PANCHI_DESIGNS: readonly Shot[] = [
-  panchiDesign("v2-home", 1461, 1437, "Design of the home page: trending hashtags, a hero post of Galle Fort and a masonry grid of posts, a quote and a vehicle listing.", "Home", 56),
-  panchiDesign("v2-explore", 1452, 1443, "Design of the explore page: a search, hashtag tiles with photos and popular creators to follow.", "Explore", 56),
-  panchiDesign("v2-groups", 1449, 1443, "Design of the groups page: a featured travel community with its next event, and groups to join.", "Groups", 56),
-  panchiDesign("v2-market", 1587, 1164, "Design of the vehicle market: filters by make, model, year, price and town, and listings with prices in rupees.", "Vehicle market", 56),
-  panchiDesign("v2-messages", 1866, 1176, "Design of messages: conversations, and a chat about a vehicle listing shown as a card in the chat.", "Messages", 56),
-  panchiDesign("v2-profile", 687, 1350, "Design of a profile on a phone in the dark theme: cover photo, followers, Follow and Message, and posts.", "Profile, dark theme", 56),
+  panchiScreen("home", "The home page: trending hashtags, posts of the week such as the blue train on Nine Arch Bridge, who to follow and trending hashtags.", "Home"),
+  panchiScreen("explore", "Explore: a search, hashtag tiles with photos and popular creators to follow.", "Explore"),
+  panchiScreen("marketplace", "The vehicle marketplace: featured listings, a search by title, make or model, filters by town and type, and prices in rupees.", "Marketplace"),
+  panchiScreen("groupdetail", "A group, Sri Lanka Travel: cover photo, members, a box to post to the group and its posts.", "A group"),
+  panchiScreen("messages", "Messages: conversations on the left and a chat with a seller about a car on the right.", "Messages"),
+  panchiScreen("profileown", "Your own profile: cover photo, posts, followers and following, and your vehicle listings beside it.", "Your profile"),
+  panchiScreen("homephone", "The home page on a phone: hashtags, the trending post, For you, Following and Market tabs, and the bottom bar with a create button.", "Home on a phone", true),
+  panchiScreen("chatphone", "A conversation on a phone about seeing a car this weekend.", "A chat on a phone", true),
 ];
 
 const SARANGA_SHOTS: readonly Shot[] = [
