@@ -9,6 +9,24 @@ export const site = {
   // Confirmed by the owner as the address to publish (2026-12-08).
   email: "raviposhitha@gmail.com",
 
+  // Mobile for the Contact card (call, WhatsApp, saved contact), international form
+  // ("+94 7X XXX XXXX"). TODO(owner): the number to publish (never the one from the CV).
+  // Left empty, the mobile, WhatsApp and call lines are hidden.
+  phone: "",
+
+  // Contact section (components/sections/contact.tsx, components/contact-card.tsx). City and country
+  // only, never a street address (owner, 2026-12-11).
+  contact: {
+    script: "Let's",
+    heading: "Talk",
+    intro: "Have a role or a project in mind? Flip the card, or save it straight to your phone.",
+    // TODO(owner): the city (country only until then).
+    place: "Sri Lanka",
+    timeZone: "Asia/Colombo",
+    zoneLabel: "GMT+5:30",
+    cardScript: "Let's talk",
+  },
+
   // Social links, shown in the footer's Connect row in this order (a link left empty is not
   // shown). LinkedIn and GitHub from the owner's CV; Facebook, Instagram and X from the owner.
   links: {

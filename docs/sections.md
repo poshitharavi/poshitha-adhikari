@@ -79,7 +79,8 @@ The landing page is one scrolling page. This doc lists every section, in order, 
 ### 8. Contact
 - **Job:** turn interest into a message.
 - **Content:** one clear call to action, email, LinkedIn, GitHub, CV download.
-- **Status:** not started. **Needs from owner:** public email, links, CV file.
+- **Layout:** "Let's / Talk". A business card in the site's poster style that flips in 3D (owner's pick over a boarding pass or plain rows): the front on cream with the name in Anton under "Let's talk" in script, the role, the place and the local time; the back on black with email, mobile and WhatsApp (once the owner gives a number), where, and the social profiles. It peeks once when it comes into view; "Save contact" downloads a vCard for a phone's address book. Beside it, Email, LinkedIn, GitHub and the CV as rows with Experience's white marker. City and country only, never a street address (owner).
+- **Status:** built (`components/sections/contact.tsx`, `components/contact-card.tsx`, copy in `site.contact`, `site.phone`). **Needs from owner:** the mobile number to publish and the city; a new CV without the referees' details.
 
 ### Footer
 - Name, links repeated, copyright. Privacy note if any analytics are added.

@@ -854,6 +854,38 @@ body {
     color: var(--color-paper);
   }
 }
+/* Contact (ContactCard): the card turns over in 3D; it peeks once (a quarter turn and back) when it
+   first comes into view, to show it has a back. Reduced motion: flips without the turn, no peek. */
+.cc-card {
+  transform-style: preserve-3d;
+  transition: transform 900ms var(--ease-out-expo);
+}
+.cc-card[data-flipped] {
+  transform: rotateY(180deg);
+}
+.cc-face {
+  backface-visibility: hidden;
+}
+.cc-back {
+  transform: rotateY(180deg);
+}
+[data-in] .cc-card:not([data-flipped]) {
+  animation: cc-peek 1600ms var(--ease-out-expo) 700ms 1;
+}
+@keyframes cc-peek {
+  40% {
+    transform: rotateY(-28deg) rotateX(4deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-card {
+    transition: none;
+  }
+  [data-in] .cc-card:not([data-flipped]) {
+    animation: none;
+  }
+}
+
 /* Beyond the code (AfkDeck): the hobby cards sit in one stack and fan open once the section is in
    view (--fan, a registered number so it can transition); the pointed, focused or tapped card
    lifts out (--lift). Reduced motion: open from the start, no lift animation. */
